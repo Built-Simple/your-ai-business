@@ -21,7 +21,7 @@ box.
 PowerShell from the Start menu (a normal window, not "Run as administrator"), paste this one line and press Enter:
 
 ```
-$d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/ai-os/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
+$d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
 ```
 
 It puts Git (MinGit), the GitHub CLI and the Bitwarden CLI in your own user folder, from each maker's zip checked against a
@@ -30,7 +30,7 @@ makes your private repo `my-ai-os` in your user folder and opens Claude there. T
 Code, your repo and your sign-ins), paste this:
 
 ```
-$d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/ai-os/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f -Undo } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
+$d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f -Undo } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
 ```
 
 What is tested (2026-12-07): the install and its undo, twice, on a Windows 11 PC in Windows PowerShell 5.1, as a normal
@@ -82,7 +82,7 @@ model, your rules, memory, workflows and connections stay where they are.
 Download the installer, read it if you like, then run it:
 
 ```
-curl -fsSL https://raw.githubusercontent.com/Built-Simple/ai-os/main/install.sh -o install.sh
+curl -fsSL https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/install.sh -o install.sh
 bash install.sh
 ```
 

@@ -12,7 +12,7 @@ jobs:
   run-tests:
     # Only in the template's own repo. A repo made from it gets this file too, and these suites test the template as it ships:
     # in a repo somebody uses they would fail, and spend its minutes.
-    if: github.repository == 'Built-Simple/ai-os'
+    if: github.repository == 'Built-Simple/your-ai-business'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

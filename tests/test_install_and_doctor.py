@@ -746,7 +746,7 @@ class InstallTests(Base):
         code, out = self.install()
         self.assertEqual(code, 0, out)
         d = os.path.join(self.home, "my-ai-os")
-        self.assertIn("gh repo create pat/my-ai-os --private --template Built-Simple/ai-os --clone", self.calls())
+        self.assertIn("gh repo create pat/my-ai-os --private --template Built-Simple/your-ai-business --clone", self.calls())
         self.assertTrue(os.path.isfile(os.path.join(d, "CLAUDE.md")))
         self.assertTrue(os.path.isfile(os.path.join(d, "AGENTS.md")))
         self.assertIn("aios-doctor: checking my-ai-os", out)
