@@ -102,7 +102,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(names, ["  run-tests:"])
         job = lines[lines.index("  run-tests:") + 1:]
         conditions = [line for line in job if re.match(r"\s*(- )?if:", line)]
-        self.assertEqual(conditions, ["    if: github.repository == 'Built-Simple/ai-os'"])
+        self.assertEqual(conditions, ["    if: github.repository == 'Built-Simple/your-ai-business'"])
         self.assertLess(job.index(conditions[0]), job.index("    steps:"))
 
     def test_every_recipe_is_in_the_readme_once_and_the_count_is_right(self):

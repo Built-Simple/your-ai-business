@@ -27,12 +27,12 @@ other git settings. Add -DryRun after -Undo to look first.
 The one command, pasted into PowerShell (a normal window, not as administrator). It downloads into a NEW
 random folder and runs the script only if that download worked in this run; it never runs a file
 that was already on the disk. It is written to work in Windows PowerShell 5.1 as well as 7.
-  $d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/ai-os/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
+  $d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
 
 The same, to take it back out (-Undo):
-  $d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/ai-os/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f -Undo } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
+  $d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f -Undo } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
 
-Docs: GETTING-STARTED.md in Built-Simple/ai-os (the Windows box says what is tested and what isn't).
+Docs: GETTING-STARTED.md in Built-Simple/your-ai-business (the Windows box says what is tested and what isn't).
 #>
 [CmdletBinding()]
 param(
@@ -48,13 +48,13 @@ Set-StrictMode -Version 2
 # cmdlets that must stop pass -ErrorAction Stop.
 $ErrorActionPreference = 'Continue'
 
-$script:Version     = '0.4.0'
+$script:Version     = '0.4.1'
 function Get-Setting([string]$Name, [string]$Default) {
   $v = [Environment]::GetEnvironmentVariable($Name)
   if ([string]::IsNullOrEmpty($v)) { return $Default } else { return $v }
 }
 # Fixed on purpose: no environment variable can change the template or the first prompt.
-$script:Template    = 'Built-Simple/ai-os'
+$script:Template    = 'Built-Simple/your-ai-business'
 $script:TemplateMarkers = @('templates/CLAUDE.md', 'setup/intake.md')   # files the template really has (CLAUDE.md sits in templates/, checked 2026-12-04)
 $script:RepoName    = Get-Setting 'AIOS_REPO_NAME' 'my-ai-os'
 $script:MinRamMB    = [int](Get-Setting 'AIOS_MIN_RAM_MB' '3500')

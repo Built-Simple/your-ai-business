@@ -14,7 +14,7 @@
 #   --dir PATH        where your repo lives (default: $HOME/my-ai-os). An existing
 #                     git repo there is reused; an empty or missing folder is created.
 #   --harness NAME    claude (default), codex, gemini, opencode, goose or none
-#   --template X      the template to copy (default: Built-Simple/ai-os)
+#   --template X      the template to copy (default: Built-Simple/your-ai-business)
 #   --dry-run         change nothing; say what would happen
 
 # bash takes functions from its environment, and one called dd, printf or read would do the work here in their place (it
@@ -39,7 +39,7 @@ SIGNED=0
 DRY=0
 DIR="${HOME:-.}/my-ai-os"
 HARNESS="claude"
-TEMPLATE="Built-Simple/ai-os"
+TEMPLATE="Built-Simple/your-ai-business"
 SELF_DIR="$(cd "$(dirname "$0")" 2>/dev/null && pwd)"
 
 say()  { printf '%s\n' "$*"; }

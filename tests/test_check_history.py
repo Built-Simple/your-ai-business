@@ -136,7 +136,7 @@ class History(unittest.TestCase):
             t = fh.read()
         self.assertIn("tools/check-history", t)
         self.assertIn("fetch-depth: 0", t)
-        self.assertIn("github.repository == 'Built-Simple/ai-os'", t)
+        self.assertIn("github.repository == 'Built-Simple/your-ai-business'", t)
 
 
 if __name__ == "__main__":

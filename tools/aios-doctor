@@ -29,7 +29,7 @@ import re
 import shutil
 import subprocess
 
-UPSTREAM_DEFAULT = "https://github.com/Built-Simple/ai-os.git"
+UPSTREAM_DEFAULT = "https://github.com/Built-Simple/your-ai-business.git"
 HARNESSES = [("claude", "Claude Code"), ("codex", "Codex CLI"),
              ("gemini", "Gemini CLI"), ("opencode", "opencode"),
              ("goose", "Goose")]
