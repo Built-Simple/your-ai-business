@@ -21,6 +21,12 @@ method; nobody's files are in it.
 
 **Start here: [GETTING-STARTED.md](GETTING-STARTED.md).**
 
+## What's new
+
+**0.2.0, 2026-12-21:** one command for a Mac or a Linux desktop (`bootstrap.sh`), the repo's new address, and three
+weeks of other changes. A new release comes out every Monday: see [CHANGELOG.md](CHANGELOG.md) or the
+[Releases](https://github.com/Built-Simple/your-ai-business/releases) page.
+
 ## What's in here
 
 - `recipes/` - step-by-step setups, nine of them: `agent-email/` (a mailbox for the agents), `new-employee-accounts/` (open accounts like a

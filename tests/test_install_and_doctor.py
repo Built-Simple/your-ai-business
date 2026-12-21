@@ -1127,11 +1127,11 @@ class DoctorTests(DoctorHelpers):
     def test_releases_behind(self):
         d = self.green()
         shutil.rmtree(os.path.join(self.tmp, "upstream"))
-        self.upstream("v0.1.0", "v0.2.0", "v0.3.0", "not-a-release")
+        self.upstream("v0.1.0", "v98.0.0", "v99.0.0", "not-a-release")   # far above any real VERSION, so this holds as releases come out
         code, out = self.doctor(d)
         self.assertEqual(code, 0, out)
         self.assertIn("2 releases behind", out)
-        self.assertIn("0.3.0", out)
+        self.assertIn("99.0.0", out)
 
     def test_offline_skips_release_check(self):
         d = self.green()
