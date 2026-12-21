@@ -118,7 +118,7 @@ class Base(unittest.TestCase):
         for k, v in files.items():
             self.write(k, v)
         self.git("add", "-A")
-        self.git("commit", "-qm", "x")
+        self.git("commit", "-qm", "x", "--allow-empty")    # the template may ship a file already (.claude/settings.json)
         self.push()
 
     def g(self, *a, **kw):
@@ -288,6 +288,10 @@ class Walk(Base):
         already = {"0.2", "1.1", "2.2", "3.2"}       # these only look at what's installed or signed in; broken below
         for l in G.LESSONS:
             if l[0] not in already and l[0] not in ("2.3", "2.4"):
+                if l[0] == "1.3":                    # the template ships the list; a repo made before 2026-12-21 has none
+                    self.assertEqual(self.check("1.3")[0], 0)
+                    self.git("rm", "-q", ".claude/settings.json")
+                    self.save({})
                 rc, o = self.check(l[0])
                 self.assertEqual(rc, 1, (l[0], o))
                 self.assertIn("NOT PASSED", o)

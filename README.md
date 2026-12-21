@@ -19,7 +19,8 @@ method; nobody's files are in it.
 > Windows, `bootstrap.ps1` installed and undid itself twice on a Windows 11 PC as a
 > normal user without signing in (2026-12-07); its sign-ins are untested. Expect rough edges and check each step yourself.
 
-**Start here: [GETTING-STARTED.md](GETTING-STARTED.md).**
+**Opened this repo in Claude Code? Just say hi.** It asks you one question and builds your first thing with you in a
+few minutes. To install everything from scratch, start with [GETTING-STARTED.md](GETTING-STARTED.md).
 
 ## What's new
 
@@ -31,11 +32,9 @@ Mac or a Linux desktop (`bootstrap.sh`). A new release comes out every Monday: s
 
 ## What's in here
 
-- `recipes/` - step-by-step setups, nine of them: `agent-email/` (a mailbox for the agents), `new-employee-accounts/` (open accounts like a
-  new hire), `git-as-bus/` (the repo as shared memory and message bus, with a hand-off tool), `drive-for-big-files/` (Drive or any rclone
-  remote for media and backups, with verified copies), `crm-free/` (a free CRM your agent runs), `crm-connectors/` (HubSpot, Airtable and
-  others behind one interface), `reorder-check/` (a weekly supply-order check that never buys anything), `remote-control/` (Claude Code that
-  comes back after a crash; stand-ins on Linux only) and `supplier-catalog-mcp/` (a supplier catalogue your agent can search).
+- `catalog.md` - everything you can build, with time, cost and what each needs. Your agent reads it.
+- `recipes/` - the builds: each tells your own agent what to build and why, and it builds its own version (six quick
+  ones need no account and take five minutes; `recipes/_TEMPLATE.md` is the shape).
 - `templates/` - starter `CLAUDE.md` and `AGENTS.md`, and how to keep the rules
   files of several agent programs as one source. You or your agent write each file.
 - `playbooks/` - how we actually do the work: seven how-tos, updated as we learn (see the list inside).
