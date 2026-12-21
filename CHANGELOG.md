@@ -21,6 +21,15 @@ the notes below and bring in the new files.
 - **One shape for every recipe** (`recipes/_TEMPLATE.md`): what you get, how it's designed, build it, check it works,
   if it goes wrong. A recipe tells your agent what to build; it ships no code, and a test holds that.
 
+- **18 new lessons (21 to 38)** from running our own business with agents: video render checks, posting cadence,
+  what drove views in 52 Shorts, every fix ships with a check, reading ten rows before a number, mail searches that
+  go falsely empty, a browser or a shell per worker, timer jobs that kill their workers, keeping logins off the domain
+  you sell from, tiers for agent keys, and more. See [lessons/](lessons/README.md).
+- **[rules/](rules/README.md):** 25 rules, each with the line for your `CLAUDE.md`. The eight that matter most in the
+  first week are now in `templates/CLAUDE.md` under "How you work"; guide lesson 1.2 lists the rest.
+- **Correction:** the git-as-bus recipe said `merge=union` stops ledger conflicts. GitHub-side merges ignore it (tested
+  2026-12-21; local git honours it). The recipe now says so (lesson 35).
+
 ## 0.3.0 - 2026-12-21
 
 **New: [playbooks/](playbooks/README.md), how we actually do the work.** Seven how-tos from running our own business

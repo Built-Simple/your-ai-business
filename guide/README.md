@@ -87,5 +87,5 @@ something is untested or was tried only once, the lesson says so.
 
 ## Alongside
 
-[Alternatives to the base three](alternatives.md), the [twenty short lessons](../lessons/README.md), the
+[Alternatives to the base three](alternatives.md), the [short lessons](../lessons/README.md), the
 [recipes](../recipes/), the [tool library](../tool-library/index.md) (every tool we tried, with the verdict).

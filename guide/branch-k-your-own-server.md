@@ -23,6 +23,9 @@ Start with the fewest machines that do the job, and keep one list of what runs w
 
 **What we learned:** we ran several machines until the middle of 2026, then in July 2026 wiped all but one machine at home and one cloud server. Fewer machines meant one list we could keep true. We also decided to keep other people's workloads off the machine that holds our own files.
 
+Reach your machine over a private route, not a public hostname on your business domain, and when you remove a route
+also delete its DNS record and access-app entry ([lesson 37](../lessons/37-no-internal-login-pages-on-the-domain-you-sell-from.md)).
+
 ## K2 Containers and what goes where
 
 Give each job its own small box, a container, so one job can't read, fill or break another's. Throwaway work gets a throwaway box, and cleanup only deletes what it made.
