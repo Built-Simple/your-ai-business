@@ -44,6 +44,7 @@ Mac or a Linux desktop (`bootstrap.sh`). A new release comes out every Monday: s
 - `docs/` - live facts, jobs and needs-owner files, plus postmortem, runbook
   and plan templates.
 - `lessons/` - 38 short lessons on running agents safely, each from something that went wrong for us.
+- `examples/` - made-up data to try a build on before you use your own.
 - `rules/` - one rule per file: the line for your `CLAUDE.md`, why, and a good and a bad example.
 - `guide/` - the free course your own agent takes you through: the trunk, lessons 0.1 to 4.4, each with a check that has to pass (`tools/guide`), then ten branches (B to K) of principles and practice that you read and do with your agent, with no check.
 - `setup/` and `profiles/` - the intake questions and four example profiles.

@@ -3,7 +3,7 @@ Format: build recipe v1
 # A one-page website draft
 
 **For:** a business without a site, or with one that needs a fresh page | **Time:** 5 min | **Cost:** $0 |
-**Needs:** no account (it stays on your computer until you choose where to put it) | **Status:** preview
+**Needs:** no account (it stays on your computer until you choose where to put it) | **Safety:** 1 | **Status:** preview
 
 ## What you get
 

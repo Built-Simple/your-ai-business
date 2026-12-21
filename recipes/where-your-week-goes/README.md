@@ -2,7 +2,7 @@ Format: build recipe v1
 
 # Where your week goes, and what to hand to AI first
 
-**For:** anyone, best for a business already running | **Time:** 5 min | **Cost:** $0 | **Needs:** no account |
+**For:** anyone, best for a business already running | **Time:** 5 min | **Cost:** $0 | **Needs:** no account | **Safety:** 1 |
 **Status:** preview
 
 ## What you get
