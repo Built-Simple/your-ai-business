@@ -2,7 +2,7 @@ Format: build recipe v1
 
 # Answers to the ten questions customers always ask
 
-**For:** a business already running | **Time:** 5 min | **Cost:** $0 | **Needs:** no account | **Status:** preview
+**For:** a business already running | **Time:** 5 min | **Cost:** $0 | **Needs:** no account | **Safety:** 1 | **Status:** preview
 
 ## What you get
 

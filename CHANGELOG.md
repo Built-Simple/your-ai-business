@@ -30,6 +30,16 @@ the notes below and bring in the new files.
 - **Correction:** the git-as-bus recipe said `merge=union` stops ledger conflicts. GitHub-side merges ignore it (tested
   2026-12-21; local git honours it). The recipe now says so (lesson 35).
 
+- **Three more quick builds:** a content pack (one idea packed into hooks, a title, a 30-second script, a shot list
+  and a carousel outline), inbox triage on twelve example emails (one of them a trick email the agent must refuse),
+  and an idea bank.
+- **[examples/first-wins/](examples/first-wins/README.md):** made-up mail, a business brief and a week of tasks for an
+  invented bike shop, so you can try a build before you point it at your own data.
+- **Make content:** five new recipes: a carousel maker, watching a video cheaply, a weekly niche report, stats grouped
+  by video length, and an approval step that posts only the exact file you saw.
+- **Every recipe now says its safety level:** 1 reads your files or public pages and writes drafts, 2 reads an account you connect,
+  3 sends, posts or spends, and only after you approve each time.
+
 ## 0.3.0 - 2026-12-21
 
 **New: [playbooks/](playbooks/README.md), how we actually do the work.** Seven how-tos from running our own business

@@ -16,6 +16,19 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [inbox-plan](recipes/inbox-plan/README.md) | How your mail is sorted and answered, before any mailbox is connected | email and inbox | 5 min | no account | preview |
 | [one-page-site-draft](recipes/one-page-site-draft/README.md) | A one-page website draft you open in your browser | something else | 5 min | no account | preview |
 | [customer-answers](recipes/customer-answers/README.md) | Your ten most-asked customer questions, answered once | email and inbox | 5 min | no account | preview |
+| [content-pack](recipes/content-pack/README.md) | One idea fully packed: hooks, title, 30-second script, shot list, carousel outline | content | 5 min | no account | preview |
+| [inbox-triage](recipes/inbox-triage/README.md) | Twelve example emails sorted, two replies drafted, one trick email refused | email and inbox | 5 min | no account | preview |
+| [idea-bank](recipes/idea-bank/README.md) | Every idea saved once in your words, expanded into a week of drafts on request | content | 5 min | no account | preview |
+
+## Make content
+
+| Name | What you get | Fits | Time | Needs | Status |
+|---|---|---|---|---|---|
+| [carousel-maker](recipes/carousel-maker/README.md) | Branded 1080x1350 slides from a short outline, checked for cut-off text | content | 30-45 min | a browser tool (asked first), or none | preview |
+| [watch-a-video-cheaply](recipes/watch-a-video-cheaply/README.md) | Your agent reads a video from a frame grid and a local transcript | content | 30 min | free tools (asked first) | preview |
+| [niche-report](recipes/niche-report/README.md) | A weekly report of what's beating its channel's normal in your niche | content | 45 min | one free tool (asked first) | preview |
+| [stats-by-cohort](recipes/stats-by-cohort/README.md) | Your videos grouped by length, with medians, from the platform's export | content | 20-30 min | no account | preview |
+| [approve-by-preview-id](recipes/approve-by-preview-id/README.md) | "post it" plus an id, and only the exact file you saw goes out | content | 30 min | no account | preview |
 
 ## Run the business
 

@@ -7,6 +7,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIRST = ["start", "catalog", "build", "whats-new", "stuck"]   # first-connect commands (not workflows)
 MARK = "Format: build recipe v1"
+OPTIONAL = "Agent work vs human work"
 SECTIONS = ["What you get", "How it's designed", "Build it", "Check it works", "If it goes wrong", "What changed"]
 LONGEST_BLOCK = 5   # lines inside one fenced block: recipes describe what to build; they don't ship our code
 
@@ -95,9 +96,12 @@ class FirstConnect(unittest.TestCase):
         self.assertGreaterEqual(len(names), 5)
         for n in names:
             t = read("recipes", n, "README.md")
-            heads = re.findall(r"^## (.+)$", t, re.M)
+            heads = [h for h in re.findall(r"^## (.+)$", t, re.M) if h != OPTIONAL]   # optional, after Check it works
             self.assertEqual(heads, SECTIONS, n)
-            self.assertRegex(t, r"(?s)\*\*For:\*\*.*\*\*Time:\*\*.*\*\*Cost:\*\*.*\*\*Needs:\*\*.*\*\*Status:\*\*", n)
+            if OPTIONAL in t:
+                self.assertLess(t.index("## Check it works"), t.index("## " + OPTIONAL), n)
+                self.assertLess(t.index("## " + OPTIONAL), t.index("## If it goes wrong"), n)
+            self.assertRegex(t, r"(?s)\*\*For:\*\*.*\*\*Time:\*\*.*\*\*Cost:\*\*.*\*\*Needs:\*\*.*\*\*Safety:\*\* [123] .*\*\*Status:\*\* (preview|tested 20\d\d-\d\d-\d\d)", n)
 
     def test_build_recipes_carry_no_code(self):
         for n in build_recipes() + ["_TEMPLATE"]:
@@ -132,3 +136,14 @@ class NoBlanketAdd(unittest.TestCase):
                             if bad.search(line) and "never" not in line.lower():
                                 found.append("%s:%d" % (os.path.relpath(os.path.join(d, f), ROOT), n))
         self.assertEqual(found, [])
+
+
+class RecipeLinks(unittest.TestCase):
+    def test_every_relative_link_in_a_build_recipe_resolves(self):
+        bad = []
+        for n in build_recipes():
+            d = os.path.join(ROOT, "recipes", n)
+            for target in re.findall(r"\]\(([^)#\s]+)", read("recipes", n, "README.md")):
+                if "://" not in target and not os.path.exists(os.path.normpath(os.path.join(d, target))):
+                    bad.append("%s -> %s" % (n, target))
+        self.assertEqual(bad, [])

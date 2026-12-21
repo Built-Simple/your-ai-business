@@ -2,7 +2,7 @@ Format: build recipe v1
 
 # Thirty days of post ideas, cheapest to test first
 
-**For:** anyone who posts, or wants to | **Time:** 5 min | **Cost:** $0 | **Needs:** no account | **Status:** preview
+**For:** anyone who posts, or wants to | **Time:** 5 min | **Cost:** $0 | **Needs:** no account | **Safety:** 1 | **Status:** preview
 
 ## What you get
 

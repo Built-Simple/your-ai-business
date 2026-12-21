@@ -3,7 +3,7 @@ Format: build recipe v1
 # An inbox plan your agent can follow later
 
 **For:** anyone with too much mail or too many messages | **Time:** 5 min | **Cost:** $0 | **Needs:** no account
-(the plan is written now; connecting a mailbox is a later recipe) | **Status:** preview
+(the plan is written now; connecting a mailbox is a later recipe) | **Safety:** 1 | **Status:** preview
 
 ## What you get
 

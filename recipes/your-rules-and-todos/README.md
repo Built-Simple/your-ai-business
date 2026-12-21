@@ -2,7 +2,7 @@ Format: build recipe v1
 
 # Your rules and your to-do list
 
-**For:** anyone | **Time:** 5 min | **Cost:** $0 | **Needs:** no account | **Status:** preview
+**For:** anyone | **Time:** 5 min | **Cost:** $0 | **Needs:** no account | **Safety:** 1 | **Status:** preview
 
 ## What you get
 
