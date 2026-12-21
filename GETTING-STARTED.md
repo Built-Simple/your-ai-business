@@ -17,6 +17,19 @@
 finish before the next. Mac: press Cmd+Space, type "Terminal", press Enter. Ubuntu: press Ctrl+Alt+T. Windows: see the next
 box.
 
+**On a Mac or a Linux desktop, one command for everything.** `bootstrap.sh` does steps 1 and 2 for you: it installs git,
+GitHub's tool, Bitwarden's tool and Claude Code from official sources, walks the three sign-ins (GitHub, Bitwarden,
+Claude), makes your private repo `my-ai-os` and opens Claude in it. Claude starts by interviewing you and filling in your
+rules files; after that, step 3 is the same: say **"continue the guide"**. Paste this one line and press Enter:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.sh -o aios-bootstrap.sh && bash aios-bootstrap.sh
+```
+
+Running it again is safe: each step checks first and skips what's done. What is tested (2026-12-18): 918 checks in a Linux
+container, with stand-ins for GitHub, Bitwarden and Claude. What isn't: a real Mac, and a real sign-in. If it stops, it says
+why and what to do; the three steps above still work by hand.
+
 **On Windows.** Plain Windows has its own installer, `bootstrap.ps1`; it needs no administrator rights and no WSL. Open
 PowerShell from the Start menu (a normal window, not "Run as administrator"), paste this one line and press Enter:
 
