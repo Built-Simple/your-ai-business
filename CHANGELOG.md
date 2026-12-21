@@ -5,6 +5,22 @@ A new release comes out every Monday, numbered 0.N.0 and dated, with the changes
 release your copy is from, and `tools/aios-doctor` tells you when a newer one is out. To update, ask your agent to read
 the notes below and bring in the new files.
 
+## Unreleased (comes out with 0.4.0 on 2026-12-28)
+
+- **First connect:** open the repo in Claude Code and say hi. The agent asks one question ("What's your business, and
+  what eats most of your week?"), offers three things it can build for you today, builds one with you and saves it.
+  The welcome is in `.claude/CLAUDE.md`. New commands: `/start`, `/catalog`, `/build`, `/whats-new` and `/stuck`.
+- **The deny list is on from the first open, and longer:** `.claude/settings.json` ships with the list from guide
+  lesson 1.3, which grew from 28 to 54 rules (`.env` files in any folder, the agent's own settings files, more ways
+  of printing a token or force-pushing, Mac and Windows paths). Already have a copy? `tools/guide check 1.3` says how
+  many are missing; paste the new `guide/deny-rules.json` into your `.claude/settings.json` yourself, because the
+  agent is not allowed to edit that file.
+- **[catalog.md](catalog.md):** everything you can build, with time, cost and what each needs.
+- **Six quick builds, no account, about five minutes each:** your rules and to-dos, where your week goes, thirty days
+  of post ideas, an inbox plan, a one-page site draft, and answers to your customers' top questions.
+- **One shape for every recipe** (`recipes/_TEMPLATE.md`): what you get, how it's designed, build it, check it works,
+  if it goes wrong. A recipe tells your agent what to build; it ships no code, and a test holds that.
+
 ## 0.3.0 - 2026-12-21
 
 **New: [playbooks/](playbooks/README.md), how we actually do the work.** Seven how-tos from running our own business

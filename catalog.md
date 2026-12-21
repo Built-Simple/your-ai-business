@@ -1,0 +1,51 @@
+# What you can build
+
+Your agent reads this list to suggest what to build next. Say `/build <name>` to start one, or `/catalog` to see it
+sorted for your business. Each build is a recipe your own agent follows on your computer; nothing here is our software.
+
+**Time** is for the agent's part. **Needs** says if an account, a sign-in or money is involved; the agent asks before
+any of them. **Status:** tested means it has passed our checks on a real setup; preview means it has not yet.
+
+## Start here: no account, under 5 minutes
+
+| Name | What you get | Fits | Time | Needs | Status |
+|---|---|---|---|---|---|
+| [your-rules-and-todos](recipes/your-rules-and-todos/README.md) | Your rules and your first three to-dos | anyone | 5 min | no account | preview |
+| [where-your-week-goes](recipes/where-your-week-goes/README.md) | A map of your repeating work and what to hand to AI first | something else | 5 min | no account | preview |
+| [thirty-days-of-post-ideas](recipes/thirty-days-of-post-ideas/README.md) | Thirty post ideas in two versions, cheapest to test first | content | 5 min | no account | preview |
+| [inbox-plan](recipes/inbox-plan/README.md) | How your mail is sorted and answered, before any mailbox is connected | email and inbox | 5 min | no account | preview |
+| [one-page-site-draft](recipes/one-page-site-draft/README.md) | A one-page website draft you open in your browser | something else | 5 min | no account | preview |
+| [customer-answers](recipes/customer-answers/README.md) | Your ten most-asked customer questions, answered once | email and inbox | 5 min | no account | preview |
+
+## Run the business
+
+| Name | What you get | Fits | Time | Needs | Status |
+|---|---|---|---|---|---|
+| [agent-email](recipes/agent-email/README.md) | A mailbox of the agents' own, never your personal one | email and inbox | 20 min to 1 h | an email account or domain | preview |
+| [new-employee-accounts](recipes/new-employee-accounts/README.md) | Accounts opened for the business, like a new hire's | anyone | 1-2 h once | a password vault | preview |
+| [crm-free](recipes/crm-free/README.md) | A small CRM your agent keeps for you | something else | 5 min | no account | preview |
+| [crm-connectors](recipes/crm-connectors/README.md) | One interface in front of any CRM | something else | 30-60 min per CRM | a CRM account | preview |
+| [reorder-check](recipes/reorder-check/README.md) | A weekly supply-order check that never buys anything | something else | see recipe | no account | preview |
+| [supplier-catalog-mcp](recipes/supplier-catalog-mcp/README.md) | A read-only supplier catalogue your agent can search | something else | see recipe | no account | preview |
+
+## Keep it running
+
+| Name | What you get | Fits | Time | Needs | Status |
+|---|---|---|---|---|---|
+| [git-as-bus](recipes/git-as-bus/README.md) | The repo as every agent's shared memory and message board | anyone | 30-45 min | a free git host | preview |
+| [drive-for-big-files](recipes/drive-for-big-files/README.md) | Video, photos and backups on a cloud drive, with proven copies | content | 30 min | a cloud drive | preview |
+| [remote-control](recipes/remote-control/README.md) | Claude Code you can reach from your phone, back after a restart | anyone | 30 min | a Claude plan | preview |
+
+## How we work (read with your agent)
+
+| Name | What it covers |
+|---|---|
+| [make-a-short](playbooks/make-a-short.md) | From idea to posted |
+| [cut-render-and-qa-a-video](playbooks/cut-render-and-qa-a-video.md) | Editing, framing, loudness and checks |
+| [a-second-reader](playbooks/a-second-reader.md) | How a reader who probes finds bugs |
+| [merge-safely](playbooks/merge-safely.md) | One gate, and checking what really merged |
+| [when-something-breaks](playbooks/when-something-breaks.md) | Stop, evidence, postmortem, a check |
+| [the-tools-we-use](playbooks/the-tools-we-use.md) | Swappable tools and the vault rule |
+| [keep-agents-running](playbooks/keep-agents-running.md) | Cheap health checks, background work, heavy jobs |
+
+New recipes are added each Monday; see [CHANGELOG.md](CHANGELOG.md).

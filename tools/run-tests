@@ -32,6 +32,17 @@ import xml.etree.ElementTree as ET
 
 # Recipes allowed to have no tests today. A new recipe without tests fails.
 NO_TESTS_ALLOWED = ()
+# A build recipe is a README only (tests/test_first_connect.py fails one that holds anything else), so the root suite
+# checks it and it needs no tests of its own.
+BUILD_RECIPE = "Format: build recipe v1"
+
+
+def is_build_recipe(d):
+    try:
+        with open(os.path.join(d, "README.md"), encoding="utf-8") as fh:
+            return fh.readline().strip() == BUILD_RECIPE
+    except OSError:
+        return False
 
 SKIP_DIRS = {"__pycache__", ".git", ".venv", "venv", "node_modules", ".tox", "site-packages"}
 TAIL_LINES = 40
@@ -291,6 +302,9 @@ def main(argv=None):
     totals = {"suites": 0, "tests": 0, "passed": 0, "failed": 0, "skipped": 0}
     for name, cwd, files in discover(root):
         if not files:
+            if name != "tests" and is_build_recipe(cwd):
+                rows.append("%-26s NO TESTS (build recipe: checked by tests/test_first_connect.py)" % name)
+                continue
             if name in allowed:
                 no_tests.append(name)
                 rows.append("%-26s NO TESTS (allowed: on the no-tests list)" % name)

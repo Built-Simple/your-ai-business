@@ -45,7 +45,9 @@ class WorkflowTests(unittest.TestCase):
 
     def test_only_ready_commands_are_installed_and_match_their_source(self):
         cmds = os.path.join(ROOT, ".claude", "commands")  # git keeps no empty folder: absent means none installed
-        self.assertEqual(sorted(os.listdir(cmds)) if os.path.isdir(cmds) else [], [n + ".md" for n in READY])
+        first = ["build.md", "catalog.md", "start.md", "stuck.md", "whats-new.md"]   # first connect, tests/test_first_connect.py
+        have = sorted(os.listdir(cmds)) if os.path.isdir(cmds) else []
+        self.assertEqual([c for c in have if c not in first], [n + ".md" for n in READY])
         for n in READY:
             t = read(".claude", "commands", n + ".md")
             self.assertEqual(read("workflows", n, ".claude", "commands", n + ".md"), t, n)
@@ -105,16 +107,18 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(conditions, ["    if: github.repository == 'Built-Simple/your-ai-business'"])
         self.assertLess(job.index(conditions[0]), job.index("    steps:"))
 
-    def test_every_recipe_is_in_the_readme_once_and_the_count_is_right(self):
+    def test_every_recipe_is_in_the_catalog_once_and_the_readme_points_there(self):
         # ours by name: somebody's own recipe in their own repo is their business
-        ours = ["agent-email", "crm-connectors", "crm-free", "drive-for-big-files", "git-as-bus", "new-employee-accounts", "remote-control", "reorder-check", "supplier-catalog-mcp"]
-        t = read("README.md")
+        ours = ["agent-email", "crm-connectors", "crm-free", "customer-answers", "drive-for-big-files", "git-as-bus",
+                "inbox-plan", "new-employee-accounts", "one-page-site-draft", "remote-control", "reorder-check",
+                "supplier-catalog-mcp", "thirty-days-of-post-ideas", "where-your-week-goes", "your-rules-and-todos"]
+        t, c = read("README.md"), read("catalog.md")
         self.assertEqual(t.count("- `recipes/"), 1)
+        self.assertEqual(t.count("- `catalog.md`"), 1)
         for n in ours:
-            self.assertEqual(t.count("`%s/`" % n), 1, n)
+            self.assertEqual(c.count("(recipes/%s/" % n), 1, n)
             self.assertTrue(os.path.isdir(os.path.join(ROOT, "recipes", n)), n)
-        self.assertIn("nine of them", t)
-        self.assertEqual(len(ours), 9)
+        self.assertEqual(len(ours), 15)
 
     def test_no_page_says_what_is_not_so(self):
         for f, bad in ((("GETTING-STARTED.md",), ("workflows we have built and use", "from the list in `profiles", "Text only here", "harness", "the only wiring")),

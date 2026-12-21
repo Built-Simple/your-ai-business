@@ -1,0 +1,134 @@
+"""Checks that keep first connect, the catalog and the build recipes honest. Run: tools/run-tests"""
+import json
+import os
+import re
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FIRST = ["start", "catalog", "build", "whats-new", "stuck"]   # first-connect commands (not workflows)
+MARK = "Format: build recipe v1"
+SECTIONS = ["What you get", "How it's designed", "Build it", "Check it works", "If it goes wrong", "What changed"]
+LONGEST_BLOCK = 5   # lines inside one fenced block: recipes describe what to build; they don't ship our code
+
+
+def read(*p):
+    with open(os.path.join(ROOT, *p), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def recipes():
+    d = os.path.join(ROOT, "recipes")
+    return sorted(n for n in os.listdir(d) if os.path.isfile(os.path.join(d, n, "README.md")))
+
+
+def build_recipes():
+    return [n for n in recipes() if read("recipes", n, "README.md").startswith(MARK + "\n")]
+
+
+def fenced_blocks(text):
+    """-> [number of lines inside each ``` or ~~~ block]. An unclosed block counts to the end."""
+    out, inside, n, fence = [], False, 0, None
+    for line in text.split("\n"):
+        m = re.match(r"^\s*(```|~~~)", line)
+        if m and not inside:
+            inside, n, fence = True, 0, m.group(1)
+        elif inside and line.strip().startswith(fence):
+            out.append(n)
+            inside = False
+        elif inside:
+            n += 1
+    if inside:
+        out.append(n)
+    return out
+
+
+class FirstConnect(unittest.TestCase):
+    def test_welcome_is_where_claude_code_reads_it_and_asks_one_question(self):
+        t = read(".claude", "CLAUDE.md")
+        self.assertIn("What's your business, and what eats most of your week?", t)
+        for pile in ("**content**", "**email and inbox**", "**something else**"):
+            self.assertIn(pile, t)
+        always = " ".join(t.split("## Every session", 1)[1].split())     # the rules hold after the welcome too
+        for never in ("Never ask for a password, key or code.", "Never install, sign in, spend, send or post anything",
+                      "unless the person says yes to that exact step"):
+            self.assertIn(never, always)
+        self.assertNotIn("<OWNER>", t.replace("`<OWNER>`", ""))   # the blank is named, never left in
+
+    def test_first_connect_commands_exist_and_describe_themselves(self):
+        for n in FIRST:
+            t = read(".claude", "commands", n + ".md")
+            self.assertTrue(t.startswith("---\ndescription: "), n)
+
+    def test_the_agent_cannot_loosen_its_own_settings_or_miss_a_nested_env(self):
+        deny = json.loads(read(".claude", "settings.json"))["permissions"]["deny"]
+        for must in ("Edit(.claude/settings*.json)", "Edit(~/.claude/settings*.json)", "Read(**/.env)", "Read(**/.env.*)"):
+            self.assertIn(must, deny)
+
+    def test_deny_list_is_on_from_the_first_open(self):
+        want = json.loads(read("guide", "deny-rules.json"))["permissions"]["deny"]
+        have = json.loads(read(".claude", "settings.json"))["permissions"]["deny"]
+        self.assertEqual([r for r in want if r not in have], [])
+        self.assertFalse(any(r.startswith("!") for r in have))
+
+    def test_every_recipe_and_playbook_is_in_the_catalog(self):
+        cat = read("catalog.md")
+        for n in recipes():
+            self.assertIn("(recipes/%s/README.md)" % n, cat, n)
+        for f in sorted(os.listdir(os.path.join(ROOT, "playbooks"))):
+            if f.endswith(".md") and f != "README.md":
+                self.assertIn("(playbooks/%s)" % f, cat, f)
+
+    def test_catalog_links_resolve(self):
+        for link in re.findall(r"\]\(([^)#]+)\)", read("catalog.md")):
+            if "://" not in link:
+                self.assertTrue(os.path.exists(os.path.join(ROOT, link)), link)
+
+    def test_quick_wins_need_no_account(self):
+        start = read("catalog.md").split("## Start here", 1)[1].split("\n## ", 1)[0]
+        rows = [l for l in start.split("\n") if l.startswith("| [")]
+        self.assertGreaterEqual(len(rows), 5)
+        for r in rows:
+            self.assertIn("| no account |", r, r)
+
+    def test_build_recipes_have_every_section_in_order(self):
+        names = build_recipes()
+        self.assertGreaterEqual(len(names), 5)
+        for n in names:
+            t = read("recipes", n, "README.md")
+            heads = re.findall(r"^## (.+)$", t, re.M)
+            self.assertEqual(heads, SECTIONS, n)
+            self.assertRegex(t, r"(?s)\*\*For:\*\*.*\*\*Time:\*\*.*\*\*Cost:\*\*.*\*\*Needs:\*\*.*\*\*Status:\*\*", n)
+
+    def test_build_recipes_carry_no_code(self):
+        for n in build_recipes() + ["_TEMPLATE"]:
+            t = read("recipes", n + ".md") if n == "_TEMPLATE" else read("recipes", n, "README.md")
+            long = [k for k in fenced_blocks(t) if k > LONGEST_BLOCK]
+            self.assertEqual(long, [], "%s has a code block over %d lines" % (n, LONGEST_BLOCK))
+            d = os.path.join(ROOT, "recipes", n)
+            if os.path.isdir(d):
+                self.assertEqual(sorted(os.listdir(d)), ["README.md"], "%s holds more than its README" % n)
+
+    def test_the_block_counter_counts(self):   # a check that cannot fail is not a check
+        self.assertEqual(fenced_blocks("a\n```\n1\n2\n```\nb"), [2])
+        self.assertEqual(fenced_blocks("~~~\n" + "x\n" * 7), [8])
+        self.assertEqual(fenced_blocks("no code"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class NoBlanketAdd(unittest.TestCase):
+    def test_no_shipped_text_tells_the_agent_to_stage_everything(self):
+        # a stranger's repo holds .env files, notes and exports; a blanket add is how they leak to a public repo
+        bad = re.compile(r"git add (-A|--all|\.)(?=[\s`]|$)")
+        found = []
+        for d, dirs, files in os.walk(ROOT):
+            dirs[:] = [x for x in dirs if x not in (".git", "tests", "__pycache__")]
+            for f in files:
+                if f.endswith(".md"):
+                    with open(os.path.join(d, f), encoding="utf-8") as fh:
+                        for n, line in enumerate(fh, 1):
+                            if bad.search(line) and "never" not in line.lower():
+                                found.append("%s:%d" % (os.path.relpath(os.path.join(d, f), ROOT), n))
+        self.assertEqual(found, [])
