@@ -43,7 +43,8 @@ Mac or a Linux desktop (`bootstrap.sh`). A new release comes out every Monday: s
 - `todo/` - the goal -> project -> sub-project -> task skeleton.
 - `docs/` - live facts, jobs and needs-owner files, plus postmortem, runbook
   and plan templates.
-- `lessons/` - the v0.1 lessons pack: 20 short lessons on running agents safely.
+- `lessons/` - 38 short lessons on running agents safely, each from something that went wrong for us.
+- `rules/` - one rule per file: the line for your `CLAUDE.md`, why, and a good and a bad example.
 - `guide/` - the free course your own agent takes you through: the trunk, lessons 0.1 to 4.4, each with a check that has to pass (`tools/guide`), then ten branches (B to K) of principles and practice that you read and do with your agent, with no check.
 - `setup/` and `profiles/` - the intake questions and four example profiles.
 - `install.sh` and `tools/aios-doctor` - the one install command, and a plain-words health check.

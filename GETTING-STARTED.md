@@ -145,5 +145,5 @@ and tune them with you, because only you know what good looks like.
 
 ## What to read next
 
-In `~/my-ai-os`, start your agent and say **"continue the guide"** (`guide/README.md`). Or read: `workflows/README.md` (the starter workflows: none ready yet, and why), `lessons/README.md` (twenty short lessons on running agents safely),
+In `~/my-ai-os`, start your agent and say **"continue the guide"** (`guide/README.md`). Or read: `workflows/README.md` (the starter workflows: none ready yet, and why), `lessons/README.md` (short lessons on running agents safely),
 `recipes/` (a mailbox for your agents, a free CRM, Drive for big files, a weekly reorder check), `tool-library/` (every tool we tried, with verdicts and lessons).

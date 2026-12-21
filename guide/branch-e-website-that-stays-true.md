@@ -56,6 +56,9 @@ A form isn't working until a real test message has arrived where someone reads i
 
 **What we learned:** In November 2026 we found a contact form on a site we look after that had thanked every visitor and sent their message nowhere, for a long time. Nobody had ever sent a test message through it. A form's thank-you page proves only that the button works.
 
+Keep logins for your own tools (remote desktop, admin panels) off the domain you sell from: a security scanner can flag
+the whole domain for one login page, and your search traffic goes with it ([lesson 37](../lessons/37-no-internal-login-pages-on-the-domain-you-sell-from.md)).
+
 ## E5 Local directories from public records: a case study
 
 If you publish facts about other people's businesses, publish only facts, each with its source and its date, never opinions. Read this one even if you never build a directory: the rules apply to any page about someone else.

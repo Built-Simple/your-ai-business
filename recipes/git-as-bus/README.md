@@ -52,12 +52,11 @@ python3 $H summary                       # total, open, unacked, acked, blocked,
 python3 $H verify                        # exits 1 on duplicate ids or events for unknown ids
 ```
 
-Put the id in any message that mentions the work, so the thread and the ledger can be joined. Add this line to
-`.gitattributes` so two agents appending on different branches merge cleanly instead of conflicting:
-
-```
-handoffs/ledger.jsonl merge=union
-```
+Put the id in any message that mentions the work, so the thread and the ledger can be joined. Two agents appending
+to the ledger on different branches will conflict when the pull request merges on GitHub: its merge button and API
+ignore the `merge=union` setting (tested 2026-12-21; local git honours it, see lesson 35). If you merge only locally,
+`handoffs/ledger.jsonl merge=union` in `.gitattributes` keeps both sides' lines. For GitHub merges, fix the conflict by
+keeping both sides' lines and run `verify`; the tool here doesn't do this, but you can adapt it to keep each event in its own file so branches never share one (lesson 35).
 
 Run `verify` in CI (or a timer) after merges. Ids carry a random suffix so two clones that both open "001" never
 collide. Tests: `tools/run-tests`.
@@ -79,7 +78,7 @@ collide. Tests: `tools/run-tests`.
 ## Steps for your agent
 
 1. Create a private repo and clone it. Give it the layout above (the template's `templates/` and `todo/` folders start it).
-2. Copy `handoff/` to `tools/handoff/`; add the `.gitattributes` line; run its tests.
+2. Copy `handoff/` to `tools/handoff/`; add the `.gitattributes` line only if you merge locally (lesson 35); run its tests.
 3. Add CI: the handoff tests, `handoff.py verify`, and a secret scan. Allow squash merge; require checks to pass.
 4. Tell each agent, in `CLAUDE.md`: read `CLAUDE.md`, `memory/MEMORY.md`, then your `inbox/` and `handoff list --to <me>`; work in a worktree; answer by PR.
 5. If a sync job mirrors the repo somewhere, write its checkout path in `docs/live-facts.md` as "do not edit".
@@ -93,7 +92,7 @@ collide. Tests: `tools/run-tests`.
 
 ## Failure modes
 
-- **Merge conflict in the ledger.** Missing `merge=union`. Keep both sides' lines; run `verify`.
+- **Merge conflict in the ledger.** Two branches added to the same file, and GitHub-side merges ignore `merge=union` (lesson 35). Keep both sides' lines; run `verify`.
 - **Two agents edit one file.** Give each its own `inbox/`, `outbox/` and report folder; shared files (`live-facts.md`, to-do lists) change by small PRs.
 - **Stale facts.** An undated claim is trusted forever. Date it, give it an owner, re-check on a timer.
 - **Hand-offs rot.** Nothing wakes the recipient. Add a timer that runs `list --open` and flags `STALE` or `OVERDUE`.

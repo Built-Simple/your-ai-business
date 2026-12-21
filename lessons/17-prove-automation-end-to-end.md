@@ -7,3 +7,5 @@
 **How to apply:** Run it once for real and look at the destination: the message received, the file written, the post visible. Keep a canary that exercises the whole path on a schedule.
 
 **Example:** A new wake script returns 200 for a day. The first real check shows no session started. Fix the wake, then confirm one actually arrives.
+
+**See also:** [28. An agent's report on its own run is a claim, not proof](28-an-agents-report-on-its-own-run-is-a-claim.md).

@@ -7,3 +7,5 @@
 **How to apply:** Name the evidence and its time in every status line. "Done" needs the artifact (the file and its size, the merged change, the page returning 200). "Running" needs movement since the last look. Anything older than an hour is "last known <time>: <what>"; look again before repeating it.
 
 **Example:** Bad: "The export is running." Good: "Export: 412 of 600 rows, log tail 03:58 UTC, was 380 at 03:40."
+
+**See also:** [28. An agent's report on its own run is a claim, not proof](28-an-agents-report-on-its-own-run-is-a-claim.md).

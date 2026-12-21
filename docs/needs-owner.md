@@ -16,3 +16,7 @@ beat a long explanation.
 - A refused permission lands here. The agent does not get the same result another way.
 - One ask per item. No multi-step chores: do it yourself, give one paste, or drop it.
 - When done, mark `done <date>`; don't delete the row.
+- An ask goes in this table. A note in a pull request body, a queue file or a chat is not an ask: the owner can't act
+  on what they never see (lesson 29).
+- If an item has been open more than 3 days, say so once in your next report. Don't add a second row for it.
+- If a change needs the owner's review, add a row here and link the change from it.
