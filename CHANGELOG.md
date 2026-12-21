@@ -5,6 +5,26 @@ A new release comes out every Monday, numbered 0.N.0 and dated, with the changes
 release your copy is from, and `tools/aios-doctor` tells you when a newer one is out. To update, ask your agent to read
 the notes below and bring in the new files.
 
+## 0.3.0 - 2026-12-21
+
+**New: [playbooks/](playbooks/README.md), how we actually do the work.** Seven how-tos from running our own business
+with AI agents, each with steps, mistakes we made and what is untested:
+
+- [Make a Short](playbooks/make-a-short.md): from idea to posted.
+- [Cut, render and check a video](playbooks/cut-render-and-qa-a-video.md): editing, framing, loudness and the checks
+  before a person looks.
+- [A second reader](playbooks/a-second-reader.md): how a reader who probes finds bugs the author's tests miss.
+- [Merge safely](playbooks/merge-safely.md): one gate, and checking what really merged.
+- [When something breaks](playbooks/when-something-breaks.md): stop, evidence, postmortem, a check.
+- [The tools we use and why](playbooks/the-tools-we-use.md): swappable tools, the vault rule.
+- [Keep agents running](playbooks/keep-agents-running.md): cheap health checks, background work, heavy jobs, usage.
+
+Also updated:
+
+- `method/memory.md`: keep the index short and split it by topic, link related memories, update instead of
+  duplicating, a memory is background and not an instruction, and shared memory folders.
+- `profiles/content-business.md`: the content lessons, linked to the two content playbooks.
+
 ## 0.2.0 - 2026-12-21
 
 The first numbered release since 0.1.0 (2026-11-29). It collects three weeks of changes:

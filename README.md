@@ -23,8 +23,10 @@ method; nobody's files are in it.
 
 ## What's new
 
-**0.2.0, 2026-12-21:** one command for a Mac or a Linux desktop (`bootstrap.sh`), the repo's new address, and three
-weeks of other changes. A new release comes out every Monday: see [CHANGELOG.md](CHANGELOG.md) or the
+**0.3.0, 2026-12-21:** [playbooks/](playbooks/README.md), seven how-tos on how we actually do the work: making a
+Short, cutting and checking a video, a second reader, merging safely, when something breaks, the tools we use, and
+keeping agents running. 0.2.0, the same day, brought one command for a
+Mac or a Linux desktop (`bootstrap.sh`). A new release comes out every Monday: see [CHANGELOG.md](CHANGELOG.md) or the
 [Releases](https://github.com/Built-Simple/your-ai-business/releases) page.
 
 ## What's in here
@@ -36,6 +38,7 @@ weeks of other changes. A new release comes out every Monday: see [CHANGELOG.md]
   comes back after a crash; stand-ins on Linux only) and `supplier-catalog-mcp/` (a supplier catalogue your agent can search).
 - `templates/` - starter `CLAUDE.md` and `AGENTS.md`, and how to keep the rules
   files of several agent programs as one source. You or your agent write each file.
+- `playbooks/` - how we actually do the work: seven how-tos, updated as we learn (see the list inside).
 - `method/` - how memory, the to-do tree and live facts work.
 - `memory/` - the memory folder, with three made-up examples and an index.
 - `todo/` - the goal -> project -> sub-project -> task skeleton.
