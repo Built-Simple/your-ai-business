@@ -43,7 +43,7 @@ export GH_HOST=github.com
 # prompt goes to claude (also through tmux, also from root to the normal user), so a changed one
 # could become an option for claude instead of a message.
 readonly TEMPLATE="Built-Simple/your-ai-business"
-readonly FIRST_PROMPT="If my rules files are already filled in, say hi and show me my to-do list. Otherwise read setup/intake.md, interview me, then fill in my rules files."
+readonly FIRST_PROMPT="If my rules files are already filled in, say hi and show me my to-do list. Otherwise read local/first-run.json if it exists, then setup/intake.md, interview me (skip what first-run already answered), then fill in my rules files."
 REPO_NAME="${AIOS_REPO_NAME:-my-ai-os}"
 MIN_RAM_MB="${AIOS_MIN_RAM_MB:-3500}"      # a "4 GB" server reports a little under 4096 MB
 MIN_DISK_MB="${AIOS_MIN_DISK_MB:-2048}"
@@ -721,10 +721,17 @@ rules_and_doctor() {
   step "Rules files and a health check"
   if (( DRY_RUN )); then note "[dry run] would copy templates/CLAUDE.md and templates/AGENTS.md if they're missing, then run tools/aios-doctor"; return 0; fi
   for f in CLAUDE.md AGENTS.md; do
-    if [[ -f "$dir/$f" ]]; then skip "$f"
+    if [[ -f "$dir/$f" && -f "$dir/templates/$f" ]] && head -n 1 "$dir/$f" | grep -q 'aios:front-door' && (( $(sed -n '$=' "$dir/$f") <= 10 )); then
+      cp "$dir/templates/$f" "$dir/$f"; ok "$f: the welcome copy, replaced with templates/$f (blanks still to fill in)"
+    elif [[ -f "$dir/$f" ]]; then skip "$f"
     elif [[ -f "$dir/templates/$f" ]]; then cp "$dir/templates/$f" "$dir/$f"; ok "$f, copied from templates/$f (blanks still to fill in)"
     else warn "there is no templates/$f in your repo, so I made no $f"; fi
   done
+  if [[ -f "$PWD/local/first-run.json" && ! -L "$PWD/local/first-run.json" && ! -e "$dir/local/first-run.json" && "$PWD" != "$dir" ]]; then
+    if mkdir -p "$dir/local" && cp "$PWD/local/first-run.json" "$dir/local/first-run.json" && chmod 600 "$dir/local/first-run.json"; then
+      ok "local/first-run.json, copied from this folder (stays on this computer)"
+    else warn "I couldn't copy local/first-run.json, so the setup interview will ask again"; fi
+  fi
   if [[ ! -f "$dir/tools/aios-doctor" ]]; then warn "there is no tools/aios-doctor in your repo, so I checked nothing"; return 0; fi
   if ! python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 7) else 1)' >/dev/null 2>&1; then
     warn "the health check needs python3 3.7 or newer, which isn't here. Install it, then run: python3 $dir/tools/aios-doctor --dir $dir"; return 0

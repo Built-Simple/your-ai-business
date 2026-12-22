@@ -272,7 +272,10 @@ fi
 # ---- 4. rules files --------------------------------------------------------
 step "4. Rules files"
 for f in CLAUDE.md AGENTS.md; do
-  if [ -f "$DIR/$f" ]; then
+  if [ -f "$DIR/$f" ] && [ -f "$DIR/templates/$f" ] && head -n 1 "$DIR/$f" | grep -q 'aios:front-door' && [ "$(sed -n '$=' "$DIR/$f")" -le 10 ]; then
+    if [ "$DRY" = 1 ]; then say "   would replace the welcome copy of $f with templates/$f"
+    else cp "$DIR/templates/$f" "$DIR/$f" && say "   $f: the welcome copy, replaced with templates/$f (blanks still to fill in)"; fi
+  elif [ -f "$DIR/$f" ]; then
     say "   $f: already there (left alone)"
   elif [ "$DRY" = 1 ]; then
     say "   would copy templates/$f to $f"
@@ -282,6 +285,14 @@ for f in CLAUDE.md AGENTS.md; do
     say "   $f: no template found in $DIR/templates (skipped)"
   fi
 done
+
+# What the first-connect welcome learned (local/first-run.json, never in git) comes along, so the interview skips it.
+if [ -f "$PWD/local/first-run.json" ] && [ ! -L "$PWD/local/first-run.json" ] && [ ! -e "$DIR/local/first-run.json" ] && [ "$PWD" != "$DIR" ]; then
+  if [ "$DRY" = 1 ]; then say "   would copy local/first-run.json from this folder"
+  elif mkdir -p "$DIR/local" && cp "$PWD/local/first-run.json" "$DIR/local/first-run.json" && chmod 600 "$DIR/local/first-run.json"; then
+    say "   local/first-run.json: copied from this folder (stays on this computer)"
+  else say "   local/first-run.json: could not copy it, so the setup interview will ask again"; fi
+fi
 
 # ---- 5. harness ------------------------------------------------------------
 step "5. Your agent program ($HARNESS)"
