@@ -56,6 +56,23 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [sign-in-expiry-warning](recipes/sign-in-expiry-warning/README.md) | A to-do a few days before your Claude sign-in runs out | anyone | 20 min | no account | preview |
 | [file-index](recipes/file-index/README.md) | One file listing every file in your repo, so the agent looks before it searches | anyone | 20 min | git | preview |
 
+## Keep it safe
+
+| Name | What you get | Fits | Time | Needs | Status |
+|---|---|---|---|---|---|
+| [safe-model-call](recipes/safe-model-call/README.md) | One safe way to ask a model about an email or web page you don't trust | anyone | 20 min | no account | preview |
+| [secret-scanner](recipes/secret-scanner/README.md) | A check that stops a key being committed and never prints it | anyone | 20 min | no account | preview |
+| [dispatch-guard](recipes/dispatch-guard/README.md) | A stop file, a daily run cap and a budget cap every agent launch must pass | anyone | 20 min | no account | preview |
+| [change-network-settings-safely](recipes/change-network-settings-safely/README.md) | Firewall and remote-login changes with a written plan and a timed undo | anyone | 15 min, then per change | no account | preview |
+
+## Work with several agents
+
+| Name | What you get | Fits | Time | Needs | Status |
+|---|---|---|---|---|---|
+| [feedback-loop](recipes/feedback-loop/README.md) | A weekly step that turns your marks on the agents' work into rule changes you approve | anyone | 15 min | no account | preview |
+| [organise-your-agents](recipes/organise-your-agents/README.md) | A roster and a lane map so every agent knows its job | anyone | 15 min | no account | preview |
+| [multi-agent-workflows](recipes/multi-agent-workflows/README.md) | Four team workflows (review, build, fact-check, research), started one at a time | anyone | 15 min | no account (heavy plan use per run) | preview |
+
 ## How we work (read with your agent)
 
 | Name | What it covers |

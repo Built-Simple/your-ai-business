@@ -42,6 +42,9 @@ the notes below and bring in the new files.
 - **Four more recipes:** a Google review-link kit (QR card and request texts that follow Google's rules),
   a memory-size alarm, a warning before your Claude sign-in runs out, and a file index your agent reads first.
   `templates/CLAUDE.md` now says to read `INDEX.md` first when there is one.
+- **Keep it safe:** four recipes read by a security reviewer: a safe way to ask a model about text you don't trust, a
+  secret scanner that never prints the value, a guard every agent launch must pass, and network changes with a timed undo.
+- **Work with several agents:** a weekly feedback loop, a roster and lane map, and four team workflows you start one at a time.
 - **Every recipe now says its safety level:** 1 reads your files or public pages and writes drafts, 2 reads an account you connect,
   3 sends, posts or spends, and only after you approve each time.
 
