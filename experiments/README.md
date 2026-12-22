@@ -1,6 +1,6 @@
 # Experiments: what we tried, and what happened
 
-65 experiments. Each is something we really tried, written from our notes of that time: the job, the tool, what
+66 experiments. Each is something we really tried, written from our notes of that time: the job, the tool, what
 happened, why it failed if we know, what it cost and when. Where our notes don't say, it says so.
 
 They're starting points, not advice: one try, on our computers, with that version. Tools change; look at the date.
@@ -13,7 +13,7 @@ They're starting points, not advice: one try, on our computers, with that versio
 | [Give an agent new skills](give-an-agent-new-skills.md) | 4 | 2 | 1 | 1 |
 | [Let an agent read the web and files](let-an-agent-read-the-web-and-files.md) | 7 | 4 | 2 | 1 |
 | [Check work before it goes out](check-work-before-it-goes-out.md) | 8 | 3 | 4 | 1 |
-| [Look at numbers without fooling yourself](look-at-numbers-without-fooling-yourself.md) | 8 | 1 | 3 | 4 |
+| [Look at numbers without fooling yourself](look-at-numbers-without-fooling-yourself.md) | 9 | 1 | 4 | 4 |
 
 Every verdict on a single tool, the dropped ones too, is in the [tool library](../tool-library/index.md).
 

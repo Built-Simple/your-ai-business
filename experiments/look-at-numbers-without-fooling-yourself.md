@@ -2,6 +2,14 @@
 
 Things we tried and what happened. [All groups](README.md)
 
+## Score a local model's flags against a second reader before running it at scale
+
+**Partly worked** (2026-12). Tool: a model running on our own graphics card, plus a second reader. Cost: free, but slow.
+
+We asked the local model seven questions about each of 100 research papers, then had a second reader score its flags. About half of its flags were right, and it caught 1 of the 5 problems that had been found blind. A much bigger model, with its weights partly in ordinary memory, answered 10 of 10 test papers but took about 200 seconds a paper against about 45, missed one confirmed problem the smaller one caught, and raised four new flags nobody had scored yet. This is unfinished: we have not re-tested with a stronger model or a review step.
+
+Why, or good to know: At that hit rate, a run over tens of thousands of papers would give mostly noise and miss most real problems. Score against problems found blind, and judge precision and recall separately, before you scale.
+
 ## Predict which videos will do well from their features
 
 **Partly worked** (2026-11). Tool: A small regression model on our own numbers. Cost: free.
