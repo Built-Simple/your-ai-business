@@ -28,7 +28,7 @@ have to be re-taught what the owner already told an earlier one.
 5. **Index.** `memory/MEMORY.md` has one line per memory: `- [Title](file.md) - one-line hook`. No frontmatter, and
    never the memory's content. It is what the agent reads first.
    - **Keep it short.** Only the first part of the index is loaded into the session, so anything far down is never
-     seen. Check how much your tool loads (we have seen a line limit of a couple of hundred lines) and stay well under it.
+     seen. Check how much your tool loads (we saw a cut near 24,400 bytes, seen 2026-11-27 and 2026-11-30; re-check on your version) and stay well under it. The [memory-size alarm](../recipes/memory-size-alarm/README.md) recipe warns you before it happens.
    - **Split by topic when it grows.** Keep the main index to a short list of pointers, and move detail into
      sub-indexes by topic (for example: content, tools, hardware, household). Each sub-index is itself a memory file
      the main index links to, with one line per memory under it.
@@ -80,4 +80,5 @@ See `memory/` for three made-up examples (one `feedback`, one `project`, one `re
 ## What we have not tested
 
 - The index load limit varies by tool and version. We did not measure it for every tool.
+- We measured the byte cut once. The line limit in the earlier text of this page was not confirmed.
 - Sub-indexes assume the agent follows a link when it needs a topic. That works for us, but we have not checked it with every agent.
