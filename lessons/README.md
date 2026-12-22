@@ -42,3 +42,24 @@ Short lessons on running AI agents safely and usefully. Each has the lesson, why
 | 36 | [Timer jobs kill the workers they start, unless KillMode=process](36-timer-jobs-kill-their-children-unless-killmode-process.md) |
 | 37 | [No internal login pages on the domain you sell from](37-no-internal-login-pages-on-the-domain-you-sell-from.md) |
 | 38 | [Three tiers for agent keys, one login per agent](38-three-tiers-for-agent-keys.md) |
+| 39 | [A pattern scan is a help, not the gate](39-scan-is-a-help-not-the-gate.md) |
+| 40 | [Block loopback even when you use an allowlist](40-block-loopback-even-with-an-allowlist.md) |
+| 41 | [Check the licence before you post AI output](41-check-the-licence-before-you-post-ai-output.md) |
+| 42 | [Rehearse a voice agent as text first](42-rehearse-a-voice-agent-as-text-first.md) |
+| 43 | [Child processes inherit your environment, and cron's PATH is small](43-child-processes-inherit-your-env-and-cron-has-a-small-path.md) |
+| 44 | [A deploy tool that reads repo config runs the repo's commands](44-a-deploy-tool-that-reads-repo-config-runs-the-repos-commands.md) |
+| 45 | [Google Places at near-zero cost](45-google-places-at-near-zero-cost.md) |
+| 46 | [Search for an earlier request before you send an outward ask](46-search-for-an-earlier-request-before-an-outward-ask.md) |
+| 47 | [Remote worker sessions that never start: capacity and the wrong environment](47-remote-sessions-stuck-pending.md) |
+| 48 | [Fail-closed allowlists (lists that refuse anything not named): name the new script in the same change](48-fail-closed-allowlists-name-new-scripts-in-the-same-change.md) |
+| 49 | [Scan every ref, identity and log before a repo goes public](49-scan-everything-before-going-public.md) |
+| 50 | [Check shared facts against a measurement before you fan out](50-check-shared-facts-before-fanning-out.md) |
+| 51 | [Deploys ship every import, and a missing gate input fails closed](51-deploys-ship-every-import.md) |
+| 52 | [Test the way the wrapper runs it](52-test-the-way-the-wrapper-runs-it.md) |
+| 53 | [Tests with day limits pin the clock](53-tests-with-day-limits-pin-the-clock.md) |
+| 54 | [Prove a gate can fail, and that it doesn't fail good work](54-prove-a-gate-can-fail.md) |
+| 55 | [Check the bytes after you write a file](55-check-bytes-after-writing.md) |
+| 56 | [Build real shapes, leave off the badges](56-real-shapes-no-badges.md) |
+| 57 | [One throwaway test container per worker](57-one-throwaway-container-per-worker.md) |
+| 58 | [Sandbox runs pass every path explicitly, and you tell first, remove second](58-sandbox-runs-pass-every-path.md) |
+| 59 | [No new round without new input](59-stop-rule-no-new-round-without-new-input.md) |

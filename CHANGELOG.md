@@ -31,6 +31,11 @@ the notes below and bring in the new files.
   what drove views in 52 Shorts, every fix ships with a check, reading ten rows before a number, mail searches that
   go falsely empty, a browser or a shell per worker, timer jobs that kill their workers, keeping logins off the domain
   you sell from, tiers for agent keys, and more. See [lessons/](lessons/README.md).
+- **21 more lessons (39 to 59):** a scan is a help, not the gate; block loopback even with an allowlist; check the
+  licence before posting AI output; rehearse a voice agent as text; child processes inherit your settings; check shared
+  facts before fanning out; prove a gate can fail; tests with day limits pin the clock; a stop rule for endless rounds;
+  and more. Lessons 9, 12, 13, 15 and 20, guide lesson 3.3, three tool pages and the experiments list gained a short
+  addition each. See [lessons/](lessons/README.md).
 - **[rules/](rules/README.md):** 25 rules, each with the line for your `CLAUDE.md`. The eight that matter most in the
   first week are now in `templates/CLAUDE.md` under "How you work"; guide lesson 1.2 lists the rest.
 - **Correction:** the git-as-bus recipe said `merge=union` stops ledger conflicts. GitHub-side merges ignore it (tested

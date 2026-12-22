@@ -648,5 +648,15 @@
   "what": "The first version guessed where the question goes among the options. With the question as the last argument, right after its own option, one real run gave back the test word whole, with no action refused.",
   "why": "The exit code is no guide: this program ends with 0 after some errors, and after a run in which an action was refused. Read the status in its JSON. One short run; the first draft was filed without having been run at all, and said so.",
   "cost": "not recorded"
+ },
+ {
+  "group": "Look at numbers without fooling yourself",
+  "job": "Score a local model's flags against a second reader before running it at scale",
+  "tool": "a model running on our own graphics card, plus a second reader",
+  "outcome": "partly",
+  "date": "2026-12",
+  "what": "We asked the local model seven questions about each of 100 research papers, then had a second reader score its flags. About half of its flags were right, and it caught 1 of the 5 problems that had been found blind. A much bigger model, with its weights partly in ordinary memory, answered 10 of 10 test papers but took about 200 seconds a paper against about 45, missed one confirmed problem the smaller one caught, and raised four new flags nobody had scored yet. This is unfinished: we have not re-tested with a stronger model or a review step.",
+  "why": "At that hit rate, a run over tens of thousands of papers would give mostly noise and miss most real problems. Score against problems found blind, and judge precision and recall separately, before you scale.",
+  "cost": "free, but slow"
  }
 ]

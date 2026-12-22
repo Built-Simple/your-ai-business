@@ -8,4 +8,4 @@
 
 **Example:** A new wake script returns 200 for a day. The first real check shows no session started. Fix the wake, then confirm one actually arrives.
 
-**See also:** [28. An agent's report on its own run is a claim, not proof](28-an-agents-report-on-its-own-run-is-a-claim.md).
+**See also:** [28. An agent's report on its own run is a claim, not proof](28-an-agents-report-on-its-own-run-is-a-claim.md) and [52. Test the way the wrapper runs it](52-test-the-way-the-wrapper-runs-it.md).
