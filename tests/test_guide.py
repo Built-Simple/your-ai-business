@@ -77,6 +77,7 @@ class Base(unittest.TestCase):
                     "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.test", "PYTHONDONTWRITEBYTECODE": "1"}
         self.repo = os.path.join(self.tmp, "my repo")
         shutil.copytree(ROOT, self.repo, ignore=shutil.ignore_patterns(".git", "__pycache__", "local", "tool-library", "recipes"))
+        os.remove(os.path.join(self.repo, "AGENTS.md"))   # the template's welcome copy: the installer or the welcome swaps it out
         self.git("init", "-q", "-b", "main")
         self.git("add", "-A")
         self.git("commit", "-qm", "Initial commit")

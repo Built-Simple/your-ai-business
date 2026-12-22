@@ -222,7 +222,7 @@ def check_rules(r, d):
         r.bad(name, "neither CLAUDE.md nor AGENTS.md exists.",
               "copy templates/CLAUDE.md to CLAUDE.md, then ask your agent to fill it in.")
         return
-    problems = []
+    problems, welcome = [], []
     for f in present:
         try:
             with open(os.path.join(d, f), encoding="utf-8", errors="replace") as fh:
@@ -230,13 +230,22 @@ def check_rules(r, d):
         except OSError:
             problems.append("%s (unreadable)" % f)
             continue
+        if text.startswith("<!-- aios:front-door"):
+            welcome.append(f)
+            continue
         text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
         n = len(PLACEHOLDER.findall(text))
         if n:
             problems.append("%s (%d blanks left)" % (f, n))
+    still = ""
+    if welcome:
+        still = " %s is still the template's welcome copy, not your rules: copy templates/%s over it." % (
+            " and ".join(welcome), " and templates/".join(welcome))
     if problems:
-        r.bad(name, "blanks like <OWNER> are still in " + ", ".join(problems) + ".",
+        r.bad(name, "blanks like <OWNER> are still in " + ", ".join(problems) + "." + still,
               "open your agent here and say: read setup/intake.md, interview me, then fill in every blank in my rules files.")
+    elif welcome:
+        r.bad(name, still.strip(), "then ask your agent to fill it in from setup/intake.md.")
     else:
         r.ok(name, ", ".join(present))
 

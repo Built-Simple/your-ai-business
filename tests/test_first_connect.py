@@ -55,6 +55,40 @@ class FirstConnect(unittest.TestCase):
             self.assertIn(never, always)
         self.assertNotIn("<OWNER>", t.replace("`<OWNER>`", ""))   # the blank is named, never left in
 
+    def test_other_agents_get_the_same_welcome_and_installers_replace_it(self):
+        a = read("AGENTS.md")
+        self.assertTrue(a.startswith("<!-- aios:front-door v1 -->\n"))
+        self.assertIn("`.claude/CLAUDE.md`", a)
+        self.assertLessEqual(len(a.strip().splitlines()), 8)
+        self.assertIn("aios:front-door v1", read(".claude/CLAUDE.md"))   # the welcome replaces it at step 5 too
+        for p in ("install.sh", "bootstrap.sh"):
+            self.assertIn("aios:front-door", read(p), p)
+
+    def test_first_run_answers_are_kept_local_and_read_by_the_interview(self):
+        w = read(".claude/CLAUDE.md")
+        for field in ("`want`", "`want_text`", "`business`", "local/first-run.json"):
+            self.assertIn(field, w)
+        self.assertIn("local/", read(".gitignore").splitlines())
+        self.assertIn("local/first-run.json", read("setup/intake.md"))
+        prompts = [re.search(r"FIRST_PROMPT=\"([^\"]+)\"", read("bootstrap.sh")).group(1),
+                   re.search(r"\$script:FirstPrompt = '([^']+)'", read("bootstrap.ps1")).group(1)]
+        self.assertEqual(prompts[0], prompts[1])
+        self.assertIn("local/first-run.json", prompts[0])
+
+    def test_stuck_note_stays_local_and_holds_no_secrets(self):
+        s = read(".claude/commands/stuck.md")
+        self.assertIn("local/stuck.md", s)
+        self.assertIn("Never a password", s)
+        self.assertIn("never the contents of their files", s)
+        self.assertIn("Never send anything for them", s)
+        self.assertIn("follow `/stuck`", read(".claude/CLAUDE.md"))
+
+    def test_the_welcome_ends_with_how_to_keep_it_and_stops(self):
+        w = read(".claude/CLAUDE.md")
+        self.assertIn("GETTING-STARTED.md", w)
+        self.assertIn("Don't run it for them", " ".join(w.split()))
+        self.assertIn("experiments/", w)
+
     def test_first_connect_commands_exist_and_describe_themselves(self):
         for n in FIRST:
             t = read(".claude", "commands", n + ".md")

@@ -15,6 +15,12 @@ the notes below and bring in the new files.
   of printing a token or force-pushing, Mac and Windows paths). Already have a copy? `tools/guide check 1.3` says how
   many are missing; paste the new `guide/deny-rules.json` into your `.claude/settings.json` yourself, because the
   agent is not allowed to edit that file.
+- **The welcome remembers.** It saves what you said (`local/first-run.json`, kept on your computer, never in git), and
+  the setup interview after install skips what you already answered. It ends with the one install command and what it
+  changes, then stops. `/stuck` writes a short note (`local/stuck.md`, no passwords and none of your files) that you
+  can paste into a help request yourself.
+- **Other agents too:** `AGENTS.md` sends Codex, Gemini and other agents to the same welcome. On a Mac or Linux the
+  installers swap it for your own rules file when they make your private copy; on Windows the setup interview does.
 - **[catalog.md](catalog.md):** everything you can build, with time, cost and what each needs.
 - **Six quick builds, no account, about five minutes each:** your rules and to-dos, where your week goes, thirty days
   of post ideas, an inbox plan, a one-page site draft, and answers to your customers' top questions.

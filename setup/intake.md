@@ -6,6 +6,11 @@ profile decides the harness, model provider, memory store, connectors and approv
 
 ## The nine questions
 
+If `local/first-run.json` exists, they already answered the first-connect question. Don't ask again what it answers:
+use `business` for question 1 and `want_text` for question 9, and read both back in one line so they can correct them.
+For question 9 the `want` code suggests the branches: `content` is C (and B if they have an NVIDIA card), `email` is
+D, `other` means ask as usual. Still ask for a yes before you run `tools/guide branch`.
+
 1. **Who and what.** Is this for a business, a person, or a site? How many people and roles? What are the three to five
    jobs it should do first?
 2. **Data.** What kinds of data will the agents touch? Name regulated data on its own: health information, payment
@@ -44,7 +49,8 @@ profile decides the harness, model provider, memory store, connectors and approv
 ## The rules files
 
 The same answers fill the blanks in `CLAUDE.md` and `AGENTS.md` (lesson 1.2 copies the templates and checks `CLAUDE.md`). Ask only
-about a blank the answers above don't cover, so nobody is interviewed twice.
+about a blank the answers above don't cover, so nobody is interviewed twice. If `AGENTS.md` still starts with
+`<!-- aios:front-door v1 -->`, it is the template's welcome, not their rules: copy `templates/AGENTS.md` over it first.
 
 ## Taking them through the guide
 

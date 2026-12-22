@@ -40,6 +40,7 @@ Each line has its reasons in `rules/`.
 4. `docs/jobs.md`: what is running now and who owns it.
 5. `docs/needs-owner.md`: what is waiting on <OWNER>.
 6. `INDEX.md`, if there is one: read it before you search for a file.
+7. `catalog.md`: everything you can build next, before you design something from scratch.
 
 When the owner says "continue the guide": run `python3 tools/guide next` and follow `setup/intake.md`, "Taking them through the guide".
 

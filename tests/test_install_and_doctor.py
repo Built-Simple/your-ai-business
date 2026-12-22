@@ -749,10 +749,42 @@ class InstallTests(Base):
         self.assertIn("gh repo create pat/my-ai-os --private --template Built-Simple/your-ai-business --clone", self.calls())
         self.assertTrue(os.path.isfile(os.path.join(d, "CLAUDE.md")))
         self.assertTrue(os.path.isfile(os.path.join(d, "AGENTS.md")))
+        for f in ("CLAUDE.md", "AGENTS.md"):   # the welcome's AGENTS.md is replaced, never kept in a private repo
+            with open(os.path.join(d, f)) as fh, open(os.path.join(ROOT, "templates", f)) as want:
+                self.assertEqual(fh.read(), want.read(), f)
+        self.assertIn("the welcome copy, replaced", out)
         self.assertIn("aios-doctor: checking my-ai-os", out)
         self.assertIn("blanks like <OWNER>", out)   # fresh template: doctor says what is left
         self.assertIn("vendor's own installer", out)  # claude not installed: prints, never installs
         self.assertNotIn("sudo", self.calls())
+
+    def test_first_run_answers_come_along_and_a_dry_run_copies_nothing(self):
+        self.add_stub("gh", STUB_GH)
+        os.makedirs(os.path.join(self.tmp, "local"))
+        with open(os.path.join(self.tmp, "local", "first-run.json"), "w") as fh:
+            fh.write('{"want": "content", "want_text": "posts", "business": "A bike shop."}\n')
+        code, out = self.install("--dry-run")
+        self.assertEqual(code, 0, out)
+        self.assertIn("would copy local/first-run.json", out)
+        self.assertFalse(os.path.exists(os.path.join(self.home, "my-ai-os", "local", "first-run.json")))
+        code, out = self.install()
+        self.assertEqual(code, 0, out)
+        with open(os.path.join(self.home, "my-ai-os", "local", "first-run.json")) as fh:
+            self.assertIn("A bike shop.", fh.read())
+
+    def test_an_agents_file_the_owner_wrote_is_never_replaced(self):
+        self.add_stub("gh", STUB_GH)
+        self.install()
+        d = os.path.join(self.home, "my-ai-os")
+        kept = {"# My rules\n<!-- aios:front-door v1 -->\n",                      # marker not on line 1
+                "<!-- aios:front-door v1 -->\n" + "my own line\n" * 12}           # marker kept, file grown
+        for text in kept:
+            with open(os.path.join(d, "AGENTS.md"), "w") as fh:
+                fh.write(text)
+            code, out = self.install()
+            self.assertEqual(code, 0, out)
+            with open(os.path.join(d, "AGENTS.md")) as fh:
+                self.assertEqual(fh.read(), text)
 
     def test_rerun_is_safe_and_keeps_edits(self):
         self.add_stub("gh", STUB_GH)
@@ -854,6 +886,13 @@ class DoctorTests(DoctorHelpers):
         self.assertIn("All required checks passed", out)
         self.assertIn("up to date", out)
         self.assertNotIn("[FIX]", out)
+
+    def test_the_templates_welcome_agents_file_is_not_taken_for_rules(self):
+        d = self.green()
+        shutil.copy(os.path.join(ROOT, "AGENTS.md"), os.path.join(d, "AGENTS.md"))
+        code, out = self.doctor(d)
+        self.assertEqual(code, 1, out)
+        self.assertIn("welcome copy", out)
 
     def test_output_never_contains_tokens_or_file_content(self):
         d = self.green()

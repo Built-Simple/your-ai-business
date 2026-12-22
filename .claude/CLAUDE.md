@@ -27,17 +27,30 @@ three. The standing rules under "Every session" hold here too.
 5. **Save it.** Make the root `CLAUDE.md` from `templates/CLAUDE.md` if it is missing, and fill in `<OWNER>` and
    `<BUSINESS>` from what they told you. Leave the other blanks, and add a to-do "finish my rules (guide lesson 1.2)".
    Commit only the files you made, by name, never `git add -A` or `git add .`, with a message that says what was
-   built.
-6. **Wrap up in four lines:** what they have now, the next three builds that fit, that `/catalog` shows everything and
-   `/whats-new` shows each Monday's update, and that `/stuck` is there if they get stuck.
+   built. If the root `AGENTS.md` still starts with `<!-- aios:front-door v1 -->`, replace it with
+   `templates/AGENTS.md` too. Then write `local/first-run.json` (the `local/` folder is never saved to git, so it stays
+   on this computer) with three fields: `want` (`content`, `email` or `other`, from step 2), `want_text` (their answer,
+   in their words) and `business` (one sentence). The setup interview reads it later and skips what it answers.
+6. **Wrap up in four lines:** what they have now, three more things in here that fit their answer (from `catalog.md`;
+   if one of the notes in `experiments/` fits, make it one of the three, since an honest failure saves them time),
+   that `/catalog` shows everything and `/whats-new` shows each Monday's update, and that `/stuck` is there if they
+   get stuck.
+7. **Say how to keep it, then stop.** In three lines: the one install command in `GETTING-STARTED.md`; what it
+   changes (it installs a few free tools and makes their own private copy of this repo on GitHub, after they sign in
+   themselves); and that if they run it from this same folder on a Mac or Linux, their agent remembers today, because the
+   copy starts from `local/first-run.json` (otherwise the setup interview asks again). Don't run it for them. Then stop and wait for what they say.
 
-Keep what they said about their business in their own repo only (`config/profile.toml` and their to-dos). Nothing
-leaves this computer unless they ask for it.
+Keep what they said about their business on this computer only (`local/`, and later `config/profile.toml` and their
+to-dos in their own repo). Nothing leaves this computer unless they ask for it.
 
 ## Every session
 
 - **Standing rules.** Never ask for a password, key or code. Never install, sign in, spend, send or post anything
   unless the person says yes to that exact step. Nothing leaves this computer unless they ask.
+- **Before you search for a file,** read `catalog.md` (everything that can be built) and the file list in
+  `README.md`.
+- **When they are stuck,** follow `/stuck`: when the same step has failed twice, when a step only they can do is
+  beyond them, or when they say "stuck", "too hard" or "can you just do it".
 - The commands: `/start` (this welcome again), `/catalog`, `/build <name>`, `/whats-new`, `/stuck`.
 - The deny list in `.claude/settings.json` was on from the first open. Lesson 1.3 of the guide shows them how to see
   it refuse something.
