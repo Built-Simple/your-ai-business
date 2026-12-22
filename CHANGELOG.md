@@ -7,6 +7,7 @@ the notes below and bring in the new files.
 
 ## Unreleased (comes out with 0.4.0 on 2026-12-28)
 
+- **One paid-help line everywhere:** GETTING-STARTED's Paid help and `/stuck` both point to built-simple.ai/your-ai-business/. `/stuck` gives the setup price as $999 and never promises a free or discounted setup.
 - **First connect:** open the repo in Claude Code and say hi. The agent asks one question ("What's your business, and
   what eats most of your week?"), offers three things it can build for you today, builds one with you and saves it.
   The welcome is in `.claude/CLAUDE.md`. New commands: `/start`, `/catalog`, `/build`, `/whats-new` and `/stuck`.
