@@ -13,6 +13,7 @@ Last checked: 2026-12-21
 5. **Check what you already have first.** Before you brief an install or call something a gap, search your own repo and folders for the tool. It may already be in use. We once planned a "first install" of a video model that had been running for weeks. A one-line search would have caught it.
 6. **Free accounts on business email, never personal.** If a job needs a free account, make it on a business address you control. Keep a row for it in your accounts list the same day. A site that bars agents or second accounts gets a human question first. A captcha, phone check or ID check goes to a human.
 7. **A password vault the agent uses without reading.** The agent can fill a login or run a command with a credential injected, but it never sees the value. See "The vault rule" below.
+8. **Keep your own copy.** Keep each workflow's state in files you can copy, treat a free tier as a loan, pin versions, and give any tool with no second option a dated exit note. See the rule [Keep every tool swappable](../rules/swappable-tools.md).
 
 ## The vault rule
 

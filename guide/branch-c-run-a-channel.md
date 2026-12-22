@@ -20,6 +20,8 @@ Each test asks one question, changes one thing, and has its pass mark written do
 
 **What we learned:** in November 2026 a one-week read of our history channel said map and border topics were doing worst. Four days later fresh numbers said the opposite: some of those same topics had the best first days. Both reads were on a handful of videos. When we did hold a bar, it helped: we tried an AI video tool with a pass mark of three clean tries out of four, got two, and dropped it without arguing. The principle: small tests swing on noise, so decide the bar first and do not trust a verdict from a few posts.
 
+**Name your audience first.** Two readers need different pieces. One already runs a business and wants to make it AI-driven ("Convert"). The other wants to start a new business built around AI and has no idea where to begin ("Start": picture someone who wants a food truck and has heard of AI for years). Say in each piece, page or later ad which one it's for. Don't blur both into one pitch.
+
 ## C2 The approval page: post, fix, no
 
 You approve on one page, in three plain words, and each word means one thing. Your agent never treats "fix" as "post it".
@@ -103,3 +105,5 @@ If you want to say how much your agent did on its own, log every single thing th
 **How you know it works:** ask your agent how many things you did for the channel this week, by kind. It should answer from the log, and the log should have lines from the days you remember helping.
 
 **What we learned:** we started our own log in November 2026, so everything before that is uncounted and our early totals are too low. Writing it down showed how much of the direction was ours: ideas, ratings, corrections, rules and taps, not just approvals. The same month three posts missed their time slots because each was waiting for a person's tap. The principle: "the AI did it" is only honest next to a count of what the human did.
+
+**A channel's "About" write can erase fields.** On YouTube, as we saw it 2026-12 (re-check), writing one settings part replaces that whole part, so anything you leave out is dropped. Save a copy first, write, then re-read, and retry the read once: old text can show for about a minute.

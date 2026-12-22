@@ -37,6 +37,9 @@ Work an agent starts in the background may be killed when its session or turn en
 - With systemd, a one-time service that starts a long job and then exits can take the job with it. Tell the service not to kill leftover processes when the main one exits (for systemd that is the `KillMode=process` setting). Test it by exiting the launcher and checking the job is still alive.
 - Many setups also cap how long any background command can run. A wait longer than the cap produces nothing, so give long waits a re-check loop instead.
 - When you hand work to an agent, say whether it should work in the foreground or start a service.
+- **A stop or interrupt can kill background work too.** In one setup, pressing stop in a chat killed every background agent that chat had started, all in the same second, with no completion message. After any interrupt, list your running jobs, check whether they all stopped at the same moment, and restart each with the same inputs.
+- **Run a model job in its own process group, and kill the whole group.** A `timeout` wrapper killed only its own shell while the model processes it started lived on as orphans, which then loaded a second copy of a 15 GB model and ran the machine out of memory (2026-11-22). Start long jobs with `setsid` (it gives the job its own process group) and, on cancel or timeout, kill the group and wait for it before releasing any lock.
+- **Give long units a hard stop.** For systemd, `RuntimeMaxSec=` ends a unit that has run too long, and `KillMode=process` (see above) keeps its children alive when the parent exits. Choose each on purpose: one protects you from hangs, the other from early death.
 
 ## One heavy job at a time
 
@@ -62,10 +65,14 @@ Most AI plans share one allowance that resets weekly. A fleet that spends the we
 - Keep a reserve for weekends. Once, a limit hit on a Saturday and every agent stopped for about a day with no alarm.
 - Work that uses local models or your own hardware does not draw from the plan, so keep that busy.
 - Mechanical jobs can use smaller models or an API key with its own credit.
+- **Clear the chat daily and leave a hand-off file.** See [lesson 71](../lessons/71-keep-a-state-file-and-read-it-first.md). Start big builds in a fresh worker, never in an old one with a huge history.
+- **Spend follows results.** When a plan runs hot, cut the spend that is not producing results first: repeat wake-ups, relays between agents, and reviews of low-risk changes. Ask of any routine job whether a plain script can do it with no model call, and whether it can run once a day instead of hourly.
 
 ## A durable record for one-off deadlines
 
 A once-only reminder ("check this at 3 on Friday") that lives only in an agent's memory is lost when that chat ends. Write it to a file or a table with a due time, and have a timer script read it. Mark it done when it fires, so it does not repeat.
+
+- **Write the row before you mark the alert handled.** We once got a single warning, five days before a sign-in expired, and handled it by moving it to a "done" folder. The check worked, but nothing durable remained, and the warning could never fire again for that expiry. We found the deadline by chance with under four days left. When you handle an alert about a hard deadline, first write the task or open-loop row, then close the alert.
 
 ## Mistakes we made
 

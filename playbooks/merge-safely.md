@@ -28,6 +28,14 @@ So after every merge:
 3. A two-parent merge commit means something else merged it, using the default method. Find out what. Check automations, other sessions, and any token or app with merge rights.
 4. If the gate refused and the PR merged anyway, treat that as an incident. See [When something breaks](when-something-breaks.md).
 
+## Merging many changes at once
+
+Approving each merge by hand gets tiring fast, so batch it. One script takes the whole list of ready changes, checks each exact commit, and merges them in order. Three rules:
+
+1. **Use `set -o pipefail`.** A gate check written as `check | tail -1 || skip` ignores the gate's refusal, because the pipe reports the status of `tail`, not the check. One change merged that way on a placeholder reader line. Add `pipefail`, or don't pipe a gate at all.
+2. **Run one serial queue, not one waiting loop per change.** Seven background loops each waited with `pgrep -f "merge-script"`. That search matches full command lines, including the loop's own, so each saw itself and waited forever for over an hour (2026-12-21). For each change in order the queue should skip it if merged, wait for its runs, then merge.
+3. **Suspect your own timers first.** When a change merges on its own within seconds, find which of your own scheduled jobs did it before blaming a person (see "After the merge" above).
+
 ## When the gate refuses
 
 - **Report it. Do not route around it.** Say what was refused and why. See [Never achieve a refused step another way](../lessons/03-never-achieve-a-refused-step-another-way.md).
@@ -58,6 +66,10 @@ Ask: what broke so that the exception became the default? Repair that.
 - **Do not trust `git branch --no-merged`.** A squash-merged branch always reads as unmerged. Check content per branch before deleting anything.
 - **Worktrees share one stash.** All worktrees of a repo share one `git stash` list. A `stash pop` in one can take another's stash. Use a work-in-progress commit or a patch file instead.
 - **Open follow-up work after the merge, not before.** Wait until the script says the PR is merged.
+- **A queued workflow has no check runs yet.** GitHub lists check runs only once a job starts. A change that looks green on the check-run list by itself may still have a workflow waiting. Read both the workflow runs and the check runs for the exact commit.
+- **A change answers for what it adds.** The gate refuses new problems, not old ones, so a change is judged on what it brings in.
+- **Never run `git checkout -B` on a branch name that already exists.** Every worktree shares one set of branch names, so this silently moves another agent's branch. To fix someone else's change, check out its exact commit in a detached state, merge there, and push to the branch with a plain push. If the push is rejected, someone else got there first. Read their version before doing anything else.
+- **Don't stack changes.** If change B is based on change A's branch, merging A with the script deletes that branch and GitHub closes B. Open every change against main. If two touch the same file, wait for the first to merge and branch the second fresh. If a stack already exists, tell whoever merges "bottom-up only".
 
 ## Quick checklist
 

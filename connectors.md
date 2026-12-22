@@ -25,3 +25,6 @@ A connector that needs a login on an app you don't control is a connector the ag
 - Install commands live on the vendor's page. If you add one here, add the link, not a copy of the page.
 - Never put a token in this file. Name the vault item.
 - Mark a connector you have not run yourself as untested.
+- **If a connector doesn't load, check in this order:** restart the agent, read its debug output, confirm the program is installed, run its command by hand. See [lesson 65, Fix a broken MCP connector in four steps](lessons/65-fix-a-broken-mcp-connector-in-four-steps.md).
+- **Pass secrets by reference, `${NAME}` only.** Never paste a token into a config file.
+- **Check where your client reads its config.** The file differs by client and operating system, and moves between versions. Look it up on the vendor's page and date the note.
