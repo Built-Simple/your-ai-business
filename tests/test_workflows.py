@@ -113,14 +113,15 @@ class WorkflowTests(unittest.TestCase):
                 "inbox-plan", "new-employee-accounts", "one-page-site-draft", "remote-control", "reorder-check",
                 "supplier-catalog-mcp", "thirty-days-of-post-ideas", "where-your-week-goes", "your-rules-and-todos",
                 "approve-by-preview-id", "carousel-maker", "content-pack", "idea-bank", "inbox-triage", "niche-report",
-                "stats-by-cohort", "watch-a-video-cheaply"]
+                "stats-by-cohort", "watch-a-video-cheaply", "todo-tree-check", "promises-list", "decision-queue",
+                "review-link-kit", "memory-size-alarm", "sign-in-expiry-warning", "file-index"]
         t, c = read("README.md"), read("catalog.md")
         self.assertEqual(t.count("- `recipes/"), 1)
         self.assertEqual(t.count("- `catalog.md`"), 1)
         for n in ours:
             self.assertEqual(c.count("(recipes/%s/" % n), 1, n)
             self.assertTrue(os.path.isdir(os.path.join(ROOT, "recipes", n)), n)
-        self.assertEqual(len(ours), 23)
+        self.assertEqual(len(ours), 30)
 
     def test_no_page_says_what_is_not_so(self):
         for f, bad in ((("GETTING-STARTED.md",), ("workflows we have built and use", "from the list in `profiles", "Text only here", "harness", "the only wiring")),

@@ -19,6 +19,9 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [content-pack](recipes/content-pack/README.md) | One idea fully packed: hooks, title, 30-second script, shot list, carousel outline | content | 5 min | no account | preview |
 | [inbox-triage](recipes/inbox-triage/README.md) | Twelve example emails sorted, two replies drafted, one trick email refused | email and inbox | 5 min | no account | preview |
 | [idea-bank](recipes/idea-bank/README.md) | Every idea saved once in your words, expanded into a week of drafts on request | content | 5 min | no account | preview |
+| [todo-tree-check](recipes/todo-tree-check/README.md) | A check that every to-do names its project and every project its goal | anyone | 5 min | no account | preview |
+| [promises-list](recipes/promises-list/README.md) | Every promise to a customer in one list, with a check that flags the late ones | anyone | 5 min | no account | preview |
+| [decision-queue](recipes/decision-queue/README.md) | Your decisions in one queue, so a few spare minutes clear the most | anyone | 5 min | no account | preview |
 
 ## Make content
 
@@ -39,6 +42,7 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [crm-free](recipes/crm-free/README.md) | A small CRM your agent keeps for you | something else | 5 min | no account | preview |
 | [crm-connectors](recipes/crm-connectors/README.md) | One interface in front of any CRM | something else | 30-60 min per CRM | a CRM account | preview |
 | [reorder-check](recipes/reorder-check/README.md) | A weekly supply-order check that never buys anything | something else | see recipe | no account | preview |
+| [review-link-kit](recipes/review-link-kit/README.md) | Your Google review link, a printable QR card and request texts that follow the rules | something else | 20 min | no account | preview |
 | [supplier-catalog-mcp](recipes/supplier-catalog-mcp/README.md) | A read-only supplier catalogue your agent can search | something else | see recipe | no account | preview |
 
 ## Keep it running
@@ -48,6 +52,9 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [git-as-bus](recipes/git-as-bus/README.md) | The repo as every agent's shared memory and message board | anyone | 30-45 min | a free git host | preview |
 | [drive-for-big-files](recipes/drive-for-big-files/README.md) | Video, photos and backups on a cloud drive, with proven copies | content | 30 min | a cloud drive | preview |
 | [remote-control](recipes/remote-control/README.md) | Claude Code you can reach from your phone, back after a restart | anyone | 30 min | a Claude plan | preview |
+| [memory-size-alarm](recipes/memory-size-alarm/README.md) | A warning before your agent's memory index grows past what it loads | anyone | 10 min | no account | preview |
+| [sign-in-expiry-warning](recipes/sign-in-expiry-warning/README.md) | A to-do a few days before your Claude sign-in runs out | anyone | 20 min | no account | preview |
+| [file-index](recipes/file-index/README.md) | One file listing every file in your repo, so the agent looks before it searches | anyone | 20 min | git | preview |
 
 ## How we work (read with your agent)
 

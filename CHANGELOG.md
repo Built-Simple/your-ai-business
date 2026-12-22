@@ -37,6 +37,11 @@ the notes below and bring in the new files.
   invented bike shop, so you can try a build before you point it at your own data.
 - **Make content:** five new recipes: a carousel maker, watching a video cheaply, a weekly niche report, stats grouped
   by video length, and an approval step that posts only the exact file you saw.
+- **Three more quick builds for running things:** a to-do tree check, a promises list that flags late promises, and a
+  decision queue for short sit-downs with your agents.
+- **Four more recipes:** a Google review-link kit (QR card and request texts that follow Google's rules),
+  a memory-size alarm, a warning before your Claude sign-in runs out, and a file index your agent reads first.
+  `templates/CLAUDE.md` now says to read `INDEX.md` first when there is one.
 - **Every recipe now says its safety level:** 1 reads your files or public pages and writes drafts, 2 reads an account you connect,
   3 sends, posts or spends, and only after you approve each time.
 
