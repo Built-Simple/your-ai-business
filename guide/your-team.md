@@ -1,7 +1,8 @@
 # Claude Code agent team setup: one main chat, project chats, no work from you
 
 Your agent sets up a main chat and a chat for each of your projects, all on your own computer and all reachable from your phone. They
-start when you sign in, come back after a crash or a restart as the same conversations, and one command removes it all.
+start when you sign in, come back after a crash or a restart as the same conversations, and one command removes it all. To decide what each chat owns, see
+[organise-your-agents](../recipes/organise-your-agents/README.md).
 
 > **Not proven on a real computer yet.** Tested with stand-ins for Claude Code, systemd and launchd on Linux (2026-11-28). Windows is a
 > design: the commands are shown and nothing can run them. What we know from Anthropic's pages was read on 2026-11-28.
