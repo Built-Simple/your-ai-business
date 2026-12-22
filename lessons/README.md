@@ -63,3 +63,15 @@ Short lessons on running AI agents safely and usefully. Each has the lesson, why
 | 57 | [One throwaway test container per worker](57-one-throwaway-container-per-worker.md) |
 | 58 | [Sandbox runs pass every path explicitly, and you tell first, remove second](58-sandbox-runs-pass-every-path.md) |
 | 59 | [No new round without new input](59-stop-rule-no-new-round-without-new-input.md) |
+| 60 | [A subscription app needs payment-event webhooks, and card fees live outside your books](60-subscription-webhooks-need-invoice-events.md) |
+| 61 | [Use many agents only for work that can run in parallel](61-use-many-agents-only-for-parallel-work.md) |
+| 62 | [Get seen three ways, and give each one a feedback loop (unproven)](62-get-seen-three-ways-each-with-a-feedback-loop.md) |
+| 63 | [Keep personal data in a separate "people zone", and collect only first-party data](63-keep-personal-data-in-a-separate-people-zone.md) |
+| 64 | [Nine Blender traps that made a render look wrong, and the check for each](64-nine-blender-traps.md) |
+| 65 | [Fix a broken MCP connector in four steps, in this order](65-fix-a-broken-mcp-connector-in-four-steps.md) |
+| 66 | [When SSH fails, read the error before you assume the machine is down](66-when-ssh-fails-read-the-error-first.md) |
+| 67 | [Send work to a local model only when its output is much longer than your prompt](67-local-model-only-when-output-is-much-longer.md) |
+| 68 | [Write cold email so an assistant reading it first would pass it on (untested idea)](68-write-cold-email-an-ai-inbox-can-pass-on.md) |
+| 69 | [Our view: one competent person with agents, and good work leaves less to read](69-one-competent-person-with-agents.md) |
+| 70 | [A shared Drive file can carry messages from a cloud agent that can't reach your machine](70-a-shared-drive-file-as-a-spool.md) |
+| 71 | [Keep a STATE file in the repo, and read it first after every clear](71-keep-a-state-file-and-read-it-first.md) |

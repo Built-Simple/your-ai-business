@@ -53,11 +53,17 @@ Treat approval as the release, not as staging. If your uploader runs on a schedu
 
 Changing the title or description after approval changes the file's fingerprint, so the approval no longer matches. Edit, re-run the checks, approve again.
 
+- **Check the upload record before you say what state an item is in.** A working file's "approval pending" label can be out of date, because the uploader doesn't always update it. Seen 2026-12: a stale label nearly led to re-cutting a video that was already live. Before you say anything about an item's state, plan a re-cut, or pitch a new subject, search the upload record (video id, publish time, privacy) and the titles already out. A public video is not re-cut, and a public subject is not rebuilt.
+- **Some posting tools refuse a video with no audio track.** Ours refused silent video at the Instagram step, after the render cost was spent. Add a quiet music bed (check its licence and credit line first) or narration before the file goes to the poster.
+
 ## 6. Effort follows views
 
 We used this rule for a while: if a channel's last 5 posts have a median under about 100 views, it gets no new production until a small format test earns it. Finish what is already rendered and queued. Work goes where people are watching.
 
 How it turned out: we later replaced the hard stop with a steady posting rhythm while a format is tested, because a stop also stops the learning. What stayed: do not spend render time on a format you have no sign of. Pick a stricter or looser line for your own size, but pick one and write it down.
+
+- **Don't hold a working channel empty.** Seen 2026-12: approved videos sat behind slow holds while a channel went days with nothing posted. A hold needs an owner and a date, not only a reason. When the queue runs short, fill the slot from reserve before you start new experiments, and have a script warn you when a channel has gone quiet for a day or has under three days of videos ready.
+- **A proven format keeps its steady cadence.** Run a new format in about one slot in five, and judge it against that channel's own median, not against another channel's.
 
 ## 7. Disclose AI, but not in the title
 
@@ -89,6 +95,9 @@ This is the step where most people get stuck. If you would rather have it set up
 - We left a "#NNN" placeholder in a title and got a doubled number.
 - We read a lukewarm score as a yes.
 - We kept producing for channels nobody watched.
+- We made "proof" slides full of counts (merged changes, files edited). Slides like that got almost no views. A receipt beats a count: a real, dated mistake the agent made, then the thing being built and fixed, with a visual hook.
+- We read one week of data as a verdict on a topic, then the next week reversed it. Border and map oddities looked weak in one week and got strong first-day bursts the next, while the new "myth" topics did far worse. Judge a topic by first-24-hour views per format over more than one batch, and say "so far".
+- We varied a winning format (loops, narrated explainers, atom-sized builds) and each variant did far worse than the plain version.
 
 ## What changed
 

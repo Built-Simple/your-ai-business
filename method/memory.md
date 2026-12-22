@@ -72,6 +72,7 @@ Run a plain script for routine checks. Call a model only when the script finds s
 - Once a month, skim the index. Merge near-duplicates, delete wrong ones, and split an index that has grown long.
 - When two memories disagree, find out which is right, keep that one, and delete the other.
 - Prefer a short, true memory over a long, hopeful one.
+- **Keep one STATE file for the live picture.** Memory notes hold lasting facts. A STATE file holds what's open right now: waiting on the owner, threads in flight, the next queue. A cleared chat reads STATE first. Edit it when something moves. Don't keep hand-offs in private files outside the repo, because nobody else can see them. See [lesson 71](../lessons/71-keep-a-state-file-and-read-it-first.md).
 
 ## Worked examples
 

@@ -13,6 +13,7 @@ list at the end. The weekly release notes ([CHANGELOG.md](../CHANGELOG.md)) say 
 | [When something breaks](when-something-breaks.md) | Stop the harm first, no cause without evidence, a short postmortem, every fix ships with a check |
 | [The tools we use and why](the-tools-we-use.md) | Pay only your model provider, keep everything swappable, the password-vault rule, the tools by job |
 | [Keep agents running](keep-agents-running.md) | Health checks with no AI call, three bad runs before a wake, background work that dies, one heavy job at a time, pacing usage |
+| [Analytics and privacy](analytics-and-privacy.md) | Collect on your own sites, keep personal data in a separate zone, the checks that prove it (a design, not yet tested) |
 
 These come from running our own business with AI agents. They are what worked for us, not guarantees. Where something
 is untested, the playbook says so. The short rules live in [lessons/](../lessons/README.md), the trials in

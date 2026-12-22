@@ -73,8 +73,20 @@ We built a directory of local trade businesses from public records: licence list
 - **Never describe a non-event as a refusal.** Pages said some sites "block automated checks" when we had never asked them. Turn a rule like this into a check: a page may say someone refused only when a recorded refusal stands behind it.
 - **Check identity before you publish.** In November 2026 many entries were reading another business's site, or a parked domain, as the business's own.
 - **Removal:** a page nobody has claimed comes down at once on request; a claimed page is the claimant's to decide; a legal letter takes it down at once.
-- **Publishing never depends on a reply, a fix or a payment.**
+- **Never tie publishing to payment, a reply or a fix.** Tied to payment, a page is a shakedown, not a record. Removal is always free.
 
 **How you know it works:** Pick any line on such a page. Its source and date are on the page, and the source still says the same.
 
 **What we learned:** In its best weeks, in late November 2026, the site drew very few clicks for the searches it appeared in, and then it fell out of Google. Being correct is necessary, and it was not enough to stay visible.
+
+## E6 A "contact a human" promise must be true
+
+If your site says a person will answer, a person must answer. We built a "contact a human" page for people who had trouble with one of our AI agents. Its first draft said "a human reads every message", but AI agents read the shared inbox first, so the line was false. We took it out on the day we found it (2026-12-08) and rewrote it to say what actually happens: agents read the inbox first, and anything about a problem with an agent goes to the human owner.
+
+**You:** 1 step. Say yes or no to the plain sentence your agent proposes for the contact page.
+
+**Your agent:** Writes the sentence from how the inbox really works, not from how you wish it worked. When a message arrives that complains about, or reports trouble with, one of your agents, it tells you the same day: who sent it, one line on what happened, and a reference. It never replies as if a human wrote the answer.
+
+**How you know it works:** Send a test message that reports a pretend problem. Check that it reaches you the same day, and that any reply says it came from an agent.
+
+**What we learned:** A public promise is a claim customers can hold you to. Check it against how the system really runs before it goes live.

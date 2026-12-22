@@ -18,6 +18,7 @@ Every tool we tried, with the verdict and the lesson. See [README.md](README.md)
 | [cloudflared](cli-agents/cloudflared.md) | cli-agents | KEEP | 2026-11-26 | Tunnel client; ran fine. |
 | [GitHub CLI (gh)](cli-agents/gh.md) | cli-agents | KEEP | 2026-11-26 | Works; watch for a broken apt signature that blocks updates. |
 | [jq](cli-agents/jq.md) | cli-agents | KEEP | 2026-11-26 | JSON in scripts. |
+| [Ollama](cli-agents/ollama.md) | cli-agents | KEEP | 2026-08 | Local models pay off only when the answer is much longer than the prompt. |
 | [psql (PostgreSQL client)](cli-agents/psql.md) | cli-agents | KEEP | 2026-11-26 | Standard Postgres client. |
 | [rclone](cli-agents/rclone.md) | cli-agents | KEEP | 2026-11-26 | Good for Drive sync; use your own Google client id for big jobs. |
 | [restic](cli-agents/restic.md) | cli-agents | KEEP | 2026-11-26 | Init, backup, snapshot and restore all passed. |

@@ -61,6 +61,16 @@ keeping both sides' lines and run `verify`; the tool here doesn't do this, but y
 Run `verify` in CI (or a timer) after merges. Ids carry a random suffix so two clones that both open "001" never
 collide. Tests: `tools/run-tests`.
 
+## When an agent can't push: a spool file
+
+Some agents, such as a cloud chat, can write to a shared Drive folder but can't push to your repo or reach your machine. For these, use a spool file: the agent appends one short line per event to a file in the shared folder, and a timer on your machine fetches it. Three rules:
+
+1. **Timeout and staleness.** Fetch with a short timeout. Treat the file as stale after a fixed time with no change, and show "stale" rather than old data.
+2. **Schema-validate.** Keep only lines in the exact format you expect from the sender you expect. Drop everything else.
+3. **One-way.** The spool carries status in. Instructions out still go through the repo.
+
+See [lesson 70](../../lessons/70-a-shared-drive-file-as-a-spool.md).
+
 ## Working rules for agents
 
 1. **Never edit an auto-synced checkout.** If a sync job (a timer, a Drive/Dropbox mirror, an IDE auto-commit) keeps one

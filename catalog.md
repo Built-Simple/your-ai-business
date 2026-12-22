@@ -44,6 +44,8 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [reorder-check](recipes/reorder-check/README.md) | A weekly supply-order check that never buys anything | something else | see recipe | no account | preview |
 | [review-link-kit](recipes/review-link-kit/README.md) | Your Google review link, a printable QR card and request texts that follow the rules | something else | 20 min | no account | preview |
 | [supplier-catalog-mcp](recipes/supplier-catalog-mcp/README.md) | A read-only supplier catalogue your agent can search | something else | see recipe | no account | preview |
+| [research-a-market](recipes/research-a-market/README.md) | A comparison table of a market from public pages, with a link and a date on every cell | anyone | 30 min, then 10-20 min a run | no account | preview |
+| [free-credits-terms-check](recipes/free-credits-terms-check/README.md) | A clause checklist filled from a provider's terms before you take free AI credits | anyone | 20 min, then 15 min a provider | no account | preview |
 
 ## Keep it running
 
@@ -55,6 +57,7 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [memory-size-alarm](recipes/memory-size-alarm/README.md) | A warning before your agent's memory index grows past what it loads | anyone | 10 min | no account | preview |
 | [sign-in-expiry-warning](recipes/sign-in-expiry-warning/README.md) | A to-do a few days before your Claude sign-in runs out | anyone | 20 min | no account | preview |
 | [file-index](recipes/file-index/README.md) | One file listing every file in your repo, so the agent looks before it searches | anyone | 20 min | git | preview |
+| [free-ci](recipes/free-ci/README.md) | Automatic checks on your repo that run only when needed and stay in the free minutes | anyone | 30 min | a GitHub account (asked first) | preview |
 
 ## Keep it safe
 
@@ -64,6 +67,7 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [secret-scanner](recipes/secret-scanner/README.md) | A check that stops a key being committed and never prints it | anyone | 20 min | no account | preview |
 | [dispatch-guard](recipes/dispatch-guard/README.md) | A stop file, a daily run cap and a budget cap every agent launch must pass | anyone | 20 min | no account | preview |
 | [change-network-settings-safely](recipes/change-network-settings-safely/README.md) | Firewall and remote-login changes with a written plan and a timed undo | anyone | 15 min, then per change | no account | preview |
+| [locked-down-worker](recipes/locked-down-worker/README.md) | A background Claude run allowed exactly one command, with a self-test that proves the rest are refused | anyone | 30 min | Claude Code | preview |
 
 ## Work with several agents
 
@@ -84,5 +88,6 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [when-something-breaks](playbooks/when-something-breaks.md) | Stop, evidence, postmortem, a check |
 | [the-tools-we-use](playbooks/the-tools-we-use.md) | Swappable tools and the vault rule |
 | [keep-agents-running](playbooks/keep-agents-running.md) | Cheap health checks, background work, heavy jobs |
+| [analytics-and-privacy](playbooks/analytics-and-privacy.md) | Counts on your own sites, personal data kept apart (a design, not tested) |
 
 New recipes are added each Monday; see [CHANGELOG.md](CHANGELOG.md).

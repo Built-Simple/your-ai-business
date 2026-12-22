@@ -60,7 +60,7 @@ One heavy job at a time per machine, through one queue, with the temperatures wa
 
 **How you know it works:** submit two jobs that each want the whole card: the second waits. Run the driver's status tool (`nvidia-smi` for NVIDIA cards): it shows the card and no version mismatch.
 
-**What we learned:** the automatic driver update that started this rule is told in lesson 4.3. In November 2026, agents each grabbing the card in their own loop left jobs stranded, and two overlapping jobs ran the machine out of memory: one queue fixed both. In October 2026 the real heat fault was cooler fans that were lit but not turning.
+**What we learned:** the automatic driver update that started this rule is told in lesson 4.3. In November 2026, agents each grabbing the card in their own loop left jobs stranded, and two overlapping jobs ran the machine out of memory: one queue fixed both. In October 2026 the real heat fault was cooler fans that were lit but not turning. Make render and model scripts stop with a clear message when the card is not usable, instead of quietly falling back to the processor: a silent fallback looks like a slow job, not a broken one (seen 2026-11-21).
 
 ## K5 Watching it
 

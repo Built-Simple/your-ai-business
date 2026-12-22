@@ -59,6 +59,10 @@ Whatever adds something to your setup adds one `add` line; when you ask your age
 too. Messages and jobs: if your agent has hooks (Claude Code does), one hook can add a `msg` line each time you send a
 message, from `you` to `chat`, with no text in it. A scheduled job adds a `job` line when it runs. Each writer only appends.
 
+## Real events only
+
+Every dot on the map comes from a line in `events.log` that a real job, message or check wrote. The page never replays, loops or invents movement, and a quiet map is the right picture of a quiet system. If you want something always moving, add one real, read-only health check on a timer that writes a `job` line for each check; the page shows a failed check in a different color. A station whose agent writes no log yet carries the note `needs a log` and an item on your to-do list. When you add an agent, a chat, a scheduled job or a machine, add its station and its log source the same day, then compare the station list with your agent list to find any you missed. A log line may hold only names, ok or failed, counts and times. See [the rule](../rules/map-rules.md).
+
 ## Running it
 
 From your repo: `python3 -m http.server 8765 --bind 127.0.0.1 --directory map`, then open `http://127.0.0.1:8765/map.html`.

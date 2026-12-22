@@ -36,7 +36,21 @@ the notes below and bring in the new files.
   facts before fanning out; prove a gate can fail; tests with day limits pin the clock; a stop rule for endless rounds;
   and more. Lessons 9, 12, 13, 15 and 20, guide lesson 3.3, three tool pages and the experiments list gained a short
   addition each. See [lessons/](lessons/README.md).
-- **[rules/](rules/README.md):** 25 rules, each with the line for your `CLAUDE.md`. The eight that matter most in the
+- **12 more lessons (60 to 71):** payment webhooks need the invoice events; many agents only for parallel work;
+  three routes to get seen, each with a feedback loop; a separate people zone for personal data; nine Blender traps;
+  fixing a connector in four steps; reading an SSH error first; when a local model pays off; cold email an AI inbox
+  can pass on (untested); one competent person with agents; a shared Drive file as a spool; a STATE file read first.
+- **Four more recipes (preview):** research a market from public pages (`research-a-market`), check a provider's
+  terms before taking free AI credits (`free-credits-terms-check`), checks that stay in GitHub's free minutes
+  (`free-ci`), and a background Claude run allowed exactly one command (`locked-down-worker`). Plus a design page,
+  [playbooks/analytics-and-privacy.md](playbooks/analytics-and-privacy.md), a method page on one agent or many, an
+  example page on where owners get stuck, and a tool page for Ollama.
+- **Ten more rules (35 in all):** keep tools swappable, keys by exposure, the business opens its own accounts, connect
+  unless the terms forbid it, money tracking without new habits, answering for the owner, owner payments, scheduled
+  prompts that only name a runbook, map rules, and rules serve the work. The merge, running, Short and tools
+  playbooks, guide branches C, E and K, guide lessons 0.1 and 1.4, the map spec, the jobs page, connectors, memory and the
+  git-as-bus recipe gained short additions.
+- **[rules/](rules/README.md):** 35 rules, each with the line for your `CLAUDE.md`. The eight that matter most in the
   first week are now in `templates/CLAUDE.md` under "How you work"; guide lesson 1.2 lists the rest.
 - **Correction:** the git-as-bus recipe said `merge=union` stops ledger conflicts. GitHub-side merges ignore it (tested
   2026-12-21; local git honours it). The recipe now says so (lesson 35).
