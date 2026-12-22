@@ -138,7 +138,7 @@ section.
 
 ## Paid help
 
-Want paid setup help, in person in Las Vegas or remote? Open an issue and ask, and we reply there. Some
+Want paid setup help, in person in Las Vegas or remote? See [built-simple.ai/your-ai-business](https://built-simple.ai/your-ai-business/). Some
 workflows are **set-and-forget** (one right result that code checks, like a spreadsheet going into a database, with every
 row counted): we set them up and they work. Others are **made with you** (the result depends on your taste, like video or posts): we set them up
 and tune them with you, because only you know what good looks like.
