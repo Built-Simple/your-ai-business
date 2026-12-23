@@ -26,6 +26,17 @@ rules files; after that, step 3 is the same: say **"continue the guide"**. Paste
 curl -fsSL https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.sh -o aios-bootstrap.sh && bash aios-bootstrap.sh
 ```
 
+Running it is your yes to installing those programs from their makers: it asks for your computer password once, but it
+doesn't stop before each program. On a server where you are logged in as root, it asks you separately before it makes a
+new login user (`aios`) and before it copies root's SSH keys to that user; with no terminal to ask on, the answer is no.
+
+**Known limit: the command runs our script as it is today.** It downloads `bootstrap.sh` from the `main` branch of our
+public repo and runs it straight away, so you're trusting that script when you run it. It is not pinned to a release
+with a published checksum yet, because it would only pin the first file: the repo it makes for you is GitHub's copy of
+our `main` branch (GitHub's template copy has no way to pick a release), and the health check it runs comes from that
+copy. To read it first, run the two parts one at a time: the `curl` part downloads it to `aios-bootstrap.sh`; read that
+file, run `bash aios-bootstrap.sh --dry-run` to see every step without changing anything, then `bash aios-bootstrap.sh`.
+
 Running it again is safe: each step checks first and skips what's done. What is tested (2026-12-18): 918 checks in a Linux
 container, with stand-ins for GitHub, Bitwarden and Claude. What isn't: a real Mac, and a real sign-in. If it stops, it says
 why and what to do; the three steps above still work by hand.
@@ -38,13 +49,17 @@ $d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net
 ```
 
 It puts Git (MinGit), the GitHub CLI and the Bitwarden CLI in your own user folder, from each maker's zip checked against a
-pinned SHA-256, installs Claude Code with Anthropic's own installer, then walks three sign-ins (GitHub, Bitwarden, Claude),
+pinned SHA-256, without stopping before each one, installs Claude Code with Anthropic's own installer after you type yes (that installer isn't checked against a pinned checksum), then walks three sign-ins (GitHub, Bitwarden, Claude),
 makes your private repo `my-ai-os` in your user folder and opens Claude there. To take out what it added (it leaves Claude
 Code, your repo and your sign-ins), paste this:
 
 ```
 $d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f -Undo } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
 ```
+
+The same known limit as on a Mac or Linux holds here: the line downloads `bootstrap.ps1` from the `main` branch of our public repo and
+runs it, so you're trusting that script when you run it. (`-ExecutionPolicy Bypass` lets that one downloaded file run; it
+changes no setting on your computer.) To read it first, open the address in the line in your browser.
 
 What is tested (2026-12-07): the install and its undo, twice, on a Windows 11 PC in Windows PowerShell 5.1, as a normal
 user, with the real downloads and no sign-ins. What isn't: the three sign-ins and anything after them, and a computer other
@@ -71,8 +86,10 @@ setting it up.
 
 The base is three things on **a computer you own** (Linux is tested with stand-ins; macOS has **not been tested on a real Mac**, see `docs/macos-notes.md`; plain Windows through `bootstrap.ps1`, its install and undo tested, its sign-ins not, see the box above):
 
-1. **Bitwarden**, your password manager (optional until part 3 of the guide, which needs its command-line tool too; the installer doesn't
-   ask for it and the doctor only mentions it): the place your passwords stay, so none has to go into a chat. Lesson 3.2 shows a program
+1. **Bitwarden**, your password manager: the one-command installers (`bootstrap.sh`, `bootstrap.ps1`) install its
+   command-line tool and need you to sign in to Bitwarden, and they stop if that sign-in doesn't finish, so make a free
+   account at bitwarden.com first. With the two-line installer under "The one command" it's optional until part 3 of
+   the guide: that installer doesn't ask for it and the doctor only mentions it. It's the place your passwords stay, so none has to go into a chat. Lesson 3.2 shows a program
    using one test password that nobody sees. A tool for your real logins, day to day, isn't in the template yet. It's free, and
    you can host it yourself later if you want. **Vaultwarden**, the self-hosted server that works with Bitwarden's apps, works
    with `bw` too: on 2026-12-09 `bw` 2026.11.1 signed in to Vaultwarden 1.37.5, stored a test password and read it back (1.36.0
@@ -133,7 +150,12 @@ says what went wrong with each.
 ## If the doctor says something is wrong
 
 Each problem has one fix line under it. Do them top to bottom and run `tools/aios-doctor` again. It prints names and
-versions only, never a token or the contents of your files. Still stuck? Open an issue on the repo, or see the next
+versions only, never a token or the contents of your files.
+
+Each time it runs, the doctor also looks at our public GitHub repo for the newest release number (`git ls-remote`, which
+sends nothing about you or your files; GitHub sees the visit as it sees any). The installers run it once at the end, so
+that look happens then too. To turn it off, run `tools/aios-doctor --offline`; `--local` skips every check that needs the
+network. Still stuck? Open an issue on the repo, or see the next
 section.
 
 ## Paid help

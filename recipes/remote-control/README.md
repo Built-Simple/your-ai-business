@@ -33,6 +33,11 @@ fails until you sign in again, and the health check will tell you (see "Failure 
 
 ## Set it up
 
+**What this means for your safety:** it keeps a Claude Code session running on this computer all the time, starting it again after a crash or a restart, and while it runs anyone who can get into your Claude account can drive a shell on this computer, as you, from claude.ai or the Claude app. Keep that account's sign-in, and the email behind it, safe.
+
+If your agent does these steps for you, it reads you that paragraph first, then asks before each numbered step below and waits
+for your yes to that step. A yes to one step is not a yes to the next.
+
 1. **Install the files:** `bash recipes/remote-control/install.sh`. It copies the scripts to `~/.local/share/aios-rc`, the unit
    to `~/.config/systemd/user`, and writes the health check's service and timer. It starts nothing.
 2. **Write one env file per session**, `~/.config/aios-rc/<name>.env`, from `env.example`: a name, the folder it works in, and

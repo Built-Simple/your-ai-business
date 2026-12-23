@@ -2,7 +2,8 @@
 """team: sets up your team of chats, so you don't have to. Shows every command first; undoes all of it.
 
 Usage: team plan [--system linux|mac|windows]   what it would do, changing nothing
-       team up              do it (Linux and Mac; Windows isn't built yet)
+       team up --yes        do it (Linux and Mac; Windows isn't built yet). Only after the person has said yes to this step:
+                            without --yes it says what it would make and changes nothing
        team hello           in YOUR terminal, once: open each chat so you can answer Claude Code's own questions
        team status          which chats are set up, running, and have a conversation to come back to
        team down            undo: stop the chats and remove what `up` made. Conversations and your files stay.
@@ -41,6 +42,10 @@ NAME = re.compile(r"\A[A-Za-z0-9][A-Za-z0-9 _.&'()-]{0,39}\Z")
 UUID = re.compile(r"\A[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\Z")
 MAX_PROJECTS = 7
 MARK = "made by tools/team"
+# Said by `plan`, and by `up` without --yes, so the person hears it before anything always-on is made.
+WHAT_UP_MEANS = ("What this means: these chats run on this computer all the time and start again by themselves after a crash or a"
+                 " restart. While they run, anyone who can get into your Claude account can drive a shell on this computer, as you,"
+                 " from claude.ai or the Claude app.")
 BACKOFF_MAX = 300
 
 
@@ -283,6 +288,7 @@ def cmd_plan(top, sysname):
     out("Chrome: %s." % ("ON (config/team.json says so)" if chrome_wanted(top) else 'OFF. To turn it on, put  "chrome": true  in config/team.json'))
     out("Needs you, once: `team hello`, where Claude Code asks you itself whether to trust the folder and turn on Remote Control."
         " For Chrome: its own extension, installed and signed in by you.")
+    out(WHAT_UP_MEANS)
     out("Nothing was changed.")
     return 0
 
@@ -315,7 +321,10 @@ def read_text(p):
         return None
 
 
-def cmd_up(top):
+def cmd_up(top, yes=False):
+    if not yes:
+        raise Stop(WHAT_UP_MEANS + "\nNothing was changed. `team plan` shows every file and command. Ask the person; only after"
+                   " their yes to this step, run:  python3 tools/team up --yes")
     sysname = system()
     if sysname == "windows":
         raise Stop("The Windows part isn't built yet. `team plan --system windows` shows the design.")
@@ -501,6 +510,8 @@ def main(argv=None):
             out(__doc__.strip())
         elif a[0] == "plan" and (len(a) == 1 or (len(a) == 3 and a[1] == "--system" and a[2] in ITEM)):
             return cmd_plan(find_top(), a[2] if len(a) == 3 else system())
+        elif a == ["up", "--yes"]:
+            return cmd_up(find_top(), yes=True)
         elif a[0] in ("up", "status", "down", "hello") and len(a) == 1:
             return {"up": cmd_up, "status": cmd_status, "down": cmd_down, "hello": cmd_hello}[a[0]](find_top())
         elif a[0] == "run" and len(a) == 2:
