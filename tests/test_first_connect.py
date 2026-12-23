@@ -105,14 +105,15 @@ class FirstConnect(unittest.TestCase):
 
     def test_no_doc_says_nothing_leaves_the_machine(self):
         # A stranger's assistant reads these files as rules: chats go to the AI company, so "nothing leaves" is untrue.
-        import pathlib
+        import pathlib, re
         root = pathlib.Path(__file__).resolve().parent.parent
         bad = []
         for f in root.rglob("*.md"):
             if f.name == "CHANGELOG.md" or ".git" in f.parts:
                 continue
             t = " ".join(f.read_text(encoding="utf-8").lower().split())
-            if "nothing leaves your machine" in t or "nothing leaves this computer." in t:
+            if re.search(r"nothing (about you )?leaves (this|your) (computer|machine)", t) or \
+                    re.search(r"chats themselves stay on your computer", t):
                 bad.append(str(f.relative_to(root)))
         self.assertEqual(bad, [])
 

@@ -16,7 +16,7 @@ important jobs at the top. Every agent that opens this repo from now on knows wh
   They are the template's own lines, and you can tighten them later.
 - The to-do list follows goal, then project, then task, so the agent can tell an urgent small job from an important
   big one. Only three items to start, all in your words.
-- Nothing about you leaves this computer. It lives in your own repo.
+- It lives in your own repo, private on GitHub once you push it. What you say in the interview goes to the AI company that runs Claude (Anthropic, for Claude Code), as in any chat; nothing goes to Built Simple.
 
 ## Build it
 
