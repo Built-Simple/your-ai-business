@@ -103,6 +103,19 @@ class FirstConnect(unittest.TestCase):
         for must in ("goes to the AI company that runs", "own private GitHub repo", "Bitwarden vault", "nothing goes to Built Simple"):
             self.assertIn(must, w)
 
+    def test_no_doc_says_nothing_leaves_the_machine(self):
+        # A stranger's assistant reads these files as rules: chats go to the AI company, so "nothing leaves" is untrue.
+        import pathlib
+        root = pathlib.Path(__file__).resolve().parent.parent
+        bad = []
+        for f in root.rglob("*.md"):
+            if f.name == "CHANGELOG.md" or ".git" in f.parts:
+                continue
+            t = " ".join(f.read_text(encoding="utf-8").lower().split())
+            if "nothing leaves your machine" in t or "nothing leaves this computer." in t:
+                bad.append(str(f.relative_to(root)))
+        self.assertEqual(bad, [])
+
     def test_first_connect_commands_exist_and_describe_themselves(self):
         for n in FIRST:
             t = read(".claude", "commands", n + ".md")
