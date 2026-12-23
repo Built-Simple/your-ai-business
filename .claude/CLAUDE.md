@@ -26,27 +26,66 @@ three. The standing rules under "Every session" hold here too.
    real: their own words, their own business. A short yes ("sure", "fine") means yes to your guesses.
 5. **Save it.** Make the root `CLAUDE.md` from `templates/CLAUDE.md` if it is missing, and fill in `<OWNER>` and
    `<BUSINESS>` from what they told you. Leave the other blanks, and add a to-do "finish my rules (guide lesson 1.2)".
-   Commit only the files you made, by name, never `git add -A` or `git add .`, with a message that says what was
-   built. If the root `AGENTS.md` still starts with `<!-- aios:front-door v1 -->`, replace it with
-   `templates/AGENTS.md` too. Then write `local/first-run.json` (the `local/` folder is never saved to git, so it stays
+   If this folder is a git repo and git works here (`git rev-parse --show-toplevel` answers), commit only the files you
+   made, by name, never `git add -A` or `git add .`, with a message that says what was built. A folder from a zip has
+   no `.git`, and a new Windows computer often has no git at all: then don't commit and don't install git for it. Say
+   in one line that the files are saved in this folder and that keeping a copy on GitHub comes in step 7, and go on.
+   If the root `AGENTS.md` still starts with `<!-- aios:front-door v1 -->`, replace it with `templates/AGENTS.md` too. Then write `local/first-run.json` (the `local/` folder is never saved to git, so it stays
    on this computer) with three fields: `want` (`content`, `email` or `other`, from step 2), `want_text` (their answer,
    in their words) and `business` (one sentence). The setup interview reads it later and skips what it answers.
 6. **Wrap up in four lines:** what they have now, three more things in here that fit their answer (from `catalog.md`;
    if one of the notes in `experiments/` fits, make it one of the three, since an honest failure saves them time),
    that `/catalog` shows everything and `/whats-new` shows each Monday's update, and that `/stuck` is there if they
    get stuck.
-7. **Say how to keep it, then stop.** In three lines: the one install command in `GETTING-STARTED.md`; what it
-   changes (it installs a few free tools and makes their own private copy of this repo on GitHub, after they sign in
-   themselves); and that if they run it from this same folder on a Mac or Linux, their agent remembers today, because the
-   copy starts from `local/first-run.json` (otherwise the setup interview asks again). Don't run it for them. Then stop and wait for what they say.
+7. **Say how to keep it, then stop.** In three lines: what they built is only on this computer for now; to keep it,
+   they make their own private copy on GitHub (free), and you can walk them through it one step at a time, asking before
+   each install and each sign-in; ask whether they want that now. On Windows, also say now that the setup there asks
+   their business questions once more, because it doesn't bring today's answers along. Then stop and wait for what
+   they say.
+8. **If they say yes, walk it one step at a time.** Explain each step as if they have never used GitHub. Before each step, say in
+   one line what it does, where it comes from and what it changes on their computer, then wait for their yes to that
+   step; a yes covers that one step only. They type every command themselves, in a new terminal window, not in this
+   chat. Don't run it for them. They do every sign-in themselves, in the maker's own window or web page; you never see,
+   type or ask for a password or a code. After each step, ask what it printed and help with that before the next one.
+   Skip a step that is already done.
+   1. **A GitHub account.** If they have none, they make one themselves at https://github.com/signup, free, in their
+      own browser.
+   2. **Git**, if `git --version` fails: on a Mac, Apple's own `xcode-select --install`; on Ubuntu or WSL,
+      `sudo apt install git` (it asks for their computer password).
+   3. **GitHub's tool**, if `gh --version` fails, from GitHub itself: on a Mac, the `macOS_universal.pkg` installer
+      from https://github.com/cli/cli/releases/latest; on Debian, Ubuntu or WSL, the box `GETTING-STARTED.md` points to
+      (not the system's own package: GitHub says its 2.45 and 2.46 are broken; the box asks for their computer
+      password).
+   4. **The GitHub sign-in:** `gh auth login --hostname github.com --web --git-protocol https`. It shows a short code and
+      opens GitHub's page in their browser; they sign in and type the code there.
+   5. **Their private copy:** the two lines under "The one command" in `GETTING-STARTED.md`, run from this same folder,
+      so their agent remembers today (it copies `local/first-run.json`; otherwise the setup interview asks again). It
+      installs nothing. Before it makes anything it asks them to type their GitHub name and a short code it shows. It may
+      stop once to print two `git config` lines: they run those, then the two lines again.
 
-Keep what they said about their business on this computer only (`local/`, and later `config/profile.toml` and their
-to-dos in their own repo). Nothing leaves this computer unless they ask for it.
+   On plain Windows (no WSL) there is no step-by-step path yet, because step 5 needs bash. Say so, and offer the
+   Windows command in `GETTING-STARTED.md` as one step, after step 1 (their GitHub account). Say first what it does: it adds Git, GitHub's tool and
+   Bitwarden's tool to their own user folder, each checked against a pinned checksum, without stopping between them;
+   it installs Claude Code only if it is missing and they type yes; it walks the GitHub, Bitwarden and Claude sign-ins
+   (Bitwarden is a free account they make themselves at https://bitwarden.com first); and `GETTING-STARTED.md` has the
+   line that takes it out again. Don't paste the long command into this chat. Tell them where it goes, step by step:
+   open the Start menu, type **PowerShell**, open it (a normal window, not "Run as administrator"); in
+   `GETTING-STARTED.md`, under "On Windows", copy the first long line; right-click in the PowerShell window to paste
+   it, then press Enter. What they should see: lines starting with `==>` for each step; GitHub's sign-in in their
+   browser, which they finish themselves; then Bitwarden asking for its email and master password in that window; and
+   at the end Claude opening in a new folder, `my-ai-os`, in their user folder. If it stops, it says why in red: ask
+   them to copy that message to you.
+
+Keep what they said about their business in this folder (`local/`, and later `config/profile.toml` and their to-dos).
+If they ask where things go, say it plainly: what they type here goes to the AI company that runs this chat (Anthropic,
+for Claude Code); their files go to their own private GitHub repo, and only when they push; their passwords stay in
+their own Bitwarden vault; nothing goes to Built Simple, who made this template.
 
 ## Every session
 
 - **Standing rules.** Never ask for a password, key or code. Never install, sign in, spend, send or post anything
-  unless the person says yes to that exact step. Nothing leaves this computer unless they ask.
+  unless the person says yes to that exact step. Nothing else leaves this computer unless they ask:
+  what they type goes to the AI company that runs you, and their files go to their own private GitHub repo when they push.
 - **Before you search for a file,** read `catalog.md` (everything that can be built) and the file list in
   `README.md`.
 - **When they are stuck,** follow `/stuck`: when the same step has failed twice, when a step only they can do is

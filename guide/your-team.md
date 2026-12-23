@@ -18,8 +18,11 @@ start when you sign in, come back after a crash or a restart as the same convers
 ## Your agent
 
 1. Writes `config/team.json` from your intake: one main chat, at most seven project chats.
-2. Runs `python3 tools/team plan` and shows you: every file, every command, and the undo for each.
-3. Runs `python3 tools/team up`. It refuses until the deny rules (1.3) and the right GitHub account (2.1) pass, as root (`hello` and `run` too), or if a file it
+2. Runs `python3 tools/team plan` and shows you: every file, every command, and the undo for each. It tells you in one sentence what
+   that means: these chats run on this computer all the time, start again by themselves, and while they run anyone who can get into
+   your Claude account can drive a shell on this computer, as you, from claude.ai or the Claude app.
+3. Asks you whether to go ahead, and waits. Only after your yes to that step does it run `python3 tools/team up --yes`
+   (without `--yes`, `up` changes nothing). It refuses until the deny rules (1.3) and the right GitHub account (2.1) pass, as root (`hello` and `run` too), or if a file it
    would write is there and isn't its own.
 
 ## What it makes

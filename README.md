@@ -19,6 +19,9 @@ method; nobody's files are in it.
 > Windows, `bootstrap.ps1` installed and undid itself twice on a Windows 11 PC as a
 > normal user without signing in (2026-12-07); its sign-ins are untested. Expect rough edges and check each step yourself.
 
+**No GitHub account? You don't need one to start:** see "Start from the zip" near the top of
+[GETTING-STARTED.md](GETTING-STARTED.md) (on Windows, right-click the zip and Extract All first).
+
 **Opened this repo in Claude Code? Just say hi.** It asks you one question and builds your first thing with you in a
 few minutes. To install everything from scratch, start with [GETTING-STARTED.md](GETTING-STARTED.md).
 

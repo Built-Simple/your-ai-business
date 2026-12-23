@@ -56,7 +56,14 @@ GH_KEYRING_URL="https://cli.github.com/packages/githubcli-archive-keyring.gpg"
 GH_KEY_FPRS="2C6106201985B60E6C7AC87323F3D4EA75716059 7F38BBB59D064DBCB3D84D725612B36462313325"
 CLAUDE_INSTALLER_URL="https://claude.ai/install.sh"
 HOMEBREW_INSTALLER_URL="https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh"
-BW_LINUX_URL="https://bitwarden.com/download/?app=cli&platform=linux"
+# Bitwarden CLI for Linux x64, pinned (the same version bootstrap.ps1 pins for Windows). Source: the release
+# https://github.com/bitwarden/clients/releases/tag/cli-v2026.11.1, asset bw-bit-linux-2026.11.1.zip; the SHA-256 is
+# the digest GitHub shows for that asset, read 2026-12-23 and matched against the downloaded zip (never run).
+# Bitwarden's own download link (bitwarden.com/download/?app=cli&platform=linux) always sends you to the newest release
+# on that page (cli-v2026.11.2 on 2026-12-23), with nothing to check it against; a newer pin is a change to these lines.
+BW_LINUX_VERSION="2026.11.1"
+BW_LINUX_URL="https://github.com/bitwarden/clients/releases/download/cli-v${BW_LINUX_VERSION}/bw-bit-linux-${BW_LINUX_VERSION}.zip"
+BW_LINUX_SHA256="4c074b8d7a4365075d6628a224f65f29e6797d806b0896850973997464346622"
 
 DRY_RUN=0
 LAUNCH=1
@@ -223,6 +230,25 @@ confirm_mine() {
   [[ "$after" == "$before" ]] \
     || die "A different $what is signed in now than the one you said is yours ($acct). Nothing was made or changed with it." "$how"
   ok "you said this $what is yours"
+}
+
+# ask_yes "WHAT IT DOES" "QUESTION": say what a step does and ask, at the person's own terminal. Only a typed yes is a yes.
+# No terminal means nobody can answer, and that is a no. A dry run only says it would ask, and goes on as if told yes.
+ask_yes() {
+  note "$1"
+  if (( DRY_RUN )); then note "[dry run] would ask: $2"; return 0; fi
+  local ans=""
+  if { : </dev/tty; } 2>/dev/null; then
+    printf '      %s Type yes to go ahead (anything else is a no): ' "$2" >/dev/tty
+    IFS= read -r ans </dev/tty || ans=""
+  elif [[ -t 0 && -t 1 ]]; then
+    printf '      %s Type yes to go ahead (anything else is a no): ' "$2"
+    IFS= read -r ans || ans=""
+  else
+    note "There is no terminal to ask you on, so that's a no."
+    return 1
+  fi
+  [[ "$(printf '%s' "$ans" | LC_ALL=C tr '[:upper:]' '[:lower:]')" == yes ]]
 }
 
 # A fresh folder for a download, under one folder that is deleted when the script ends.
@@ -464,9 +490,13 @@ install_bw() {
   case "$method" in
     native)
       local d; d="$(tmpdir)"
-      download "$BW_LINUX_URL" "$d/bw.zip" "Bitwarden's tool"
-      if (( DRY_RUN )); then note "[dry run] would unpack bw into $dest"
+      download "$BW_LINUX_URL" "$d/bw.zip" "Bitwarden's tool $BW_LINUX_VERSION"
+      if (( DRY_RUN )); then note "[dry run] would check its SHA-256 ($BW_LINUX_SHA256), then unpack bw into $dest"
       else
+        local got; got="$(sha256sum "$d/bw.zip" | cut -d' ' -f1)" || got=""
+        [[ "$got" == "$BW_LINUX_SHA256" ]] \
+          || die "Bitwarden's tool didn't match the checksum this installer expects (got ${got:-nothing}), so it wasn't installed." \
+                 "Paste the command again. If it repeats, the download was changed or broken on the way: don't install it by hand from there; open an issue on the template's GitHub page."
         unzip -q -o "$d/bw.zip" -d "$d/x"
         [[ -f "$d/x/bw" ]] || die "Bitwarden's download didn't contain the bw program." "Paste the command again; if it repeats, Bitwarden changed its download and this installer needs an update."
         if [[ -w "$dest" ]]; then install -m 0755 "$d/x/bw" "$dest/bw"; else need_sudo; "${SUDO[@]}" install -m 0755 "$d/x/bw" "$dest/bw"; fi
@@ -775,7 +805,13 @@ server_as_root() {
 
   step "Making a normal user ($VPS_USER) to run Claude"
   if id "$VPS_USER" >/dev/null 2>&1; then skip "user $VPS_USER"
-  else run useradd --create-home --shell /bin/bash "$VPS_USER"; ok "user $VPS_USER"; fi
+  elif ask_yes "Claude Code shouldn't run as root, so this makes a new login on this server, a normal user called $VPS_USER with its own home folder, and carries on as that user." \
+               "Make the user $VPS_USER?"; then
+    run useradd --create-home --shell /bin/bash "$VPS_USER"; ok "user $VPS_USER"
+  else
+    die "You didn't say yes to making the user $VPS_USER, so I stopped. Your programs are installed; no user was made." \
+        "To do it yourself: make a normal user (for example: adduser $VPS_USER), log in as that user, then paste the command again. Or set AIOS_USER to a normal user you already have, and paste the command again as root."
+  fi
   # Both home folders are looked up, not written out: the user's may not be under the usual place.
   local home root_keys
   home="$(getent passwd "$VPS_USER" | cut -d: -f6)" || home=""
@@ -786,9 +822,15 @@ server_as_root() {
   fi
   root_keys="$(getent passwd root | cut -d: -f6)/.ssh/authorized_keys" || root_keys=""
   if [[ -s "$root_keys" && ! -s "$home/.ssh/authorized_keys" ]]; then
-    run install -d -m 700 -o "$VPS_USER" -g "$VPS_USER" "$home/.ssh"
-    run install -m 600 -o "$VPS_USER" -g "$VPS_USER" "$root_keys" "$home/.ssh/authorized_keys"
-    note "your SSH key works for $VPS_USER too, so next time you can connect as $VPS_USER directly"
+    if ask_yes "Every SSH key that can log in as root here ($root_keys) can be copied to $VPS_USER, so the same keys can log in as $VPS_USER too. That's every key, not only yours." \
+               "Copy root's SSH keys to $VPS_USER?"; then
+      run install -d -m 700 -o "$VPS_USER" -g "$VPS_USER" "$home/.ssh"
+      run install -m 600 -o "$VPS_USER" -g "$VPS_USER" "$root_keys" "$home/.ssh/authorized_keys"
+      note "your SSH key works for $VPS_USER too, so next time you can connect as $VPS_USER directly"
+    else
+      note "Not copied. To log in as $VPS_USER later, put only your own public key in $home/.ssh/authorized_keys"
+      note "(folder mode 700, file mode 600, both owned by $VPS_USER). Until then, connect as root and run: su - $VPS_USER"
+    fi
   fi
 
   local self="$home/.aios-bootstrap.sh"

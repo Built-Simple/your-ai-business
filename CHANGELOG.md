@@ -7,6 +7,28 @@ the notes below and bring in the new files.
 
 ## Unreleased (comes out with 0.4.0 on 2026-12-28)
 
+- **Installs and sign-ins need your yes, every time.** The rules files said two different things: "never install
+  anything without a yes" in the welcome, and "install free tools without asking" in `templates/CLAUDE.md` and
+  `rules/routine-work.md`. Now they all say the same: reading, organising and drafting go ahead; installing or signing
+  in to anything needs your yes to that exact step. Already have a copy? Change that line in your own `CLAUDE.md`.
+- **Always-on chats ask first.** `tools/team up` changes nothing without `--yes`, and your agent runs it only after you
+  say yes. `team plan`, the team page, the remote-control recipe and guide lesson 4.1 say what it means: while those
+  chats run, anyone who can get into your Claude account can drive a shell on your computer.
+- **The welcome walks you to your own private copy, one step at a time:** a free GitHub account you make yourself, then
+  each install and each sign-in with a yes for that step, every sign-in done by you in the maker's own window.
+- **Where things go, said exactly:** what you type goes to your AI company, your files go to your own private GitHub
+  repo when you push, your passwords stay in your Bitwarden vault, and nothing goes to Built Simple. It replaces
+  "nothing leaves this computer unless you ask".
+- **Installer:** the Linux Bitwarden tool is pinned to 2026.11.1 and checked against its SHA-256, as on Windows. On a
+  server as root, it asks before it makes the `aios` user and, separately, before it copies root's SSH keys to it; with
+  no terminal the answer is no. `GETTING-STARTED.md` now says that the one-line command runs our script from `main`
+  (and why it isn't pinned to a release yet), how to read it first, that the Bitwarden sign-in is required by the
+  one-command installers, and that the doctor looks at our public repo each run (`--offline` turns that off).
+- **Start from the zip, no GitHub account needed:** `GETTING-STARTED.md` walks it on Windows (extract first, open
+  the inner folder, which files not to double-click, where Claude's installer hides). The welcome no longer tries to
+  commit in a folder with no git, and on Windows it says up front that the setup asks your questions again.
+- **The doctor's fix line for unsaved files** now says to add each file by name, not everything at once.
+
 - **One paid-help line everywhere:** GETTING-STARTED's Paid help and `/stuck` both point to built-simple.ai/your-ai-business/. `/stuck` gives the setup price as $999 and never promises a free or discounted setup.
 - **First connect:** open the repo in Claude Code and say hi. The agent asks one question ("What's your business, and
   what eats most of your week?"), offers three things it can build for you today, builds one with you and saves it.
