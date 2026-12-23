@@ -13,6 +13,27 @@
 
    Then type: continue the guide. From here your agent takes you through every lesson, including the interview.
 
+**No GitHub account yet? Start from the zip.** You need no account here to try it, and no terminal. Tested on
+2026-12-22 on Windows 11, as a standard (not administrator) user, up to Claude's sign-in screen; nothing after that, and
+nothing on a Mac.
+
+1. **Get Claude.** It needs a paid Claude plan (Pro or higher). Download Claude for Windows from claude.com/download and
+   open **Claude Setup**. As a standard user, Windows first asks for an administrator's permission; if you can't give it,
+   Claude asks "Install without admin": click **Yes**. That question, and Claude itself when it's ready, can open behind
+   your browser: look for a flashing Claude icon on the taskbar. It then downloads about 260 MB more, so give it a few
+   minutes. On an account that is an administrator (most home PCs) the first question is probably a plain Yes/No; that
+   case is untested.
+2. **Download this repo.** On our GitHub page, ignore "Sign up". Click the green **Code** button, then **Download ZIP**,
+   the last item in that menu.
+3. **Unzip it.** In your Downloads folder, right-click `your-ai-business-main.zip`, choose **Extract All**, then
+   **Extract**. Double-clicking the zip only shows what's inside it, still zipped, and Claude can't work there.
+4. **Pick the inner folder.** You get a folder inside a folder, both called `your-ai-business-main`. Open the outer one,
+   then the inner one: the inner one, with `README.md` in it, is the folder you open in Claude.
+5. **Don't double-click** `bootstrap`, `bootstrap.sh` or `install.sh` in it. They are installers you run in a terminal,
+   and you don't need them yet: your agent walks you to the right one later, one step at a time.
+6. **Open the folder in Claude and say hi.** Anthropic's pages say: in Claude, click **Code**, then choose that folder.
+   Untested here.
+
 **Opening a terminal.** Every command on these pages is typed in a terminal: paste one line, press Enter, and wait for it to
 finish before the next. Mac: press Cmd+Space, type "Terminal", press Enter. Ubuntu: press Ctrl+Alt+T. Windows: see the next
 box.

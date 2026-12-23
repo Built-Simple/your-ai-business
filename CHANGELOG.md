@@ -24,6 +24,9 @@ the notes below and bring in the new files.
   no terminal the answer is no. `GETTING-STARTED.md` now says that the one-line command runs our script from `main`
   (and why it isn't pinned to a release yet), how to read it first, that the Bitwarden sign-in is required by the
   one-command installers, and that the doctor looks at our public repo each run (`--offline` turns that off).
+- **Start from the zip, no GitHub account needed:** `GETTING-STARTED.md` walks it on Windows (extract first, open
+  the inner folder, which files not to double-click, where Claude's installer hides). The welcome no longer tries to
+  commit in a folder with no git, and on Windows it says up front that the setup asks your questions again.
 - **The doctor's fix line for unsaved files** now says to add each file by name, not everything at once.
 
 - **One paid-help line everywhere:** GETTING-STARTED's Paid help and `/stuck` both point to built-simple.ai/your-ai-business/. `/stuck` gives the setup price as $999 and never promises a free or discounted setup.

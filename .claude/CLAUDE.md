@@ -26,9 +26,11 @@ three. The standing rules under "Every session" hold here too.
    real: their own words, their own business. A short yes ("sure", "fine") means yes to your guesses.
 5. **Save it.** Make the root `CLAUDE.md` from `templates/CLAUDE.md` if it is missing, and fill in `<OWNER>` and
    `<BUSINESS>` from what they told you. Leave the other blanks, and add a to-do "finish my rules (guide lesson 1.2)".
-   Commit only the files you made, by name, never `git add -A` or `git add .`, with a message that says what was
-   built. If the root `AGENTS.md` still starts with `<!-- aios:front-door v1 -->`, replace it with
-   `templates/AGENTS.md` too. Then write `local/first-run.json` (the `local/` folder is never saved to git, so it stays
+   If this folder is a git repo and git works here (`git rev-parse --show-toplevel` answers), commit only the files you
+   made, by name, never `git add -A` or `git add .`, with a message that says what was built. A folder from a zip has
+   no `.git`, and a new Windows computer often has no git at all: then don't commit and don't install git for it. Say
+   in one line that the files are saved in this folder and that keeping a copy on GitHub comes in step 7, and go on.
+   If the root `AGENTS.md` still starts with `<!-- aios:front-door v1 -->`, replace it with `templates/AGENTS.md` too. Then write `local/first-run.json` (the `local/` folder is never saved to git, so it stays
    on this computer) with three fields: `want` (`content`, `email` or `other`, from step 2), `want_text` (their answer,
    in their words) and `business` (one sentence). The setup interview reads it later and skips what it answers.
 6. **Wrap up in four lines:** what they have now, three more things in here that fit their answer (from `catalog.md`;
@@ -37,8 +39,10 @@ three. The standing rules under "Every session" hold here too.
    get stuck.
 7. **Say how to keep it, then stop.** In three lines: what they built is only on this computer for now; to keep it,
    they make their own private copy on GitHub (free), and you can walk them through it one step at a time, asking before
-   each install and each sign-in; ask whether they want that now. Then stop and wait for what they say.
-8. **If they say yes, walk it one step at a time.** Write for someone who has never used GitHub. Before each step, say in
+   each install and each sign-in; ask whether they want that now. On Windows, also say now that the setup there asks
+   their business questions once more, because it doesn't bring today's answers along. Then stop and wait for what
+   they say.
+8. **If they say yes, walk it one step at a time.** Explain each step as if they have never used GitHub. Before each step, say in
    one line what it does, where it comes from and what it changes on their computer, then wait for their yes to that
    step; a yes covers that one step only. They type every command themselves, in a new terminal window, not in this
    chat. Don't run it for them. They do every sign-in themselves, in the maker's own window or web page; you never see,
@@ -60,11 +64,17 @@ three. The standing rules under "Every session" hold here too.
       stop once to print two `git config` lines: they run those, then the two lines again.
 
    On plain Windows (no WSL) there is no step-by-step path yet, because step 5 needs bash. Say so, and offer the
-   Windows command in `GETTING-STARTED.md` as one step. Say first what it does: it adds Git, GitHub's tool and
+   Windows command in `GETTING-STARTED.md` as one step, after step 1 (their GitHub account). Say first what it does: it adds Git, GitHub's tool and
    Bitwarden's tool to their own user folder, each checked against a pinned checksum, without stopping between them;
    it installs Claude Code only if it is missing and they type yes; it walks the GitHub, Bitwarden and Claude sign-ins
    (Bitwarden is a free account they make themselves at https://bitwarden.com first); and `GETTING-STARTED.md` has the
-   line that takes it out again. It doesn't bring today's answers along, so the setup interview asks again.
+   line that takes it out again. Don't paste the long command into this chat. Tell them where it goes, step by step:
+   open the Start menu, type **PowerShell**, open it (a normal window, not "Run as administrator"); in
+   `GETTING-STARTED.md`, under "On Windows", copy the first long line; right-click in the PowerShell window to paste
+   it, then press Enter. What they should see: lines starting with `==>` for each step; GitHub's sign-in in their
+   browser, which they finish themselves; then Bitwarden asking for its email and master password in that window; and
+   at the end Claude opening in a new folder, `my-ai-os`, in their user folder. If it stops, it says why in red: ask
+   them to copy that message to you.
 
 Keep what they said about their business in this folder (`local/`, and later `config/profile.toml` and their to-dos).
 If they ask where things go, say it plainly: what they type here goes to the AI company that runs this chat (Anthropic,
