@@ -22,6 +22,7 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [todo-tree-check](recipes/todo-tree-check/README.md) | A check that every to-do names its project and every project its goal | anyone | 5 min | no account | preview |
 | [promises-list](recipes/promises-list/README.md) | Every promise to a customer in one list, with a check that flags the late ones | anyone | 5 min | no account | preview |
 | [decision-queue](recipes/decision-queue/README.md) | Your decisions in one queue, so a few spare minutes clear the most | anyone | 5 min | no account | preview |
+| [run-it-by-itself](recipes/run-it-by-itself/README.md) | Any job set to run on a timer, with proof of each run | anyone | 3 min | no account | preview |
 
 ## Make content
 
