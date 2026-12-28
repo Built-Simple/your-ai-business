@@ -23,6 +23,7 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [promises-list](recipes/promises-list/README.md) | Every promise to a customer in one list, with a check that flags the late ones | anyone | 5 min | no account | preview |
 | [decision-queue](recipes/decision-queue/README.md) | Your decisions in one queue, so a few spare minutes clear the most | anyone | 5 min | no account | preview |
 | [run-it-by-itself](recipes/run-it-by-itself/README.md) | Any job set to run on a timer, with proof of each run | anyone | 3 min | no account | preview |
+| [a-job-from-one-sentence](recipes/a-job-from-one-sentence/README.md) | One sentence about work you repeat becomes a small job on sample data that runs by itself | a business already running | 5-10 min | no account | preview |
 
 ## Make content
 
