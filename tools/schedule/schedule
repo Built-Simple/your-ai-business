@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# schedule: make a job run by itself. Works on Mac and Linux through the user's own crontab.
+# Usage:
+#   schedule add <name> "<when>" "<command>"   when = "every 5 minutes" | "daily 09:00" | "weekly mon 09:00" | "monthly 1 09:00" | "cron m h dom mon dow"
+#   schedule list                              every job, its schedule and its last run (evidence, not intent)
+#   schedule run <name>                        run it now, the same way the timer does
+#   schedule remove <name>
+# A run is logged in .schedule/logs/<name>.log and stamped in .schedule/last/<name> (time and exit code).
+# Only lines this tool wrote (marked "# aios-schedule:<name>") are ever changed in the crontab.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+DIR="$ROOT/.schedule"; mkdir -p "$DIR/jobs" "$DIR/logs" "$DIR/last"
+TAG="# aios-schedule:$(basename "$ROOT"):"
+die(){ echo "schedule: $*" >&2; exit 1; }
+cron_of(){ # translate plain words to five cron fields
+  local w="$*" d
+  case "$w" in
+    "every "*" minutes") n=${w#every }; n=${n%% *}; echo "*/$n * * * *";;
+    "every minute") echo "* * * * *";;
+    "hourly") echo "0 * * * *";;
+    "daily "*) t=${w#daily }; echo "${t#*:} ${t%%:*} * * *" | sed 's/^0\([0-9]\) /\1 /; s/ 0\([0-9]\) / \1 /';;
+    "weekly "*) set -- $w; d=$2; t=$3; echo "${t#*:} ${t%%:*} * * $d" | sed 's/^0\([0-9]\) /\1 /; s/ 0\([0-9]\) / \1 /';;
+    "monthly "*) set -- $w; d=$2; t=$3; echo "${t#*:} ${t%%:*} $d * *" | sed 's/^0\([0-9]\) /\1 /; s/ 0\([0-9]\) / \1 /';;
+    "cron "*) echo "${w#cron }";;
+    *) die "don't understand when: '$w'";;
+  esac
+}
+cur(){ crontab -l 2>/dev/null || true; }
+put(){ crontab -; }
+case "${1:-}" in
+  add)
+    [ $# -eq 4 ] || die 'usage: schedule add <name> "<when>" "<command>"'
+    name=$2; [[ $name =~ ^[a-z0-9-]+$ ]] || die "name: lowercase letters, digits, dashes"
+    cr=$(cron_of "$3"); printf '%s\n' "$3" > "$DIR/jobs/$name.when"; printf '%s\n' "$4" > "$DIR/jobs/$name.cmd"
+    { cur | grep -vF "${TAG}${name}" || true; echo "$cr cd '$ROOT' && '$ROOT/tools/schedule/schedule' _run $name >/dev/null 2>&1 ${TAG}${name}"; } | put
+    echo "scheduled $name: $3 ($cr). First proof: schedule list shows its last run once it has fired."
+    echo "Jobs-list row: | $name | $4 | agent | $(date +%F) | $3 | .schedule/last/$name | not yet run |";;
+  _run|run)
+    name=${2:?name}; [ -f "$DIR/jobs/$name.cmd" ] || die "no such job: $name"
+    log="$DIR/logs/$name.log"; echo "== $(date -u +%FT%TZ) start" >> "$log"
+    set +e; (cd "$ROOT" && bash -c "$(cat "$DIR/jobs/$name.cmd")") >> "$log" 2>&1; rc=$?; set -e
+    echo "== $(date -u +%FT%TZ) end exit=$rc" >> "$log"; echo "$(date -u +%FT%TZ) exit=$rc" > "$DIR/last/$name"
+    [ "${1}" = run ] && { echo "ran $name: exit=$rc (log: .schedule/logs/$name.log)"; }; exit 0;;
+  list)
+    printf '%-24s %-22s %s\n' JOB SCHEDULE "LAST RUN"
+    for f in "$DIR"/jobs/*.cmd; do [ -e "$f" ] || { echo "(no jobs)"; exit 0; }
+      n=$(basename "$f" .cmd); on=$(cur | grep -cF "${TAG}${n}" || true)
+      printf '%-24s %-22s %s\n' "$n" "$(cat "$DIR/jobs/$n.when")" "$(cat "$DIR/last/$n" 2>/dev/null || echo 'not yet run')$([ "$on" = 0 ] && echo ' [timer missing]')"; done;;
+  remove)
+    name=${2:?name}; cur | grep -vF "${TAG}${name}" | put; mkdir -p "$DIR/retired"; mv "$DIR/jobs/$name."* "$DIR/retired/" 2>/dev/null || true; echo "removed $name (files kept in .schedule/retired)";;
+  *) sed -n 2,9p "$0"; exit 1;;
+esac
