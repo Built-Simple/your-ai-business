@@ -1,6 +1,6 @@
 # Getting started
 
-**Want to try it first, on your phone?** Say "Open built-simple.ai/free and interview me." to any AI app (`CHAT-START.md`). Come back here when you want it on your own computer.
+**Want to try it first, on your phone?** Say "Open built-simple.ai/free and interview me." to any AI app, or paste the text in `chat-start/paste-in.md` if it can't open the page (`CHAT-START.md`). Come back here when you want it on your own computer.
 
 **Putting it on your own computer** (Mac, Windows or Linux): you need a paid Claude plan or a pay-as-you-go account; the
 free claude.ai plan doesn't include Claude Code. It starts with the job that sent you here: tell your AI that job first, and it builds that job first where it can. Set aside an estimated 2 to 3 hours to set up your AI on your own computer (an estimate, not a measured time): that is the base your future automations live in. Jobs that run around the clock are a further step after that, and need a computer that stays on. You also need a paid AI plan. The quick line itself takes several minutes: one pasted line, one typed "yes", one Claude sign-in. It costs nothing from us.
@@ -11,7 +11,7 @@ Your AI runs in a folder on your own computer, and everything it makes is saved 
 **no GitHub account and no password manager**: those come later, when you want a backup.
 
 **Words, once each.** *PowerShell* (Windows) and *Terminal* (Mac) are a window where you paste one line and press Enter.
-*Paste* means copy the line, then right-click in that window. *Sign in* means entering your own Claude email and
+*Paste* means copy the line, then right-click in that window (on a Mac, press Cmd+V). *Sign in* means entering your own Claude email and
 password on Claude's own web page. A *folder* is a normal folder; this one is called `my-ai-os`.
 
 ### Step 0: a paid Claude plan (before the line)

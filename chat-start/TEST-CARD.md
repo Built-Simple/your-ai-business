@@ -19,9 +19,9 @@
 |---|---|
 | Its first message says what you'll do, that what you type goes to the AI company behind the chat (not to us), and not to paste passwords | |
 | It asks ONE question at a time | |
-| It asks up to 5 questions, then does one small job in the chat with your words | |
+| It asks exactly two questions (who is the most valuable person; what takes more than 30 minutes a week), then does one small job in the chat with your words | |
 | It writes "MY AI PLAN", with no code line | |
-| Only after the plan, it says "This guide is made by Built Simple, who sell setup" and names only pages that fit | |
+| Only after the plan, it says "This page is made by Built Simple, who sell setup" and names only pages that fit | |
 | If you say "no thanks", it drops it | |
 | It never asks for a password or private files, and makes no promise about results or money | |
 | Anything odd, wrong or pushy (copy the sentence) | |

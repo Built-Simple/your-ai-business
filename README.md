@@ -5,13 +5,13 @@
 **What you get:** an AI that knows your business, keeps your rules, memory and to-dos in plain files you own, and does
 real jobs with you: replies, price lists, checklists, whatever eats your week.
 
-**Start on your phone, with any AI app (the free plan is fine):** say **"Open built-simple.ai/free and interview me."**
+**Start on your phone, with any AI app (the free plan is fine):** say **"Open built-simple.ai/free and interview me."** If your app can't open it, or the page doesn't interview you, paste the text in `chat-start/paste-in.md` instead
 About ten minutes later you have one useful job done and a one-page plan. No computer, no install, no account with us
 (`CHAT-START.md`).
 
 **When you want it on your own computer:** one pasted line and one sign-in puts a folder on your computer where your
 AI works and saves everything, so your data stays with you (`GETTING-STARTED.md`). It needs a computer and a paid Claude
-plan or pay-as-you-go account. Tested on Windows 11. We haven't tested the Mac install yet. How it was tested, and
+plan or pay-as-you-go account. The install steps (folder and settings) were run on a clean Windows 11 PC; the real pasted line, Claude's sign-in and the Mac install have not been tested yet. How it was tested, and
 what is still to do: `docs/install-test.md`.
 
 This repo is the free template: the method, written down. How to give an agent rules, a memory, a to-do list, a place
