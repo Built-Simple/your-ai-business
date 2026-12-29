@@ -27,7 +27,7 @@ A small plain program that your AI writes with you once. Every morning your comp
 
 ## Check it works
 
-Run the program by hand and open `today.md`: the made-up due and overdue rows appear in the right lists. Make one bad row (a date like `next tue`) and one missing file: `today.md` says plainly what it couldn't read and the log says why. Add a file called `OFF` and run it again: nothing changes and the log says "off". Delete `OFF`. Restart the computer after the scheduled time and confirm `logs/morning-list.log` gets a line once it is back.
+Run the program by hand and open `today.md`: the made-up due and overdue rows appear in the right lists. Make one bad row (a date like `next tue`) and one missing file (rename the made-up test CSV, run it, then rename it back, so nobody moves their real list): `today.md` says plainly what it couldn't read and the log says why. Add a file called `OFF` and run it again: nothing changes and the log says "off". Delete `OFF`. Restart the computer after the scheduled time and confirm `logs/morning-list.log` gets a line once it is back.
 
 ## If it goes wrong
 

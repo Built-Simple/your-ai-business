@@ -179,6 +179,13 @@ class FirstConnect(unittest.TestCase):
         self.assertEqual(fenced_blocks("~~~\n" + "x\n" * 7), [8])
         self.assertEqual(fenced_blocks("no code"), [])
 
+    def test_phone_text_copies_agree(self):
+        """CHAT-START.md and chat-start/paste-in.md carry the same box, word for word."""
+        a = open(os.path.join(ROOT, "chat-start", "paste-in.md")).read()
+        box = a.split("```\n", 1)[1].rsplit("\n```", 1)[0]
+        b = open(os.path.join(ROOT, "CHAT-START.md")).read()
+        self.assertIn(box, b)
+
 
 if __name__ == "__main__":
     unittest.main()
