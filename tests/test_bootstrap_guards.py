@@ -59,6 +59,43 @@ if printf 'yes\n' | ask_yes "a step" "Go ahead?"; then echo "ANSWER=YES"; else e
         self.assertNotIn("ANSWER=YES", out)
         self.assertIn("no terminal to ask you on", out)
 
+    FAKE = r'''
+TMP_ROOT="$(mktemp -d)"; DRY_RUN=0; REPO_NAME=my-ai-os
+src="$(mktemp -d)"; mkdir -p "$src/your-ai-business-main/.claude"
+echo hi > "$src/your-ai-business-main/README.md"; echo c > "$src/your-ai-business-main/.claude/CLAUDE.md"
+tar -czf "$TMP_ROOT/t.tgz" -C "$src" your-ai-business-main
+download() { cp "$TMP_ROOT/t.tgz" "$2"; }
+'''
+
+    @unittest.skipUnless(shutil.which("setsid") and shutil.which("tar"), "needs setsid and tar")
+    def test_quick_folder_makes_the_folder_and_never_overwrites(self):
+        p = harness(self.FAKE + r'''
+quick_folder
+[[ -f "$HOME/my-ai-os/.claude/CLAUDE.md" && -f "$HOME/my-ai-os/README.md" ]] && echo MADE
+echo mine > "$HOME/my-ai-os/mine.txt"; echo changed > "$HOME/my-ai-os/README.md"
+quick_folder
+[[ "$(cat "$HOME/my-ai-os/README.md")" == changed && -f "$HOME/my-ai-os/mine.txt" ]] && echo KEPT
+rm -rf "$HOME/other"; mkdir "$HOME/empty"; REPO_NAME=empty; quick_folder
+[[ -z "$(ls -A "$HOME/empty")" ]] && echo EMPTY-LEFT
+''')
+        out = p.stdout + p.stderr
+        for want in ("MADE", "KEPT", "EMPTY-LEFT"):
+            self.assertIn(want, out, out)
+
+    @unittest.skipUnless(shutil.which("setsid"), "needs setsid")
+    def test_quick_keep_history_only_writes_a_file_that_does_not_exist(self):
+        p = harness(r'''
+DRY_RUN=0
+quick_keep_history
+grep -q '"cleanupPeriodDays": 3650' "$HOME/.claude/settings.json" && echo WROTE
+echo '{"theme": "x"}' > "$HOME/.claude/settings.json"
+quick_keep_history
+[[ "$(cat "$HOME/.claude/settings.json")" == '{"theme": "x"}' ]] && echo UNTOUCHED
+''')
+        out = p.stdout + p.stderr
+        for want in ("WROTE", "UNTOUCHED", "add this line"):
+            self.assertIn(want, out, out)
+
 
 if __name__ == "__main__":
     unittest.main()

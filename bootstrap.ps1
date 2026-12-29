@@ -39,6 +39,7 @@ param(
   [switch]$DryRun,
   [switch]$NoLaunch,
   [switch]$InstallOnly,
+  [switch]$Quick,
   [switch]$Undo
 )
 
@@ -1095,6 +1096,65 @@ function Write-UndoLeft {
   Write-Note 'A PowerShell window that is already open keeps its old PATH until you close it.'
 }
 
+# ---------------------------------------------------------------- the quick path (-Quick)
+# The smallest path: Claude Code from Anthropic, a folder called my-ai-os made from our public template, Claude opens in it.
+# One sign-in (Claude). No GitHub, no Bitwarden, no git. Nothing is overwritten. NOT RUN ON WINDOWS YET by its author (the
+# Linux test suite loads these functions only); the first real run is the owner's.
+
+$script:QuickTemplateUrl = 'https://github.com/Built-Simple/your-ai-business/archive/refs/heads/main.zip'
+
+function Install-QuickFolder {
+  Write-StepHeader 'Putting your folder in place'
+  $dir = $script:RepoDir
+  if (Test-AnythingAt $dir) { Write-Note "$dir already exists, so I left it exactly as it is."; return }
+  Write-Note "From $($script:QuickTemplateUrl) (our public template; not pinned to a checksum because it is the current main branch)."
+  if ($DryRun) { Write-Note "[dry run] would make $dir"; return }
+  $d = New-TempDir
+  try {
+    $zip = Join-Path $d 'template.zip'
+    Save-Download $script:QuickTemplateUrl $zip 'our template'
+    $x = Join-Path $d 'x'
+    Expand-ZipSafely $zip $x
+    $top = @(Get-ChildItem -LiteralPath $x -Directory -Force | Select-Object -First 1)
+    if ($top.Count -eq 0 -or -not (Test-Path -LiteralPath (Join-Path $top[0].FullName 'README.md')) -or -not (Test-Path -LiteralPath (Join-Path $top[0].FullName '.claude\CLAUDE.md'))) {
+      Stop-Aios "The template didn't look right (no README.md and .claude\CLAUDE.md), so I made nothing." 'Paste the command again later.'
+    }
+    if (Test-AnythingAt $dir) { Stop-Aios "$dir appeared while I was working, so I left it alone." 'Paste the command again.' }
+    Move-Item -LiteralPath $top[0].FullName -Destination $dir -ErrorAction Stop
+    Write-Ok $dir
+  } finally { Remove-Item -LiteralPath $d -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# Claude Code deletes saved chats after 30 days unless told otherwise (Anthropic's data-usage page, read 2026-12-29).
+# Make the keep long, but only in a settings file that does not exist yet; never edit one the person already has.
+function Set-QuickKeepHistory {
+  Write-StepHeader 'Keeping your chat history on this computer'
+  $f = Join-Path (Join-Path $script:UserHome '.claude') 'settings.json'
+  if (Test-AnythingAt $f) {
+    $has = $false
+    try { $has = ((Get-Content -LiteralPath $f -Raw) -match 'cleanupPeriodDays') } catch { }
+    if ($has) { Write-Skip 'your settings already say how long to keep chats' }
+    else { Write-Note "Claude Code deletes saved chats after 30 days. To keep them, add this line inside the braces of ${f}:  `"cleanupPeriodDays`": 3650," }
+    return
+  }
+  if ($DryRun) { Write-Note "[dry run] would make $f saying: keep chats 3650 days"; return }
+  New-Item -ItemType Directory -Path (Split-Path $f) -Force | Out-Null
+  [IO.File]::WriteAllText($f, "{`n  `"cleanupPeriodDays`": 3650`n}`n", (New-Object Text.UTF8Encoding($false)))
+  Write-Ok "$f now keeps your chats for 3650 days (Claude Code's own default is 30). To undo: delete that file."
+}
+
+function Start-QuickClaude {
+  Write-StepHeader 'Sign-in: Claude'
+  Write-Note 'Git for Windows is optional (Anthropic''s setup page, read 2026-12-29): without it Claude Code runs its commands through PowerShell.'
+  if ($NoLaunch) { if (-not $DryRun) { Write-Ok "all set. To start: cd `"$($script:RepoDir)`"; claude" }; return }
+  Write-Note 'Claude opens in your folder now. The first time, it asks you to sign in to your own Claude account in the browser.'
+  Write-Note "Then it does one small real job with you. Everything it makes is saved as files in $($script:RepoDir)."
+  Write-Note 'What you type and what it reads still goes to Anthropic to be answered. Nothing goes to Built Simple.'
+  if ($DryRun) { Write-Note "[dry run] would open Claude in $($script:RepoDir)"; return }
+  Set-Location $script:RepoDir
+  & claude $script:FirstPrompt
+}
+
 # ---------------------------------------------------------------- main
 
 function Invoke-Main {
@@ -1105,6 +1165,7 @@ function Invoke-Main {
     if ($Undo) { Invoke-Undo; return }
     Assert-RepoName
     Test-Machine
+    if ($Quick) { Install-Claude; Install-QuickFolder; Set-QuickKeepHistory; Start-QuickClaude; return }
     Install-GitAndGh
     Install-Bitwarden
     Install-Claude

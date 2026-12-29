@@ -68,6 +68,7 @@ BW_LINUX_SHA256="4c074b8d7a4365075d6628a224f65f29e6797d806b089685097399746434662
 DRY_RUN=0
 LAUNCH=1
 INSTALL_ONLY=0
+QUICK=0
 STAGE="all"            # all | user (the VPS branch re-runs itself as the normal user with --stage user)
 CURRENT_STEP="starting"
 SUDO=()
@@ -124,6 +125,9 @@ walks the three sign-ins, makes your private memory repo, then opens Claude in i
   bash aios-bootstrap.sh              do everything (safe to run again)
   bash aios-bootstrap.sh --dry-run    show what it would do, change nothing
   bash aios-bootstrap.sh --no-launch  do everything but don't open Claude at the end
+  bash aios-bootstrap.sh --quick      the smallest path: Claude Code from Anthropic, a folder called my-ai-os
+                                      from our public template, and Claude opens in it. One sign-in (Claude).
+                                      No GitHub, no Bitwarden, no git. Never overwrites an existing folder.
   bash aios-bootstrap.sh --install-only
                                       install the programs only, no sign-ins (for a server's
                                       "user data" box; paste the normal command after you connect)
@@ -858,6 +862,60 @@ server_as_root() {
   exit "$rc"
 }
 
+# ---------------------------------------------------------------- the quick path (--quick)
+
+QUICK_TEMPLATE_URL="https://github.com/Built-Simple/your-ai-business/archive/refs/heads/main.tar.gz"
+
+# Our public template into ~/my-ai-os, from GitHub's archive of the main branch (no git, no account). Never overwrites:
+# a folder that already exists, even an empty one, is left exactly as it is and Claude is opened in it.
+quick_folder() {
+  local dir="$HOME/$REPO_NAME" d top
+  step "Putting your folder in place"
+  REPO_DIR="$dir"
+  if [[ -e "$dir" || -L "$dir" ]]; then note "$dir already exists, so I left it exactly as it is"; return 0; fi
+  note "From $QUICK_TEMPLATE_URL (our public template; not pinned to a checksum because it is the current main branch)."
+  if (( DRY_RUN )); then note "[dry run] would make $dir"; return 0; fi
+  d="$(tmpdir)"
+  download "$QUICK_TEMPLATE_URL" "$d/template.tar.gz" "our template"
+  mkdir "$d/x"
+  tar -xzf "$d/template.tar.gz" -C "$d/x" || die "The template didn't unpack." "Paste the command again."
+  top="$(find "$d/x" -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+  [[ -n "$top" && -f "$top/README.md" && -f "$top/.claude/CLAUDE.md" ]] \
+    || die "The template didn't look right (no README.md and .claude/CLAUDE.md), so I made nothing." "Paste the command again later."
+  # mkdir (not mkdir -p) fails if someone made the folder in the meantime: nothing is overwritten.
+  mkdir "$dir" || die "$dir appeared while I was working, so I left it alone." "Paste the command again."
+  cp -R "$top"/. "$dir"/
+  ok "$dir"
+}
+
+# Claude Code deletes its saved chats after 30 days unless told otherwise (Anthropic's data-usage page, read 2026-12-29).
+# Make the keep long, but only in a settings file that does not exist yet; never edit one the person already has.
+quick_keep_history() {
+  local f="$HOME/.claude/settings.json"
+  step "Keeping your chat history on this computer"
+  if [[ -e "$f" ]]; then
+    if grep -q cleanupPeriodDays "$f" 2>/dev/null; then skip "your settings already say how long to keep chats"
+    else note "Claude Code deletes saved chats after 30 days. To keep them, add this line inside the braces of $f:  \"cleanupPeriodDays\": 3650,"; fi
+    return 0
+  fi
+  if (( DRY_RUN )); then note "[dry run] would make $f saying: keep chats 3650 days"; return 0; fi
+  mkdir -p "$HOME/.claude"
+  printf '{\n  "cleanupPeriodDays": 3650\n}\n' > "$f"
+  ok "$f now keeps your chats for 3650 days (Claude Code's own default is 30). To undo: delete that file."
+}
+
+quick_hand_off() {
+  local dir="$REPO_DIR"
+  step "Sign-in: Claude"
+  if (( ! LAUNCH )); then ok "all set. To start: cd \"$dir\" && claude"; return 0; fi
+  note "Claude opens in your folder now. The first time, it asks you to sign in to your own Claude account."
+  note "Then it does one small real job with you. Everything it makes is saved as files in $dir."
+  note "What you type and what it reads still goes to Anthropic to be answered. Nothing goes to Built Simple."
+  if (( DRY_RUN )); then note "[dry run] would open Claude in $dir"; return 0; fi
+  cd "$dir"
+  exec claude "$FIRST_PROMPT"
+}
+
 # ---------------------------------------------------------------- main
 
 main() {
@@ -866,6 +924,7 @@ main() {
       --dry-run) DRY_RUN=1 ;;
       --no-launch) LAUNCH=0 ;;
       --install-only) INSTALL_ONLY=1; LAUNCH=0 ;;
+      --quick) QUICK=1 ;;
       --stage) STAGE="${2:?}"; shift ;;
       -h|--help) usage; exit 0 ;;
       --version) echo "$AIOS_BOOTSTRAP_VERSION"; exit 0 ;;
@@ -884,6 +943,15 @@ main() {
   TMP_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/aios-bootstrap.XXXXXX")"
   detect_platform
   [[ "$STAGE" == user ]] || check_machine
+
+  if (( QUICK )); then
+    [[ "$(id -u)" -eq 0 ]] && warn "you're running this as root; Claude Code works best as a normal user"
+    install_claude
+    quick_folder
+    quick_keep_history
+    quick_hand_off
+    return 0
+  fi
 
   if [[ "$STAGE" == all && "$PLATFORM" == linux && "$(id -u)" -eq 0 ]]; then
     server_as_root    # re-runs this script as the normal user and exits
