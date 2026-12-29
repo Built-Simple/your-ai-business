@@ -3,8 +3,42 @@
 **Do this on a computer (Mac, Windows or Linux), not a phone.** You need a paid Claude plan or a pay-as-you-go account; the
 free claude.ai plan doesn't include Claude Code.
 
-**The quick way:** scroll to "On a Mac or a Linux desktop" or "On Windows" below, paste the one line there, and the installer does
-steps 1 and 2 for you. The three steps right below are the same thing by hand, if the installer stops.
+## The shortest way: one pasted line, one sign-in (start here)
+
+Your AI runs in a folder on your own computer, and everything it makes is saved there as plain files. This path asks for
+**no GitHub account and no password manager**: those come later, when you want a backup.
+
+**Windows:** open the Start menu, type **PowerShell**, open it (a normal window, not "Run as administrator"), paste this line
+and press Enter:
+
+```
+$d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f -Quick } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
+```
+
+**Mac or Linux:** open a terminal (Mac: press Cmd+Space, type Terminal, Enter), paste this and press Enter:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.sh -o aios-bootstrap.sh && bash aios-bootstrap.sh --quick
+```
+
+What it does: installs Claude Code from Anthropic's own installer; makes the folder `my-ai-os` in your home folder from our
+public template (and never touches a folder that is already there); then opens Claude in it. Claude asks you to sign in to
+your own Claude account in the browser (that is the one sign-in; you pay Anthropic directly, we never see it), and then it
+does one small real job with you and keeps offering the next.
+
+**Where things are kept.** Your work is files in `my-ai-os` on your computer. Claude Code also keeps your chats on your
+computer in `~/.claude/projects/` and, by Anthropic's default, deletes them after 30 days: the installer adds one line,
+`cleanupPeriodDays: 3650`, to your Claude settings file (it copies the original to `settings.json.before-aios` first, and
+won't touch a file it can't read or one that already sets it; then it prints the line for you to add). **What you type
+and what Claude reads still goes to Anthropic to be answered**; only a model running on your own computer avoids that. We keep
+nothing. Don't turn on Claude's Remote Control or cloud sessions if you want your chats to stay only here: they store them on
+Anthropic's servers too.
+
+**Windows and Git.** Git for Windows is optional: without it Claude Code runs its commands through PowerShell (Anthropic's
+setup page, read 2026-12-29). Our template's `.sh` tools need bash, so some of them won't run on plain Windows.
+**Tested so far:** the Linux checks run the folder step and the settings step; the Windows lines have **not been run on Windows
+by anyone yet**, and nobody outside has done any of it. The longer path below (GitHub, Bitwarden, a private backup repo) is
+the "keep it safe" step, and your AI walks you through it later.
 
 ## The order, in three steps (by hand)
 

@@ -39,6 +39,8 @@ param(
   [switch]$DryRun,
   [switch]$NoLaunch,
   [switch]$InstallOnly,
+  [switch]$Quick,
+  [string]$Ref = '',
   [switch]$Undo
 )
 
@@ -60,7 +62,7 @@ $script:RepoName    = Get-Setting 'AIOS_REPO_NAME' 'my-ai-os'
 $script:MinRamMB    = [int](Get-Setting 'AIOS_MIN_RAM_MB' '3500')
 $script:MinDiskMB   = [int](Get-Setting 'AIOS_MIN_DISK_MB' '2048')
 $script:BwServer    = Get-Setting 'AIOS_BW_SERVER' ''
-$script:FirstPrompt = 'If my rules files are already filled in, say hi and show me my to-do list. Otherwise read local/first-run.json if it exists, then setup/intake.md, interview me (skip what first-run already answered), then fill in my rules files.'
+$script:FirstPrompt = 'If my rules files are already filled in, say hi, show me my to-do list and offer the next job from setup/teach.md. Otherwise read local/first-run.json if it exists, then do one small real job with me first, as in The first ten minutes in .claude/CLAUDE.md (skip what first-run already answered), then read setup/intake.md, interview me and fill in my rules files, then follow setup/teach.md.'
 $script:UserHome    = if ($env:USERPROFILE) { $env:USERPROFILE } else { $HOME }
 $script:LocalBin    = Join-Path (Join-Path $script:UserHome '.local') 'bin'
 $script:RepoDir     = Join-Path $script:UserHome $script:RepoName
@@ -1025,6 +1027,7 @@ function Invoke-Undo {
   Write-StepHeader 'Undoing what this installer added'
   Remove-OurGitHelpers
   Remove-OurTempFolders
+  Remove-QuickKeepHistory
   $mf = Join-Path $script:ToolsDir $script:ManifestName
   if (-not (Test-Path -LiteralPath $mf -PathType Leaf)) { Write-Ok 'nothing to undo (this installer has no record of adding anything)'; Write-UndoLeft; return }
   $allowed = @($script:Tools.Keys | ForEach-Object { Get-ToolPathDir $_ }) + @($script:LocalBin)
@@ -1095,6 +1098,114 @@ function Write-UndoLeft {
   Write-Note 'A PowerShell window that is already open keeps its old PATH until you close it.'
 }
 
+# ---------------------------------------------------------------- the quick path (-Quick)
+# The smallest path: Claude Code from Anthropic, a folder called my-ai-os made from our public template, Claude opens in it.
+# One sign-in (Claude). No GitHub, no Bitwarden, no git. Nothing is overwritten. NOT RUN ON WINDOWS YET by its author (the
+# Linux test suite loads these functions only); the first real run is the owner's.
+
+$script:QuickTemplateUrl = 'https://github.com/Built-Simple/your-ai-business/archive/refs/heads/main.zip'
+# -Ref <40-hex commit> pins the template to one commit (a test, or a line pinned to a signed head). Anything else is refused.
+if ($Ref) {
+  if ($Ref -cnotmatch '\A[0-9a-f]{40}\z') { Write-Host "-Ref must be a full 40-character commit id, so I stopped." -ForegroundColor Red; exit 2 }
+  $script:QuickTemplateUrl = "https://github.com/Built-Simple/your-ai-business/archive/$Ref.zip"
+}
+
+function Install-QuickFolder {
+  Write-StepHeader 'Putting your folder in place'
+  $dir = $script:RepoDir
+  if (Test-AnythingAt $dir) { Write-Note "$dir already exists, so I left it exactly as it is."; return }
+  Write-Note "From $($script:QuickTemplateUrl) (our public template; $(if ($Ref) { "pinned to commit $Ref, not to a checksum" } else { 'not pinned to a checksum because it is the current main branch' }))."
+  if ($DryRun) { Write-Note "[dry run] would make $dir"; return }
+  $d = New-TempDir
+  try {
+    $zip = Join-Path $d 'template.zip'
+    Save-Download $script:QuickTemplateUrl $zip 'our template'
+    $x = Join-Path $d 'x'
+    Expand-ZipSafely $zip $x
+    $top = @(Get-ChildItem -LiteralPath $x -Directory -Force | Select-Object -First 1)
+    if ($top.Count -eq 0 -or -not (Test-Path -LiteralPath (Join-Path $top[0].FullName 'README.md')) -or -not (Test-Path -LiteralPath (Join-Path $top[0].FullName '.claude\CLAUDE.md'))) {
+      Stop-Aios "The template didn't look right (no README.md and .claude\CLAUDE.md), so I made nothing." 'Paste the command again later.'
+    }
+    if (Test-AnythingAt $dir) { Stop-Aios "$dir appeared while I was working, so I left it alone." 'Paste the command again.' }
+    Move-Item -LiteralPath $top[0].FullName -Destination $dir -ErrorAction Stop
+    Write-Ok $dir
+  } finally { Remove-Item -LiteralPath $d -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
+# Claude Code deletes saved chats after 30 days unless told otherwise (Anthropic's data-usage page, read 2026-12-29).
+# Anthropic's own installer makes ~/.claude/settings.json first (seen on Windows 2026-12-29), so this adds ONE key to it: only if
+# the key is missing and the file is a JSON object we can read; the original is copied to settings.json.before-aios first
+# (never over an existing copy); anything we can't do safely is printed as a line for the person to add.
+function Set-QuickKeepHistory {
+  Write-StepHeader 'Keeping your chat history on this computer'
+  $f = Join-Path (Join-Path $script:UserHome '.claude') 'settings.json'
+  $line = '"cleanupPeriodDays": 3650'
+  if (Test-AnythingAt $f) {
+    $raw = ''
+    try { $raw = [string](Get-Content -LiteralPath $f -Raw) } catch { }
+    if ($raw -match 'cleanupPeriodDays') { Write-Skip 'your settings already say how long to keep chats'; return }
+    if ($DryRun) { Write-Note "[dry run] would add $line to $f (a copy goes to $f.before-aios first)"; return }
+    $o = $null
+    try { $o = $raw | ConvertFrom-Json } catch { $o = $null }
+    if ($null -eq $o -or $o -isnot [System.Management.Automation.PSCustomObject]) {
+      Write-Note "Claude Code deletes saved chats after 30 days. To keep them, add this line inside the braces of ${f}:  $line,"
+      return
+    }
+    try {
+      if (-not (Test-Path -LiteralPath "$f.before-aios")) { Copy-Item -LiteralPath $f -Destination "$f.before-aios" -ErrorAction Stop }
+      $o | Add-Member -NotePropertyName cleanupPeriodDays -NotePropertyValue 3650 -Force
+      [IO.File]::WriteAllText($f, (($o | ConvertTo-Json -Depth 20) + "`n"), (New-Object Text.UTF8Encoding($false)))
+      Write-Ok "added $line to $f, so Claude Code keeps your chats 3650 days instead of 30. The original is in $f.before-aios. -Undo takes this one setting back out."
+    } catch {
+      Write-Note "I couldn't change $f ($($_.Exception.Message)). To keep your chats, add this line inside its braces:  $line,"
+    }
+    return
+  }
+  if ($DryRun) { Write-Note "[dry run] would make $f saying: keep chats 3650 days"; return }
+  New-Item -ItemType Directory -Path (Split-Path $f) -Force | Out-Null
+  [IO.File]::WriteAllText($f, "{`n  `"cleanupPeriodDays`": 3650`n}`n", (New-Object Text.UTF8Encoding($false)))
+  Write-Ok "$f now keeps your chats for 3650 days (Claude Code's own default is 30). To undo: delete that file."
+}
+
+# Takes back the one setting -Quick added, and only if it still holds our value (3650). The copy we made first is the record that
+# it was us (settings.json.before-aios): without it, or with another value, nothing is touched.
+function Remove-QuickKeepHistory {
+  $f = Join-Path (Join-Path $script:UserHome '.claude') 'settings.json'
+  $b = "$f.before-aios"
+  if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { return }
+  $raw = ''
+  try { $raw = [string](Get-Content -LiteralPath $f -Raw) } catch { return }
+  if ($raw -notmatch 'cleanupPeriodDays') { return }
+  $o = $null
+  try { $o = $raw | ConvertFrom-Json } catch { return }
+  if ($null -eq $o -or $o -isnot [System.Management.Automation.PSCustomObject]) { return }
+  if (-not ($o.PSObject.Properties.Name -ccontains 'cleanupPeriodDays')) { return }
+  if ("$($o.cleanupPeriodDays)" -ne '3650') { Write-Note "$f has its own cleanupPeriodDays value ($($o.cleanupPeriodDays)), so I left it alone."; return }
+  if (-not (Test-Path -LiteralPath $b -PathType Leaf)) {
+    if (@($o.PSObject.Properties).Count -eq 1) {
+      if ($DryRun) { Write-Note "[dry run] would delete $f (it holds only our one setting)"; return }
+      Remove-Item -LiteralPath $f -Force; Write-Ok "deleted $f (it held only the keep-chats setting this installer made)"
+    } else { Write-Note "$f says cleanupPeriodDays 3650 but I have no copy that shows I added it, so I left it alone." }
+    return
+  }
+  if ($DryRun) { Write-Note "[dry run] would take cleanupPeriodDays out of $f (the copy $b stays)"; return }
+  $o.PSObject.Properties.Remove('cleanupPeriodDays')
+  [IO.File]::WriteAllText($f, (($o | ConvertTo-Json -Depth 20) + "`n"), (New-Object Text.UTF8Encoding($false)))
+  Write-Ok "took cleanupPeriodDays out of $f (Claude Code goes back to keeping chats 30 days). The copy $b stays; delete it if you don't want it."
+}
+
+function Start-QuickClaude {
+  Write-StepHeader 'Sign-in: Claude'
+  Write-Note 'Git for Windows is optional (Anthropic''s setup page, read 2026-12-29): without it Claude Code runs its commands through PowerShell.'
+  if ($NoLaunch) { if (-not $DryRun) { Write-Ok "all set. To start: cd `"$($script:RepoDir)`"; claude" }; return }
+  Write-Note 'Claude opens in your folder now. The first time, it asks you to sign in to your own Claude account in the browser.'
+  Write-Note "Then it does one small real job with you. Everything it makes is saved as files in $($script:RepoDir)."
+  Write-Note 'What you type and what it reads still goes to Anthropic to be answered. Nothing goes to Built Simple.'
+  if ($DryRun) { Write-Note "[dry run] would open Claude in $($script:RepoDir)"; return }
+  Set-Location $script:RepoDir
+  & claude $script:FirstPrompt
+}
+
 # ---------------------------------------------------------------- main
 
 function Invoke-Main {
@@ -1105,6 +1216,7 @@ function Invoke-Main {
     if ($Undo) { Invoke-Undo; return }
     Assert-RepoName
     Test-Machine
+    if ($Quick) { Install-Claude; Install-QuickFolder; Set-QuickKeepHistory; Start-QuickClaude; return }
     Install-GitAndGh
     Install-Bitwarden
     Install-Claude

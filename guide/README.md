@@ -22,7 +22,9 @@ Four things only you can do: say which GitHub account is yours, say which vault 
 computer for 4.2. The tools ask on your terminal and stop an agent that has none, but an agent running as you could still open
 one of its own: only you at your own terminal makes the yes yours (lessons 2.1 and 3.1 say exactly what is and isn't stopped).
 
-Nothing here has been followed start to finish by someone new yet. Where we haven't proven something, the lesson says so.
+Nothing here has been followed start to finish by someone new yet.
+
+**Where your data is.** Your rules, memory, to-dos and work are plain files in your own folder on your own computer. Claude Code also keeps your chats there (`~/.claude/projects/`, deleted after 30 days unless you change `cleanupPeriodDays`). What you type and what your agent reads still goes to the AI company (Anthropic, for Claude Code) to be answered; only a model running on your own computer avoids that. Claude's Remote Control and cloud sessions keep chats on Anthropic's servers too, so they are off unless you turn them on. Where we haven't proven something, the lesson says so.
 
 ## Lessons
 

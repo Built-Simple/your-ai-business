@@ -59,6 +59,63 @@ if printf 'yes\n' | ask_yes "a step" "Go ahead?"; then echo "ANSWER=YES"; else e
         self.assertNotIn("ANSWER=YES", out)
         self.assertIn("no terminal to ask you on", out)
 
+    FAKE = r'''
+TMP_ROOT="$(mktemp -d)"; DRY_RUN=0; REPO_NAME=my-ai-os
+src="$(mktemp -d)"; mkdir -p "$src/your-ai-business-main/.claude"
+echo hi > "$src/your-ai-business-main/README.md"; echo c > "$src/your-ai-business-main/.claude/CLAUDE.md"
+tar -czf "$TMP_ROOT/t.tgz" -C "$src" your-ai-business-main
+download() { cp "$TMP_ROOT/t.tgz" "$2"; }
+'''
+
+    @unittest.skipUnless(shutil.which("setsid") and shutil.which("tar"), "needs setsid and tar")
+    def test_quick_folder_makes_the_folder_and_never_overwrites(self):
+        p = harness(self.FAKE + r'''
+quick_folder
+[[ -f "$HOME/my-ai-os/.claude/CLAUDE.md" && -f "$HOME/my-ai-os/README.md" ]] && echo MADE
+echo mine > "$HOME/my-ai-os/mine.txt"; echo changed > "$HOME/my-ai-os/README.md"
+quick_folder
+[[ "$(cat "$HOME/my-ai-os/README.md")" == changed && -f "$HOME/my-ai-os/mine.txt" ]] && echo KEPT
+rm -rf "$HOME/other"; mkdir "$HOME/empty"; REPO_NAME=empty; quick_folder
+[[ -z "$(ls -A "$HOME/empty")" ]] && echo EMPTY-LEFT
+''')
+        out = p.stdout + p.stderr
+        for want in ("MADE", "KEPT", "EMPTY-LEFT"):
+            self.assertIn(want, out, out)
+
+    @unittest.skipUnless(shutil.which("setsid") and shutil.which("python3"), "needs setsid and python3")
+    def test_quick_keep_history_adds_one_key_and_keeps_a_copy(self):
+        p = harness(r'''
+DRY_RUN=0
+quick_keep_history
+grep -q '"cleanupPeriodDays": 3650' "$HOME/.claude/settings.json" && echo WROTE
+echo '{"theme": "x"}' > "$HOME/.claude/settings.json"
+quick_keep_history
+python3 -c "import json,os;d=json.load(open(os.environ['HOME']+'/.claude/settings.json'));assert d=={'theme':'x','cleanupPeriodDays':3650},d" && echo ADDED
+[[ "$(cat "$HOME/.claude/settings.json.before-aios")" == '{"theme": "x"}' ]] && echo COPY
+echo 'not json' > "$HOME/.claude/settings.json"
+quick_keep_history
+[[ "$(cat "$HOME/.claude/settings.json")" == 'not json' ]] && echo UNREADABLE-UNTOUCHED
+echo '{"cleanupPeriodDays": 7}' > "$HOME/.claude/settings.json"
+quick_keep_history
+[[ "$(cat "$HOME/.claude/settings.json")" == '{"cleanupPeriodDays": 7}' ]] && echo THEIRS-KEPT
+''')
+        out = p.stdout + p.stderr
+        for want in ("WROTE", "ADDED", "COPY", "UNREADABLE-UNTOUCHED", "THEIRS-KEPT", "add this line"):
+            self.assertIn(want, out, out)
+
+    @unittest.skipUnless(shutil.which("setsid") and shutil.which("tar"), "needs setsid and tar")
+    def test_quick_ref_must_be_a_full_commit_id(self):
+        p = harness(self.FAKE + r'''
+REF="main"; (quick_folder) && echo WENT-ON
+[[ ! -e "$HOME/my-ai-os" ]] && echo NOTHING-MADE
+REF="0123456789abcdef0123456789abcdef01234567"; download() { echo "$1" > "$HOME/url"; cp "$TMP_ROOT/t.tgz" "$2"; }
+quick_folder; grep -q "archive/0123456789abcdef0123456789abcdef01234567.tar.gz" "$HOME/url" && echo PINNED
+''')
+        out = p.stdout + p.stderr
+        self.assertNotIn("WENT-ON", out, out)
+        for want in ("NOTHING-MADE", "PINNED", "40-character"):
+            self.assertIn(want, out, out)
+
 
 if __name__ == "__main__":
     unittest.main()
