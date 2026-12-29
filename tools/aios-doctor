@@ -306,7 +306,8 @@ def check_backup(r, d):
     changed = len([l for l in st.splitlines() if l.strip()]) if code == 0 else 0
     if changed:
         r.bad("all changes are saved", "%d file(s) changed but not committed, so they are not in the backup." % changed,
-              "git add -A && git commit -m \"docs: save my changes\" && git push", required=False)
+              "git status  (then save only the files you mean to, each by name, never git add -A or git add .:"
+              "  git add <file> <file> && git commit -m \"docs: save my changes\" && git push)", required=False)
     return True
 
 

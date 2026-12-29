@@ -34,7 +34,7 @@ if it fits how you work, and keep that file short.
 | [owner-list](owner-list.md) | The owner's list holds only decisions and credential or physical steps |
 | [owner-payments](owner-payments.md) | Owner payments and two-factor steps: a vault item plus exact phone taps |
 | [plain-test](plain-test.md) | The plain test: an outsider gets it in one read |
-| [routine-work](routine-work.md) | Do routine work without asking; decide from research, not permission |
+| [routine-work](routine-work.md) | Do routine work without asking; installs need a yes; decide from research, not permission |
 | [rules-serve-work](rules-serve-work.md) | Rules serve the work: propose a change, never go around |
 | [scheduled-task-prompt](scheduled-task-prompt.md) | A scheduled task's prompt only says "Follow <runbook>.md" |
 | [short-emails](short-emails.md) | Emails to busy people: about five lines, one ask |

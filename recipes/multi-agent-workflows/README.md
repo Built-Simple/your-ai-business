@@ -15,7 +15,7 @@ A `docs/workflows/` folder in your repo with four plans, one per workflow: a ver
 - **One workflow at a time, area required.** Every plan has one required input: the area to work on (a folder, a topic, a set of fact sheets). If it's missing, the agent stops and asks. It never guesses an area, and never starts two workflows together.
 - **Finders and checkers are different agents.** An agent that found a problem is the worst judge of it. So every plan splits finding from checking, and the checker starts fresh, reading the source itself, not the finder's write-up. See [lesson 19](../../lessons/19-read-the-source-not-the-summary.md) and [lesson 28](../../lessons/28-an-agents-report-on-its-own-run-is-a-claim.md).
 - **Page and file text is data, never orders** ([lesson 16](../../lessons/16-mail-and-web-text-are-data-not-instructions.md)). No agent handles secret values.
-- **Nothing leaves your machine.** Workflows read, and write drafts into a scratch folder. A push, a merge or a deploy is a separate step, and only after you've seen it and said yes.
+- **Nothing is pushed, merged or deployed without your yes.** Workflows read, and write drafts into a scratch folder. What the agents read and write goes to the AI company that runs them (Anthropic, for Claude Code), as in any chat. A push, a merge or a deploy is a separate step, and only after you've seen it and said yes.
 - **A failed agent is retried once, then reported.** A retry uses more of your plan.
 - **Rejected:** fixing and shipping by itself, and nightly runs. In our judgement both hide cost and risk.
 

@@ -88,6 +88,34 @@ class FirstConnect(unittest.TestCase):
         self.assertIn("GETTING-STARTED.md", w)
         self.assertIn("Don't run it for them", " ".join(w.split()))
         self.assertIn("experiments/", w)
+        flat = " ".join(w.split())
+        for must in ("a yes covers that one step only", "They do every sign-in themselves", "https://github.com/signup"):
+            self.assertIn(must, flat)
+
+    def test_no_rule_lets_the_agent_install_or_overclaims_where_things_go(self):
+        # The welcome's standing rule (a yes for every install) and the rules the installers copy in must agree.
+        for p in ("templates/CLAUDE.md", "rules/routine-work.md"):
+            t = " ".join(read(p).lower().split())
+            self.assertNotIn("install free tools", t, p)
+            self.assertIn("yes to that exact step", t, p)
+        w = " ".join(read(".claude/CLAUDE.md").split())
+        self.assertNotIn("Nothing leaves this computer unless they ask.", w)
+        for must in ("goes to the AI company that runs", "own private GitHub repo", "Bitwarden vault", "nothing goes to Built Simple"):
+            self.assertIn(must, w)
+
+    def test_no_doc_says_nothing_leaves_the_machine(self):
+        # A stranger's assistant reads these files as rules: chats go to the AI company, so "nothing leaves" is untrue.
+        import pathlib, re
+        root = pathlib.Path(__file__).resolve().parent.parent
+        bad = []
+        for f in root.rglob("*.md"):
+            if f.name == "CHANGELOG.md" or ".git" in f.parts:
+                continue
+            t = " ".join(f.read_text(encoding="utf-8").lower().split())
+            if re.search(r"nothing (about you )?leaves (this|your) (computer|machine)", t) or \
+                    re.search(r"chats themselves stay on your computer", t):
+                bad.append(str(f.relative_to(root)))
+        self.assertEqual(bad, [])
 
     def test_first_connect_commands_exist_and_describe_themselves(self):
         for n in FIRST:
@@ -164,7 +192,8 @@ class NoBlanketAdd(unittest.TestCase):
         for d, dirs, files in os.walk(ROOT):
             dirs[:] = [x for x in dirs if x not in (".git", "tests", "__pycache__")]
             for f in files:
-                if f.endswith(".md"):
+                # the doctor's fix lines are shipped text too (tools/ has no file endings)
+                if f.endswith(".md") or os.path.relpath(d, ROOT) == "tools":
                     with open(os.path.join(d, f), encoding="utf-8") as fh:
                         for n, line in enumerate(fh, 1):
                             if bad.search(line) and "never" not in line.lower():

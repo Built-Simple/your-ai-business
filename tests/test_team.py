@@ -79,7 +79,9 @@ class Base(TG.Base):
         self.check("1.2")
         self.assertEqual(self.check("1.3")[0], 0)
 
-    def t(self, *a, system="linux"):
+    def t(self, *a, system="linux", yes=True):
+        if yes and a == ("up",):
+            a = ("up", "--yes")             # the person said yes; Up.test_without_a_yes_... covers the other case
         del self.said[:]
         with mock.patch.object(T, "system", lambda: system):
             rc = T.main(list(a))
@@ -151,6 +153,20 @@ class Plan(Base):
 
 
 class Up(Base):
+    def test_without_a_yes_it_says_what_it_means_and_changes_nothing(self):
+        self.ready()
+        for a in (("up",), ("up", "--yes", "x"), ("up", "-y"), ("up", "yes")):
+            rc, o = self.t(*a, yes=False)
+            self.assertEqual(rc, 1, a)
+            self.assertEqual((self.log(), self.units(), os.path.exists(T.STATE)), ("", [], False), a)
+        rc, o = self.t("up", yes=False)
+        for w in ("anyone who can get into your Claude account can drive a shell on this computer", "Nothing was changed.",
+                  "only after their yes to this step", "team up --yes"):
+            self.assertIn(w, " ".join(o.split()))
+        self.assertIn("can drive a shell on this computer", " ".join(self.t("plan")[1].split()))
+        self.assertEqual(self.t("up")[0], 0)        # with --yes it does the work
+        self.assertTrue(self.units())
+
     def test_not_before_the_rules_and_the_right_account(self):
         rc, o = self.t("up")
         self.assertEqual(rc, 1, o)

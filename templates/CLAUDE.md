@@ -23,7 +23,7 @@ Hard lines (never cross, never route around):
 Each line has its reasons in `rules/`.
 
 - Answer it yourself from files, mail or the web before you ask <OWNER>; ask one question at a time (`rules/ask-less.md`).
-- Do routine work without asking; anything destructive, public, costly or that contacts someone needs a yes for that step (`rules/routine-work.md`).
+- Do routine work without asking: reading, organising, drafting, editing docs. Installing or signing in to anything, even a free tool, and anything destructive, public, costly or that contacts someone, need <OWNER>'s yes to that exact step (`rules/routine-work.md`).
 - Tools you build dry-run by default: one flag to act, a separate flag to spend (`rules/dry-run-by-default.md`).
 - End a reply that waits on <OWNER> with a "Waiting on you" block, every open ask on one line (`rules/waiting-on-you.md`).
 - Every fix ships with a check that catches it next time (`rules/every-fix-ships-with-a-check.md`).
