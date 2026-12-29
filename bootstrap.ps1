@@ -40,6 +40,7 @@ param(
   [switch]$NoLaunch,
   [switch]$InstallOnly,
   [switch]$Quick,
+  [string]$Ref = '',
   [switch]$Undo
 )
 
@@ -1026,6 +1027,7 @@ function Invoke-Undo {
   Write-StepHeader 'Undoing what this installer added'
   Remove-OurGitHelpers
   Remove-OurTempFolders
+  Remove-QuickKeepHistory
   $mf = Join-Path $script:ToolsDir $script:ManifestName
   if (-not (Test-Path -LiteralPath $mf -PathType Leaf)) { Write-Ok 'nothing to undo (this installer has no record of adding anything)'; Write-UndoLeft; return }
   $allowed = @($script:Tools.Keys | ForEach-Object { Get-ToolPathDir $_ }) + @($script:LocalBin)
@@ -1102,12 +1104,17 @@ function Write-UndoLeft {
 # Linux test suite loads these functions only); the first real run is the owner's.
 
 $script:QuickTemplateUrl = 'https://github.com/Built-Simple/your-ai-business/archive/refs/heads/main.zip'
+# -Ref <40-hex commit> pins the template to one commit (a test, or a line pinned to a signed head). Anything else is refused.
+if ($Ref) {
+  if ($Ref -cnotmatch '\A[0-9a-f]{40}\z') { Write-Host "-Ref must be a full 40-character commit id, so I stopped." -ForegroundColor Red; exit 2 }
+  $script:QuickTemplateUrl = "https://github.com/Built-Simple/your-ai-business/archive/$Ref.zip"
+}
 
 function Install-QuickFolder {
   Write-StepHeader 'Putting your folder in place'
   $dir = $script:RepoDir
   if (Test-AnythingAt $dir) { Write-Note "$dir already exists, so I left it exactly as it is."; return }
-  Write-Note "From $($script:QuickTemplateUrl) (our public template; not pinned to a checksum because it is the current main branch)."
+  Write-Note "From $($script:QuickTemplateUrl) (our public template; $(if ($Ref) { "pinned to commit $Ref, not to a checksum" } else { 'not pinned to a checksum because it is the current main branch' }))."
   if ($DryRun) { Write-Note "[dry run] would make $dir"; return }
   $d = New-TempDir
   try {
@@ -1148,7 +1155,7 @@ function Set-QuickKeepHistory {
       if (-not (Test-Path -LiteralPath "$f.before-aios")) { Copy-Item -LiteralPath $f -Destination "$f.before-aios" -ErrorAction Stop }
       $o | Add-Member -NotePropertyName cleanupPeriodDays -NotePropertyValue 3650 -Force
       [IO.File]::WriteAllText($f, (($o | ConvertTo-Json -Depth 20) + "`n"), (New-Object Text.UTF8Encoding($false)))
-      Write-Ok "added $line to $f, so Claude Code keeps your chats 3650 days instead of 30. The original is in $f.before-aios; to undo, copy it back."
+      Write-Ok "added $line to $f, so Claude Code keeps your chats 3650 days instead of 30. The original is in $f.before-aios. -Undo takes this one setting back out."
     } catch {
       Write-Note "I couldn't change $f ($($_.Exception.Message)). To keep your chats, add this line inside its braces:  $line,"
     }
@@ -1158,6 +1165,33 @@ function Set-QuickKeepHistory {
   New-Item -ItemType Directory -Path (Split-Path $f) -Force | Out-Null
   [IO.File]::WriteAllText($f, "{`n  `"cleanupPeriodDays`": 3650`n}`n", (New-Object Text.UTF8Encoding($false)))
   Write-Ok "$f now keeps your chats for 3650 days (Claude Code's own default is 30). To undo: delete that file."
+}
+
+# Takes back the one setting -Quick added, and only if it still holds our value (3650). The copy we made first is the record that
+# it was us (settings.json.before-aios): without it, or with another value, nothing is touched.
+function Remove-QuickKeepHistory {
+  $f = Join-Path (Join-Path $script:UserHome '.claude') 'settings.json'
+  $b = "$f.before-aios"
+  if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { return }
+  $raw = ''
+  try { $raw = [string](Get-Content -LiteralPath $f -Raw) } catch { return }
+  if ($raw -notmatch 'cleanupPeriodDays') { return }
+  $o = $null
+  try { $o = $raw | ConvertFrom-Json } catch { return }
+  if ($null -eq $o -or $o -isnot [System.Management.Automation.PSCustomObject]) { return }
+  if (-not ($o.PSObject.Properties.Name -ccontains 'cleanupPeriodDays')) { return }
+  if ("$($o.cleanupPeriodDays)" -ne '3650') { Write-Note "$f has its own cleanupPeriodDays value ($($o.cleanupPeriodDays)), so I left it alone."; return }
+  if (-not (Test-Path -LiteralPath $b -PathType Leaf)) {
+    if (@($o.PSObject.Properties).Count -eq 1) {
+      if ($DryRun) { Write-Note "[dry run] would delete $f (it holds only our one setting)"; return }
+      Remove-Item -LiteralPath $f -Force; Write-Ok "deleted $f (it held only the keep-chats setting this installer made)"
+    } else { Write-Note "$f says cleanupPeriodDays 3650 but I have no copy that shows I added it, so I left it alone." }
+    return
+  }
+  if ($DryRun) { Write-Note "[dry run] would take cleanupPeriodDays out of $f (the copy $b stays)"; return }
+  $o.PSObject.Properties.Remove('cleanupPeriodDays')
+  [IO.File]::WriteAllText($f, (($o | ConvertTo-Json -Depth 20) + "`n"), (New-Object Text.UTF8Encoding($false)))
+  Write-Ok "took cleanupPeriodDays out of $f (Claude Code goes back to keeping chats 30 days). The copy $b stays; delete it if you don't want it."
 }
 
 function Start-QuickClaude {

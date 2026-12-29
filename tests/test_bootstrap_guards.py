@@ -103,6 +103,19 @@ quick_keep_history
         for want in ("WROTE", "ADDED", "COPY", "UNREADABLE-UNTOUCHED", "THEIRS-KEPT", "add this line"):
             self.assertIn(want, out, out)
 
+    @unittest.skipUnless(shutil.which("setsid") and shutil.which("tar"), "needs setsid and tar")
+    def test_quick_ref_must_be_a_full_commit_id(self):
+        p = harness(self.FAKE + r'''
+REF="main"; (quick_folder) && echo WENT-ON
+[[ ! -e "$HOME/my-ai-os" ]] && echo NOTHING-MADE
+REF="0123456789abcdef0123456789abcdef01234567"; download() { echo "$1" > "$HOME/url"; cp "$TMP_ROOT/t.tgz" "$2"; }
+quick_folder; grep -q "archive/0123456789abcdef0123456789abcdef01234567.tar.gz" "$HOME/url" && echo PINNED
+''')
+        out = p.stdout + p.stderr
+        self.assertNotIn("WENT-ON", out, out)
+        for want in ("NOTHING-MADE", "PINNED", "40-character"):
+            self.assertIn(want, out, out)
+
 
 if __name__ == "__main__":
     unittest.main()

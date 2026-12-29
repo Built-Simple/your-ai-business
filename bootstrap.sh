@@ -69,6 +69,7 @@ DRY_RUN=0
 LAUNCH=1
 INSTALL_ONLY=0
 QUICK=0
+REF=""
 STAGE="all"            # all | user (the VPS branch re-runs itself as the normal user with --stage user)
 CURRENT_STEP="starting"
 SUDO=()
@@ -870,6 +871,11 @@ QUICK_TEMPLATE_URL="https://github.com/Built-Simple/your-ai-business/archive/ref
 # a folder that already exists, even an empty one, is left exactly as it is and Claude is opened in it.
 quick_folder() {
   local dir="$HOME/$REPO_NAME" d top
+  # --ref <40-hex commit> pins the template to one commit; anything else is refused.
+  if [[ -n "$REF" ]]; then
+    [[ "$REF" =~ ^[0-9a-f]{40}$ ]] || die "--ref must be a full 40-character commit id." "Paste the command again without it, or with the full id."
+    QUICK_TEMPLATE_URL="https://github.com/Built-Simple/your-ai-business/archive/$REF.tar.gz"
+  fi
   step "Putting your folder in place"
   REPO_DIR="$dir"
   if [[ -e "$dir" || -L "$dir" ]]; then note "$dir already exists, so I left it exactly as it is"; return 0; fi
@@ -908,7 +914,7 @@ if not os.path.exists(b): shutil.copy2(f, b)
 d["cleanupPeriodDays"] = 3650
 open(f, "w").write(json.dumps(d, indent=2) + "\n")
 PY
-    then ok "added $line to $f, so Claude Code keeps your chats 3650 days instead of 30. The original is in $f.before-aios; to undo, copy it back."
+    then ok "added $line to $f, so Claude Code keeps your chats 3650 days instead of 30. The original is in $f.before-aios; to undo, copy it back over $f."
     else note "Claude Code deletes saved chats after 30 days. To keep them, add this line inside the braces of $f:  $line,"; fi
     return 0
   fi
@@ -939,6 +945,7 @@ main() {
       --no-launch) LAUNCH=0 ;;
       --install-only) INSTALL_ONLY=1; LAUNCH=0 ;;
       --quick) QUICK=1 ;;
+      --ref) REF="${2:?}"; shift ;;
       --stage) STAGE="${2:?}"; shift ;;
       -h|--help) usage; exit 0 ;;
       --version) echo "$AIOS_BOOTSTRAP_VERSION"; exit 0 ;;
