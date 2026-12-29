@@ -13,6 +13,7 @@ A small plain program that your AI writes with you once. Every morning your comp
 - **No AI at run time.** The AI helps you write the program once. After that your computer runs it by itself, so no AI plan, login or token is used on a schedule. We do not run an AI on a timer with a personal plan: Anthropic's Consumer Terms bar automated access to a personal plan unless it is explicitly permitted, and no page we read (2026-12-29) clearly permits it.
 - **Local files only.** It reads `data/follow-ups.csv` and writes `today.md` in your own folder. It never sends, posts, spends or deletes.
 - **A log you can read:** each run adds one line to `logs/morning-list.log` (when it ran, how many items, or what went wrong).
+- **Never a stale list:** if the file is missing, empty of columns or broken, the program writes `today.md` as one line saying it could not read the list (see the log), instead of leaving yesterday's list looking fresh.
 - **A plain off switch:** if a file called `OFF` exists in the folder, the program does nothing and logs "off". Deleting the scheduled task stops it for good.
 - **Sleep, restart, missed runs:** set the scheduler to run a missed run as soon as the computer is back (Windows Task Scheduler: "Run task as soon as possible after a scheduled start is missed"). The computer must be on or asleep-then-awake at some point that day; it does not wake itself.
 
@@ -25,7 +26,7 @@ A small plain program that your AI writes with you once. Every morning your comp
 
 ## Check it works
 
-Run the program by hand and open `today.md`: the made-up due and overdue rows appear in the right lists. Add a file called `OFF` and run it again: nothing changes and the log says "off". Delete `OFF`. Restart the computer after the scheduled time and confirm `logs/morning-list.log` gets a line once it is back.
+Run the program by hand and open `today.md`: the made-up due and overdue rows appear in the right lists. Break the CSV on purpose (delete a column) and run it: `today.md` says it could not read the list and the log says why. Add a file called `OFF` and run it again: nothing changes and the log says "off". Delete `OFF`. Restart the computer after the scheduled time and confirm `logs/morning-list.log` gets a line once it is back.
 
 ## If it goes wrong
 
