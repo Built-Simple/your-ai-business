@@ -187,9 +187,6 @@ class FirstConnect(unittest.TestCase):
         self.assertIn(box, b)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class NoBlanketAdd(unittest.TestCase):
     def test_no_shipped_text_tells_the_agent_to_stage_everything(self):
@@ -217,3 +214,7 @@ class RecipeLinks(unittest.TestCase):
                 if "://" not in target and not os.path.exists(os.path.normpath(os.path.join(d, target))):
                     bad.append("%s -> %s" % (n, target))
         self.assertEqual(bad, [])
+
+
+if __name__ == "__main__":
+    unittest.main()
