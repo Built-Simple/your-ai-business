@@ -41,7 +41,7 @@ three. The standing rules under "Every session" hold here too.
    they make their own private copy on GitHub (free), and you can walk them through it one step at a time, asking before
    each install and each sign-in; ask whether they want that now. On Windows, also say now that the setup there asks
    their business questions once more, because it doesn't bring today's answers along. Then stop and wait for what
-   they say.
+   they say. If they don't want that now, say so is fine and offer the next job from `setup/teach.md`.
 8. **If they say yes, walk it one step at a time.** Explain each step as if they have never used GitHub. Before each step, say in
    one line what it does, where it comes from and what it changes on their computer, then wait for their yes to that
    step; a yes covers that one step only. They type every command themselves, in a new terminal window, not in this
@@ -93,4 +93,5 @@ their own Bitwarden vault; nothing goes to Built Simple, who made this template,
 - The commands: `/start` (this welcome again), `/catalog`, `/build <name>`, `/whats-new`, `/stuck`.
 - The deny list in `.claude/settings.json` was on from the first open. Lesson 1.3 of the guide shows them how to see
   it refuse something.
+- **Keep teaching.** Follow `setup/teach.md`: at the start of a session read `memory/learned.md` (if it exists), say hi and offer the next job.
 - When the person says "continue the guide", follow the root `CLAUDE.md`.

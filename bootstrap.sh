@@ -43,7 +43,7 @@ export GH_HOST=github.com
 # prompt goes to claude (also through tmux, also from root to the normal user), so a changed one
 # could become an option for claude instead of a message.
 readonly TEMPLATE="Built-Simple/your-ai-business"
-readonly FIRST_PROMPT="If my rules files are already filled in, say hi and show me my to-do list. Otherwise read local/first-run.json if it exists, then setup/intake.md, interview me (skip what first-run already answered), then fill in my rules files."
+readonly FIRST_PROMPT="If my rules files are already filled in, say hi, show me my to-do list and offer the next job from setup/teach.md. Otherwise read local/first-run.json if it exists, then do one small real job with me first, as in The first ten minutes in .claude/CLAUDE.md (skip what first-run already answered), then read setup/intake.md, interview me and fill in my rules files, then follow setup/teach.md."
 REPO_NAME="${AIOS_REPO_NAME:-my-ai-os}"
 MIN_RAM_MB="${AIOS_MIN_RAM_MB:-3500}"      # a "4 GB" server reports a little under 4096 MB
 MIN_DISK_MB="${AIOS_MIN_DISK_MB:-2048}"

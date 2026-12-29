@@ -3,8 +3,25 @@
 **Do this on a computer (Mac, Windows or Linux), not a phone.** You need a paid Claude plan or a pay-as-you-go account; the
 free claude.ai plan doesn't include Claude Code.
 
+## The easy way: no terminal, no GitHub, no password manager (start here)
+
+1. **Get the Claude app** (claude.com/download), install it and sign in with your paid account.
+2. **Download this folder:** https://github.com/Built-Simple/your-ai-business/archive/refs/heads/main.zip (you need no GitHub account).
+3. **Unzip it** (Windows: right-click the zip, **Extract All**, **Extract**; Mac: double-click). You get a folder inside a
+   folder, both called `your-ai-business-main`: the **inner** one, with `README.md` in it, is the one you use.
+4. In the Claude app click **Code**, choose **Local**, then **Open folder…** and pick that inner folder.
+5. Type **hi**. Your AI asks what your business is, builds one small useful thing with you, and keeps offering the next one.
+
+Nothing else is needed for this. When you want to keep your work safe and get everything else (your own private copy on
+GitHub, a password vault, the full guide), your AI will walk you through that later: that part uses one or two pasted
+commands and a few sign-ins. A terminal is only a text box where you paste a line and press Enter; you'll be shown each one.
+Tested so far: not by anyone outside; the steps and menu names come from Anthropic's pages and were not seen on a real screen.
+
+## The one-line way, if you want it all at once (a terminal)
+
 **The quick way:** scroll to "On a Mac or a Linux desktop" or "On Windows" below, paste the one line there, and the installer does
-steps 1 and 2 for you. The three steps right below are the same thing by hand, if the installer stops.
+steps 1 and 2 for you. It does one small real job with you first and asks the long interview questions after. The three
+steps right below are the same thing by hand, if the installer stops.
 
 ## The order, in three steps (by hand)
 
