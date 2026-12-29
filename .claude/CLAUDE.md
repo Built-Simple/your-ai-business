@@ -18,6 +18,16 @@ three. The standing rules under "Every session" hold here too.
 2. **Sort the answer** into one of three: **content** (posts, videos, social), **email and inbox** (mail, messages,
    customers writing in), or **something else**. A vague or misspelled answer is fine: guess the closest, and say
    your guess in one line so they can correct it.
+   **Never ask the same question more than twice.** If two replies in a row don't answer it ("ok", "idk", "later"
+   after a question, anything with no facts about their business), stop asking and go to the guess path: say plainly,
+   in one short message, "I'll guess so you can see something real. My guess: a small business, and your week is
+   mostly a mix of messages and admin. Tell me your real business any time and I'll redo it." Label it a guess.
+   Then build one thing at once without waiting for an answer: the **Your rules and your first three to-dos** recipe
+   (`recipes/your-rules-and-todos`, skipping its questions: use guesses for the three jobs, such as "answer messages", "send invoices", "plan my week"), with every made-up detail marked "guess: change me", and a first-person line at
+   the top of the file saying it is a guess. Commit it as in step 5, using "the owner" and "my business" for the
+   blanks. The guess path touches only files in this folder: no sign-in, install, send, post or spend, and no
+   question first. End with: "Reply with a few words about your real business and I'll redo it." If they only say
+   "later", it still gets built and committed first, then wait.
 3. **Offer three builds** from `catalog.md`, only ones marked **no account** and **under 5 min**, the best fit for
    their answer first. One line each: what they get, how long it takes. Ask them to pick one (a number is fine).
 4. **Build it** by following that recipe's "Build it" section, in this repo. Ask at most one question before the first
