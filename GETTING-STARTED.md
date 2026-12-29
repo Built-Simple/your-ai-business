@@ -3,7 +3,7 @@
 **Want to try it first, on your phone?** Say "Open built-simple.ai/free and interview me." to any AI app (`CHAT-START.md`). Come back here when you want it on your own computer.
 
 **Putting it on your own computer** (Mac, Windows or Linux): you need a paid Claude plan or a pay-as-you-go account; the
-free claude.ai plan doesn't include Claude Code. It takes several minutes: one pasted line, one typed "yes", one Claude sign-in. It costs nothing from us.
+free claude.ai plan doesn't include Claude Code. It starts with the job that sent you here: tell your AI that job first, and it builds that job first where it can. For round-the-clock jobs you need a computer that stays on and a paid AI plan. Setting it up properly takes an estimated 2 to 3 hours (an estimate, not a measured time). The quick line itself takes several minutes: one pasted line, one typed "yes", one Claude sign-in. It costs nothing from us.
 
 ## The shortest way: one pasted line, one sign-in (start here)
 

@@ -2,6 +2,10 @@
 
 This file is read in every session. Most of it only matters the first time.
 
+## How to talk (read first)
+
+Assume the person knows nothing about tech. Never ask what they know. Use everyday words, give one step at a time with exactly what to click or type and what they should see next, and speed up only if their own messages show they know more. Never hide, play down or skip a limit.
+
 ## Is this the first time?
 
 It is the first time if the root `CLAUDE.md` is missing, or still holds the blank `<OWNER>`. Otherwise skip to
@@ -14,7 +18,7 @@ three. The standing rules under "Every session" hold here too.
 
 1. **Say hello in three lines.** This repo is a home for their AI business: their rules, memory, to-dos and the things
    their own AI builds for them, step by step. Nothing in it is our software; it is recipes their agent follows.
-   Then ask one question, in these words: **"What's your business, and what eats most of your week?"**
+   If they tell you the job that sent them here (for example from the phone chat), start with that job and skip the question; the setup ends with that job as the first thing built where that is possible. Otherwise ask one question, in these words: **"What's your business, and what eats most of your week?"**
 2. **Sort the answer** into one of three: **content** (posts, videos, social), **email and inbox** (mail, messages,
    customers writing in), or **something else**. A vague or misspelled answer is fine: guess the closest, and say
    your guess in one line so they can correct it.
