@@ -3,7 +3,7 @@
 **Want to try it first, on your phone?** Say "Open built-simple.ai/free and interview me." to any AI app, or paste the text in `chat-start/paste-in.md` if it can't open the page (`CHAT-START.md`). Come back here when you want it on your own computer.
 
 **Putting it on your own computer** (Mac, Windows or Linux): you need a paid Claude plan or a pay-as-you-go account; the
-free claude.ai plan doesn't include Claude Code. It starts with the job that sent you here: tell your AI that job first, and it builds that job first where it can. Set aside an estimated 2 to 3 hours to set up your AI on your own computer (an estimate, not a measured time): that is the base your future automations live in. Jobs that run around the clock are a further step after that, and need a computer that stays on. You also need a paid AI plan. The quick line itself takes several minutes: one pasted line, one typed "yes", one Claude sign-in. It costs nothing from us.
+free claude.ai plan doesn't include Claude Code. It starts with the job that sent you here: tell your AI that job first, and it builds that job first where it can. Set aside an estimated 2 to 3 hours to set up your AI on your own computer (an estimate, not a measured time): that is the base for the jobs you'll later have your AI do on its own. Jobs that run around the clock are a further step after that, and need a computer that stays on. You also need a paid AI plan. The quick line itself takes several minutes: one pasted line, one typed "yes", one Claude sign-in. It costs nothing from us.
 
 ## The shortest way: one pasted line, one sign-in (start here)
 
@@ -58,7 +58,7 @@ plain text you can open at github.com/Built-Simple/your-ai-business, then instal
 and adds one Claude setting; `-Undo` takes the setting back.
 
 **Round-the-clock jobs are a further step.** Set aside an estimated 2 to 3 hours to set up your AI on your own computer (an
-estimate, not a measured time); that is the base your future automations live in. Jobs that run around the clock need a
+estimate, not a measured time); that is the base for the jobs you'll later have your AI do on its own. Jobs that run around the clock need a
 computer that stays on.
 
 **Tested:** Tested on Windows 11 (a clean throwaway PC): the folder step and the settings step. We haven't tested the Mac
