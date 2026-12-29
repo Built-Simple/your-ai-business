@@ -27,8 +27,9 @@ your own Claude account in the browser (that is the one sign-in; you pay Anthrop
 does one small real job with you and keeps offering the next.
 
 **Where things are kept.** Your work is files in `my-ai-os` on your computer. Claude Code also keeps your chats on your
-computer in `~/.claude/projects/` and, by Anthropic's default, deletes them after 30 days: the installer sets 3650 days
-(`cleanupPeriodDays`) only if you have no Claude settings file yet; otherwise it prints the one line to add. **What you type
+computer in `~/.claude/projects/` and, by Anthropic's default, deletes them after 30 days: the installer adds one line,
+`cleanupPeriodDays: 3650`, to your Claude settings file (it copies the original to `settings.json.before-aios` first, and
+won't touch a file it can't read or one that already sets it; then it prints the line for you to add). **What you type
 and what Claude reads still goes to Anthropic to be answered**; only a model running on your own computer avoids that. We keep
 nothing. Don't turn on Claude's Remote Control or cloud sessions if you want your chats to stay only here: they store them on
 Anthropic's servers too.

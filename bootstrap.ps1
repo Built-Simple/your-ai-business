@@ -1126,15 +1126,32 @@ function Install-QuickFolder {
 }
 
 # Claude Code deletes saved chats after 30 days unless told otherwise (Anthropic's data-usage page, read 2026-12-29).
-# Make the keep long, but only in a settings file that does not exist yet; never edit one the person already has.
+# Anthropic's own installer makes ~/.claude/settings.json first (seen on Windows 2026-12-29), so this adds ONE key to it: only if
+# the key is missing and the file is a JSON object we can read; the original is copied to settings.json.before-aios first
+# (never over an existing copy); anything we can't do safely is printed as a line for the person to add.
 function Set-QuickKeepHistory {
   Write-StepHeader 'Keeping your chat history on this computer'
   $f = Join-Path (Join-Path $script:UserHome '.claude') 'settings.json'
+  $line = '"cleanupPeriodDays": 3650'
   if (Test-AnythingAt $f) {
-    $has = $false
-    try { $has = ((Get-Content -LiteralPath $f -Raw) -match 'cleanupPeriodDays') } catch { }
-    if ($has) { Write-Skip 'your settings already say how long to keep chats' }
-    else { Write-Note "Claude Code deletes saved chats after 30 days. To keep them, add this line inside the braces of ${f}:  `"cleanupPeriodDays`": 3650," }
+    $raw = ''
+    try { $raw = [string](Get-Content -LiteralPath $f -Raw) } catch { }
+    if ($raw -match 'cleanupPeriodDays') { Write-Skip 'your settings already say how long to keep chats'; return }
+    if ($DryRun) { Write-Note "[dry run] would add $line to $f (a copy goes to $f.before-aios first)"; return }
+    $o = $null
+    try { $o = $raw | ConvertFrom-Json } catch { $o = $null }
+    if ($null -eq $o -or $o -isnot [System.Management.Automation.PSCustomObject]) {
+      Write-Note "Claude Code deletes saved chats after 30 days. To keep them, add this line inside the braces of ${f}:  $line,"
+      return
+    }
+    try {
+      if (-not (Test-Path -LiteralPath "$f.before-aios")) { Copy-Item -LiteralPath $f -Destination "$f.before-aios" -ErrorAction Stop }
+      $o | Add-Member -NotePropertyName cleanupPeriodDays -NotePropertyValue 3650 -Force
+      [IO.File]::WriteAllText($f, (($o | ConvertTo-Json -Depth 20) + "`n"), (New-Object Text.UTF8Encoding($false)))
+      Write-Ok "added $line to $f, so Claude Code keeps your chats 3650 days instead of 30. The original is in $f.before-aios; to undo, copy it back."
+    } catch {
+      Write-Note "I couldn't change $f ($($_.Exception.Message)). To keep your chats, add this line inside its braces:  $line,"
+    }
     return
   }
   if ($DryRun) { Write-Note "[dry run] would make $f saying: keep chats 3650 days"; return }

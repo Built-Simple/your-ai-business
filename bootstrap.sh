@@ -889,13 +889,27 @@ quick_folder() {
 }
 
 # Claude Code deletes its saved chats after 30 days unless told otherwise (Anthropic's data-usage page, read 2026-12-29).
-# Make the keep long, but only in a settings file that does not exist yet; never edit one the person already has.
+# Anthropic's own installer makes ~/.claude/settings.json first (seen on Windows 2026-12-29), so this adds ONE key to it:
+# only if the key is missing and the file is a JSON object we can read; the original is copied to settings.json.before-aios
+# first (never over an existing copy); anything we can't do safely is printed as a line for the person to add.
 quick_keep_history() {
-  local f="$HOME/.claude/settings.json"
+  local f="$HOME/.claude/settings.json" line='"cleanupPeriodDays": 3650'
   step "Keeping your chat history on this computer"
   if [[ -e "$f" ]]; then
-    if grep -q cleanupPeriodDays "$f" 2>/dev/null; then skip "your settings already say how long to keep chats"
-    else note "Claude Code deletes saved chats after 30 days. To keep them, add this line inside the braces of $f:  \"cleanupPeriodDays\": 3650,"; fi
+    if grep -q cleanupPeriodDays "$f" 2>/dev/null; then skip "your settings already say how long to keep chats"; return 0; fi
+    if (( DRY_RUN )); then note "[dry run] would add $line to $f (a copy goes to $f.before-aios first)"; return 0; fi
+    if have python3 && python3 - "$f" <<'PY' 2>/dev/null
+import json, shutil, sys, os
+f = sys.argv[1]
+d = json.load(open(f))
+if not isinstance(d, dict): sys.exit(1)
+b = f + ".before-aios"
+if not os.path.exists(b): shutil.copy2(f, b)
+d["cleanupPeriodDays"] = 3650
+open(f, "w").write(json.dumps(d, indent=2) + "\n")
+PY
+    then ok "added $line to $f, so Claude Code keeps your chats 3650 days instead of 30. The original is in $f.before-aios; to undo, copy it back."
+    else note "Claude Code deletes saved chats after 30 days. To keep them, add this line inside the braces of $f:  $line,"; fi
     return 0
   fi
   if (( DRY_RUN )); then note "[dry run] would make $f saying: keep chats 3650 days"; return 0; fi

@@ -82,18 +82,25 @@ rm -rf "$HOME/other"; mkdir "$HOME/empty"; REPO_NAME=empty; quick_folder
         for want in ("MADE", "KEPT", "EMPTY-LEFT"):
             self.assertIn(want, out, out)
 
-    @unittest.skipUnless(shutil.which("setsid"), "needs setsid")
-    def test_quick_keep_history_only_writes_a_file_that_does_not_exist(self):
+    @unittest.skipUnless(shutil.which("setsid") and shutil.which("python3"), "needs setsid and python3")
+    def test_quick_keep_history_adds_one_key_and_keeps_a_copy(self):
         p = harness(r'''
 DRY_RUN=0
 quick_keep_history
 grep -q '"cleanupPeriodDays": 3650' "$HOME/.claude/settings.json" && echo WROTE
 echo '{"theme": "x"}' > "$HOME/.claude/settings.json"
 quick_keep_history
-[[ "$(cat "$HOME/.claude/settings.json")" == '{"theme": "x"}' ]] && echo UNTOUCHED
+python3 -c "import json,os;d=json.load(open(os.environ['HOME']+'/.claude/settings.json'));assert d=={'theme':'x','cleanupPeriodDays':3650},d" && echo ADDED
+[[ "$(cat "$HOME/.claude/settings.json.before-aios")" == '{"theme": "x"}' ]] && echo COPY
+echo 'not json' > "$HOME/.claude/settings.json"
+quick_keep_history
+[[ "$(cat "$HOME/.claude/settings.json")" == 'not json' ]] && echo UNREADABLE-UNTOUCHED
+echo '{"cleanupPeriodDays": 7}' > "$HOME/.claude/settings.json"
+quick_keep_history
+[[ "$(cat "$HOME/.claude/settings.json")" == '{"cleanupPeriodDays": 7}' ]] && echo THEIRS-KEPT
 ''')
         out = p.stdout + p.stderr
-        for want in ("WROTE", "UNTOUCHED", "add this line"):
+        for want in ("WROTE", "ADDED", "COPY", "UNREADABLE-UNTOUCHED", "THEIRS-KEPT", "add this line"):
             self.assertIn(want, out, out)
 
 
