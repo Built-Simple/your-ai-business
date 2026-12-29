@@ -1,6 +1,12 @@
 # Getting started
 
-## The order, in three steps
+**Do this on a computer (Mac, Windows or Linux), not a phone.** You need a paid Claude plan or a pay-as-you-go account; the
+free claude.ai plan doesn't include Claude Code.
+
+**The quick way:** scroll to "On a Mac or a Linux desktop" or "On Windows" below, paste the one line there, and the installer does
+steps 1 and 2 for you. The three steps right below are the same thing by hand, if the installer stops.
+
+## The order, in three steps (by hand)
 
 1. Install Claude Code and sign in ([guide lesson 1.1](guide/1.1-install-claude-code.md)).
 2. Run the installer below. It makes your own private repo in a folder called `my-ai-os` in your home folder (`~/my-ai-os`).
