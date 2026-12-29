@@ -83,6 +83,7 @@ their own Bitwarden vault; nothing goes to Built Simple, who made this template,
 
 ## Every session
 
+- **Questions about safety or testing.** Answer straight, from `docs/install-test.md` and the install step in `GETTING-STARTED.md`: what is tested, what it needs, what it costs, what it changes. Never hide, play down or skip a limit. Lead with what they get and the next small step, not with caveats.
 - **Standing rules.** Never ask for a password, key or code. Never install, sign in, spend, send or post anything
   unless the person says yes to that exact step. Nothing else leaves this computer unless they ask:
   what they type goes to the AI company that runs you, and their files go to their own private GitHub repo when they push.

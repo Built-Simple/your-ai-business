@@ -2,22 +2,20 @@
 
 **Made for people who want to take their AI past the app.**
 
-Your AI Business is a home for your AI agents, automations and files. Your rules, your
-memory and your to-dos live in a repo you own, in plain Markdown, so any agent
-you point at it starts the day knowing who it works for, what it must never do
-and what is next. You add whatever you want, whenever you want.
+**What you get:** an AI that knows your business, keeps your rules, memory and to-dos in plain files you own, and does
+real jobs with you: replies, price lists, checklists, whatever eats your week.
 
-This repo is the free template. It is the method, written down: how to give an
-agent rules, a memory, a to-do list, a place to record facts that go stale, and
-a way to hand work over without losing it. It was written new from the
-method; nobody's files are in it.
+**Start on your phone, with any AI app (the free plan is fine):** say **"Open built-simple.ai/free and interview me."**
+About ten minutes later you have one useful job done and a one-page plan. No computer, no install, no account with us
+(`CHAT-START.md`).
 
-> **Status: preview.** Our own setup used this method before this repo was written. The
-> install script and the doctor were tested twice in a row, each time in a fresh
-> temporary home folder on Linux, with a stand-in for GitHub and never against the
-> real one (see `docs/install-test.md`, 2026-11-28); macOS is untested. On plain
-> Windows, `bootstrap.ps1` installed and undid itself twice on a Windows 11 PC as a
-> normal user without signing in (2026-12-07); its sign-ins are untested. Expect rough edges and check each step yourself.
+**When you want it on your own computer:** one pasted line and one sign-in puts a folder on your computer where your
+AI works and saves everything, so your data stays with you (`GETTING-STARTED.md`). It needs a computer and a paid Claude
+plan or pay-as-you-go account. Tested on Windows 11. We haven't tested the Mac install yet. How it was tested, and
+what is still to do: `docs/install-test.md`.
+
+This repo is the free template: the method, written down. How to give an agent rules, a memory, a to-do list, a place
+to record facts that go stale, and a way to hand work over without losing it. Nobody's files are in it.
 
 **No GitHub account? You don't need one to start:** see "Start from the zip" near the top of
 [GETTING-STARTED.md](GETTING-STARTED.md) (on Windows, right-click the zip and Extract All first).

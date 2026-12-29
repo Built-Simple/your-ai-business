@@ -1,7 +1,9 @@
 # Getting started
 
-**Do this on a computer (Mac, Windows or Linux), not a phone.** You need a paid Claude plan or a pay-as-you-go account; the
-free claude.ai plan doesn't include Claude Code.
+**Want to try it first, on your phone?** Say "Open built-simple.ai/free and interview me." to any AI app (`CHAT-START.md`). Come back here when you want it on your own computer.
+
+**Putting it on your own computer** (Mac, Windows or Linux): you need a paid Claude plan or a pay-as-you-go account; the
+free claude.ai plan doesn't include Claude Code. It takes several minutes: one pasted line, one typed "yes", one Claude sign-in. It costs nothing from us.
 
 ## The shortest way: one pasted line, one sign-in (start here)
 
@@ -36,9 +38,7 @@ Anthropic's servers too.
 
 **Windows and Git.** Git for Windows is optional: without it Claude Code runs its commands through PowerShell (Anthropic's
 setup page, read 2026-12-29). Our template's `.sh` tools need bash, so some of them won't run on plain Windows.
-**Tested so far:** the Linux checks run the folder step and the settings step; the Windows lines have **not been run on Windows
-by anyone yet**, and nobody outside has done any of it. The longer path below (GitHub, Bitwarden, a private backup repo) is
-the "keep it safe" step, and your AI walks you through it later.
+**Tested:** Tested on Windows 11 (a clean throwaway PC): the folder step and the settings step. We haven't tested the Mac install yet, and nobody outside has done it. **What it changes:** one folder (`my-ai-os`), Claude Code in your user folder, and one line in Claude's settings (`-Undo` takes it back). The longer path below (GitHub, Bitwarden, a private backup repo) is the "keep it safe" step, and your AI walks you through it later.
 
 ## The order, in three steps (by hand)
 
