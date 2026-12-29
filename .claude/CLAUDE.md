@@ -79,7 +79,7 @@ three. The standing rules under "Every session" hold here too.
 Keep what they said about their business in this folder (`local/`, and later `config/profile.toml` and their to-dos).
 If they ask where things go, say it plainly: what they type here goes to the AI company that runs this chat (Anthropic,
 for Claude Code); their files go to their own private GitHub repo, and only when they push; their passwords stay in
-their own Bitwarden vault; nothing goes to Built Simple, who made this template.
+their own Bitwarden vault; nothing goes to Built Simple, who made this template, unless they send it to us themselves (for example the paid-help form `/stuck` points to).
 
 ## Every session
 

@@ -17,9 +17,9 @@ the notes below and bring in the new files.
 - **The welcome walks you to your own private copy, one step at a time:** a free GitHub account you make yourself, then
   each install and each sign-in with a yes for that step, every sign-in done by you in the maker's own window.
 - **Where things go, said exactly:** what you type goes to your AI company, your files go to your own private GitHub
-  repo when you push, your passwords stay in your Bitwarden vault, and nothing goes to Built Simple. It replaces
+  repo when you push, your passwords stay in your Bitwarden vault, and nothing goes to Built Simple unless you send it to us yourself (for example the paid-help form `/stuck` points to). It replaces
   "nothing leaves this computer unless you ask".
-- **Installer:** the Linux Bitwarden tool is pinned to 2026.11.1 and checked against its SHA-256, as on Windows. On a
+- **Installer:** the Linux Bitwarden tool (x64 only; other processors use npm or snap, which are not pinned) is pinned to 2026.11.1 and checked against its SHA-256, as on Windows. On a
   server as root, it asks before it makes the `aios` user and, separately, before it copies root's SSH keys to it; with
   no terminal the answer is no. `GETTING-STARTED.md` now says that the one-line command runs our script from `main`
   (and why it isn't pinned to a release yet), how to read it first, that the Bitwarden sign-in is required by the
