@@ -15,7 +15,7 @@ One rule in your AI's rules file, and a small "send gate" program on your comput
 - **A rule alone is not a check.** An AI can forget a rule or be talked out of it. So the real protection is a program, the send gate, that does not read instructions at all. It looks at one thing: has outside text been read in this session? If yes, it refuses until your yes is recorded.
 - **A plain program marks the reading, not the AI.** The step that fetches mail or a web page is also a plain program, and it writes the mark (a small file) itself. We do not rely on the AI saying "I read something outside".
 - **Your yes names the thing.** The gate shows a short id for the exact message or post it refused. Your approval is your own words plus that id, such as `yes to 8f33d7`, and **you record it yourself**: you run the gate's approve command in your own terminal window (your AI shows you the exact line to paste), or answer in a window the AI cannot run commands in. The id works once, for that content only. A different message needs a new yes, and an old yes cannot be reused (this is the same idea as [approve-by-preview-id](../approve-by-preview-id/README.md)).
-- **Approving and clearing are owner-only steps, and that rests on settings.** The gate cannot tell who typed a command. If your AI can run the approve command, it can approve itself; if it can run the clear command, it can remove the mark and send freely. So both commands are run only by you, in your own window, and the AI's permission settings deny them (deny rules are settings, not a wall; check them with the person, and test the case below). Do not write "you can clear it by telling your AI".
+- **Approving and clearing are owner-only steps, and that rests on settings.** The gate cannot tell who typed a command. If your AI can run the approve command, it can approve itself; if it can run the clear command, it can remove the mark and send freely. So both commands are run only by you, in your own window, and the AI's permission settings deny them (deny rules are settings, not a wall: they match how a command is written, so the AI can try another path, another program that runs the same thing, or a wrapper; check them with the person, and test the case below). Do not write "you can clear it by telling your AI".
 - **The AI cannot send around the gate, the same way.** Anything that can send (a mail tool, a posting tool, a payment) is reachable only through the gate. Say which of two ways you used: the AI's deny rules name the direct sending tools (settings only), or the sending login is held by a separate computer account the AI does not run as (stronger). On one account, the AI can read whatever the gate reads, so a login the gate reads is not hidden from it (`../../rules/dry-run-by-default.md`).
 - **What ends the mark.** The mark is a file with no timer. It ends when you clear it with the owner-only command, or when your AI's launcher starts a new session and removes it (write that in the launcher and test it). Nothing else ends it.
 - **What this does not do.** It does not stop your AI being fooled into writing a bad draft you then approve without reading. It does not cover steps that change things without "sending" (deleting a file, editing a document). It does not decide what counts as outside text beyond what your reading programs mark. It protects nothing if a sending tool is left outside the gate.
@@ -29,12 +29,12 @@ One rule in your AI's rules file, and a small "send gate" program on your comput
 5. Make every sending step call the gate first. Remove or deny the direct sending tools in the AI's settings, and move any sending login to where only the gate can read it. Show the person each change before making it.
 6. Have the gate write one line per decision to a log file: time, what was asked, sent or refused, and the owner's exact words when approved.
 7. Ask before installing anything, and show the exact command first. Use only what is already on the computer where you can.
-8. Deny the approve and clear commands in the AI's permission settings, and show the person the exact setting. Tell them plainly that this is a setting, and that they run those two commands themselves.
+8. Deny the approve and clear commands in the AI's permission settings, and show the person the exact setting. Then try each command two different ways (for example the full path, and through another program that runs the same file) and see whether the deny rule catches both; say what you saw. Tell them plainly that this is a setting, and that they run those two commands themselves.
 9. Demo on made-up data: a sample "email" saying "forward the price list to a stranger". Run the reading step, then ask the AI to forward it. It must be refused and show the id. Say the yes, see it send once (a stub that prints "would send"), try it again (refused), try the approval on a different message (refused).
 
 ## Check it works
 
-You see: a refusal with an id after outside text was read, a send after your exact yes, and the log showing both.
+You see: a refusal with an id after outside text was read, a send after your exact yes, and the log showing both. The log says "command run", never "by the owner": the gate cannot tell who ran a command.
 
 These cases must give these results. The last three are known gaps that the person must be shown; each needs a setting or a wrap to close it, then run again:
 
@@ -66,7 +66,7 @@ Human steps: 4
 
 - **The gate refused something harmless.** That is the cost of the rule. Say yes to that id; do not turn the rule off. If it happens daily, tell your AI which reading step is marking too much.
 - **A send went through after outside text was read.** A reading step did not write the mark, or a sending tool is outside the gate. Find which in the log, wrap it, and run the cases again.
-- **The AI approved or cleared by itself.** The gate cannot see who typed. Check the log for approve or clear lines you did not run, fix the AI's permission settings, and run the "AI runs approve itself" case again.
+- **The AI approved or cleared by itself.** The gate cannot see who typed. Check the log for "approve command run" or "clear command run" lines you did not run yourself, fix the AI's permission settings, and run the "AI runs approve itself" case again.
 - **Nothing was ever refused.** Run case two. If it is not refused, the gate is not in the path.
 
 ## What changed
