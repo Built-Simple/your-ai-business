@@ -1,4 +1,8 @@
-# Install test: two installs in a row (2026-11-28)
+# Install test: what has been tested, and what hasn't
+
+**Status as of 2026-12-29 (preview):** our own setup used this method before this repo was written. The Linux install and the doctor were tested twice in a row in a fresh temporary home folder, with a stand-in for GitHub (2026-11-28, below). On a clean Windows 11 PC: `bootstrap.ps1` installed and undid itself twice as a normal user without signing in (2026-12-07), and the one-line quick install (`-Quick`, pinned to a commit) was run on a throwaway Windows 11 VM (2026-12-29): folder made, one settings line added and taken back by `-Undo`. Not tested: the real pasted line end to end, Claude's sign-in and first job on Windows, any Mac, WSL. Check each step yourself.
+
+# Earlier test: two installs in a row (2026-11-28)
 
 **What was tested:** `install.sh` (dry run, real run, and a re-run) and `tools/aios-doctor`, twice in a row, each time in
 a fresh temporary HOME on a Linux machine, by `tests/two_installs.sh`. **What was stubbed:** `gh` (a stand-in that logs

@@ -1,31 +1,70 @@
 # Getting started
 
-**Do this on a computer (Mac, Windows or Linux), not a phone.** You need a paid Claude plan or a pay-as-you-go account; the
-free claude.ai plan doesn't include Claude Code.
+**Want to try it first, on your phone?** Say "Open built-simple.ai/free and interview me." to any AI app, or paste the text in `chat-start/paste-in.md` if it can't open the page (`CHAT-START.md`). Come back here when you want it on your own computer.
+
+**Putting it on your own computer** (Mac, Windows or Linux): you need a paid Claude plan or a pay-as-you-go account; the
+free claude.ai plan doesn't include Claude Code. It starts with the job that sent you here: tell your AI that job first, and it builds that job first where it can. Set aside an estimated 2 to 3 hours to set up your AI on your own computer (an estimate, not a measured time): that is the base for the jobs you'll later have your AI do on its own. Jobs that run around the clock are a further step after that, and need a computer that stays on. You also need a paid AI plan. The quick line itself takes several minutes: one pasted line, one typed "yes", one Claude sign-in. It costs nothing from us.
 
 ## The shortest way: one pasted line, one sign-in (start here)
 
 Your AI runs in a folder on your own computer, and everything it makes is saved there as plain files. This path asks for
 **no GitHub account and no password manager**: those come later, when you want a backup.
 
-**Windows:** open the Start menu, type **PowerShell**, open it (a normal window, not "Run as administrator"), paste this line
-and press Enter:
+**Words, once each.** *PowerShell* (Windows) and *Terminal* (Mac) are a window where you paste one line and press Enter.
+*Paste* means copy the line, then right-click in that window (on a Mac, press Cmd+V). *Sign in* means entering your own Claude email and
+password on Claude's own web page. A *folder* is a normal folder; this one is called `my-ai-os`.
+
+### Step 0: a paid Claude plan (before the line)
+The free Claude plan has no Claude Code, so you need a paid plan first. Anthropic's pricing page (read 2026-12-29:
+claude.com/pricing) lists Pro at $20 a month, or $17 a month billed yearly, by credit card, "subject to change". Go to that
+page, choose **Pro** (the button says "Try Claude"), make or sign in to your account and pay on Anthropic's own page. Anthropic
+publishes no numbered steps for this and we have not watched someone do it, so follow what their screens say. If a
+screen doesn't match anything here, stop and ask your AI in the phone chat. You pay Anthropic directly; we never see it.
+
+### Step 1: paste the line (Windows)
+Open the Start menu, type **PowerShell**, open it (a normal window, not "Run as administrator"), paste this and press Enter:
 
 ```
 $d = Join-Path $env:TEMP ("aios-" + [guid]::NewGuid().ToString('N')); try { [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12; New-Item -ItemType Directory -Path $d -ErrorAction Stop | Out-Null; $f = Join-Path $d 'bootstrap.ps1'; Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.ps1' -OutFile $f -ErrorAction Stop; & powershell -NoProfile -ExecutionPolicy Bypass -File $f -Quick } catch { Write-Host "Could not download the installer, so nothing was run: $($_.Exception.Message)" }
 ```
+**What you should see:** lines starting `==>` such as "Checking this computer".
 
-**Mac or Linux:** open a terminal (Mac: press Cmd+Space, type Terminal, Enter), paste this and press Enter:
+### Step 1 (Mac or Linux)
+Open a terminal (Mac: press Cmd+Space, type Terminal, press Enter), paste this and press Enter. **We haven't tested the Mac install yet.**
 
 ```
 curl -fsSL https://raw.githubusercontent.com/Built-Simple/your-ai-business/main/bootstrap.sh -o aios-bootstrap.sh && bash aios-bootstrap.sh --quick
 ```
 
-What it does: installs Claude Code from Anthropic's own installer; makes the folder `my-ai-os` in your home folder from our
-public template (and never touches a folder that is already there); then opens Claude in it. Claude asks you to sign in to
-your own Claude account in the browser (that is the one sign-in; you pay Anthropic directly, we never see it), and then it
-does one small real job with you and keeps offering the next.
+### Step 2: type yes, then wait
+It stops and asks you to type **yes** before it runs Anthropic's own installer: type `yes` and press Enter. Then it looks
+quiet for a while: on our slow test PC (two processor cores) Anthropic's installer took about 8 minutes; a normal PC is
+probably faster, but we haven't measured one. Nothing is wrong while it runs. **What you should see at the end:** a line
+`ok C:\Users\<you>\my-ai-os` (the folder was made), and one line saying it changed one Claude setting and where the original is kept.
 
+### Step 3: sign in
+Claude opens by itself in that folder. Anthropic's docs say a browser window opens for you to sign in; if it doesn't, press `c`
+to copy the sign-in address and paste it in your browser. When it works the window says `Login successful` and asks you to
+press Enter (Anthropic's wording, read 2026-12-29; **we haven't seen this screen ourselves yet**).
+
+### Step 4: your first job
+Claude asks what job you want done first (tell it the job that sent you here) and does one small real thing with you in
+the folder. **What you should see:** a file in `my-ai-os`, and Claude offering a next job.
+
+**If a warning appears.** We haven't seen a Windows or antivirus warning on our test PC, so this page describes none.
+Never click past a warning or turn protection off to make this work. Stop and ask your AI in the phone chat what it says.
+**What the line does, and where to read it:** it downloads `bootstrap.ps1` (or `bootstrap.sh`) from this repo, which is
+plain text you can open at github.com/Built-Simple/your-ai-business, then installs Anthropic's Claude Code, makes `my-ai-os`
+and adds one Claude setting; `-Undo` takes the setting back.
+
+**Round-the-clock jobs are a further step.** Set aside an estimated 2 to 3 hours to set up your AI on your own computer (an
+estimate, not a measured time); that is the base for the jobs you'll later have your AI do on its own. Jobs that run around the clock need a
+computer that stays on.
+
+**Tested:** Tested on Windows 11 (a clean throwaway PC): the folder step and the settings step. We haven't tested the Mac
+install yet, and nobody outside has done it.
+
+### For your AI (and anyone curious)
 **Where things are kept.** Your work is files in `my-ai-os` on your computer. Claude Code also keeps your chats on your
 computer in `~/.claude/projects/` and, by Anthropic's default, deletes them after 30 days: the installer adds one line,
 `cleanupPeriodDays: 3650`, to your Claude settings file (it copies the original to `settings.json.before-aios` first, and
@@ -35,10 +74,8 @@ nothing. Don't turn on Claude's Remote Control or cloud sessions if you want you
 Anthropic's servers too.
 
 **Windows and Git.** Git for Windows is optional: without it Claude Code runs its commands through PowerShell (Anthropic's
-setup page, read 2026-12-29). Our template's `.sh` tools need bash, so some of them won't run on plain Windows.
-**Tested so far:** the Linux checks run the folder step and the settings step; the Windows lines have **not been run on Windows
-by anyone yet**, and nobody outside has done any of it. The longer path below (GitHub, Bitwarden, a private backup repo) is
-the "keep it safe" step, and your AI walks you through it later.
+setup page, read 2026-12-29). Our template's `.sh` tools need bash, so some of them won't run on plain Windows. The longer path
+below (GitHub, Bitwarden, a private backup repo) is the "keep it safe" step, and your AI walks you through it later.
 
 ## The order, in three steps (by hand)
 

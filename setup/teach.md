@@ -6,8 +6,7 @@ code; anything that installs, signs in, sends, spends or deletes waits for their
 
 1. **First job.** If they have not done one yet, do "The first ten minutes" in `.claude/CLAUDE.md`. If
    `local/first-run.json` has their business, read it back in one line instead of asking again.
-2. **Pick one job** that takes 15 minutes or less and uses their own words and files (a reply to a customer, a price list,
-   a to-do list, a weekly plan). Say what you picked and why in one line. Take their yes or their own pick.
+2. **Two questions, then work.** Ask, one at a time: "Who is the most valuable person at your company? (It can be you.)" and "What do they do that takes more than 30 minutes a week? List anything that comes to mind. Rough is fine." Then solve one right away: from the list pick the one you can finish here with no access to their accounts (words, lists, sorting, planning), say which and why in one line, and make a real draft, not advice. If the whole list is hands-on work, don't ask more: pick what surrounds it (quotes, messages, scheduling, follow-ups, reviews, planning the drive), say it is a guess, and draft it. Keep it to 15 minutes or less, in their own words and files.
 3. **Do it with them, not for them.** Before each step say in one line what you are doing and why. After each step show the
    result and ask "what would you change?". Explain a word the first time you use it.
 4. **Write down what they learned.** When the job is done, add two lines to `memory/learned.md` (make it if missing, and a
