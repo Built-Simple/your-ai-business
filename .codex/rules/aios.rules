@@ -1,0 +1,9 @@
+# Your AI Business: commands Codex must not run. Matches the START of a command only; see docs/codex.md for what slips past.
+FORCE = ["--force", "-f", "--force-with-lease"]
+prefix_rule(pattern=["git", "push", FORCE], decision="forbidden", justification="No force-push.")
+prefix_rule(pattern=["git", "push", "origin", FORCE], decision="forbidden", justification="No force-push.")
+prefix_rule(pattern=["git", "push", "origin", ["main", "master", "HEAD"], FORCE], decision="forbidden", justification="No force-push.")
+prefix_rule(pattern=["gh", "repo", ["delete", "edit"]], decision="forbidden", justification="Never from the AI.")
+prefix_rule(pattern=["gh", "auth", "token"], decision="forbidden", justification="Never print a token.")
+prefix_rule(pattern=["bw", ["get", "list", "export", "unlock"]], decision="forbidden", justification="Never open the password manager.")
+prefix_rule(pattern=["sudo"], decision="forbidden", justification="No administrator commands.")

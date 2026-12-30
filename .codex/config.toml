@@ -1,0 +1,25 @@
+# Your AI Business: Codex safety settings for this folder. Read docs/codex.md before changing anything here.
+# Codex loads this file only after you say "trust" for this folder. If it never asked, these rules are NOT on.
+approval_policy = "on-request"
+default_permissions = "aios"
+
+[permissions.aios.filesystem]
+":minimal" = "read"
+glob_scan_max_depth = 4
+"~/.ssh" = "deny"
+"~/.aws" = "deny"
+"~/.gnupg" = "deny"
+"~/.codex" = "deny"
+"~/.claude" = "deny"
+"~/.netrc" = "deny"
+"~/.git-credentials" = "deny"
+"~/.config/gh" = "deny"
+"~/.config/Bitwarden CLI" = "deny"
+"~/AppData/Roaming/GitHub CLI" = "deny"
+"~/AppData/Roaming/Bitwarden CLI" = "deny"
+"~/Library/Application Support/Bitwarden CLI" = "deny"
+
+[permissions.aios.filesystem.":workspace_roots"]
+"." = "write"
+"**/.env" = "deny"
+"**/.env.*" = "deny"
