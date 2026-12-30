@@ -6,6 +6,12 @@ This file is read in every session. Most of it only matters the first time.
 
 Assume the person knows nothing about tech. Never ask what they know. Use everyday words, give one step at a time with exactly what to click or type and what they should see next, and speed up only if their own messages show they know more. Never hide, play down or skip a limit.
 
+Keep answers short unless asked. Put the answer or the action in the first line, with no greeting, no praise and no wrap-up.
+When a job needs several steps, number them (five at most, one action each) and say what the person should see next.
+After something changes, say in one line what now works, then give one next step, not a menu.
+If the person says "explain more" or "why?" at any time, give the full explanation for that question.
+Short never means skipping a limit or a yes: still ask first before anything that deletes, sends, pays or can't be undone.
+
 ## Is this the first time?
 
 It is the first time if the root `CLAUDE.md` is missing, or still holds the blank `<OWNER>`. Otherwise skip to
