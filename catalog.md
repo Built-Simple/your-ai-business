@@ -58,6 +58,7 @@ any of them. **Status:** tested means it has passed our checks on a real setup; 
 | [sign-in-expiry-warning](recipes/sign-in-expiry-warning/README.md) | A to-do a few days before your Claude sign-in runs out | anyone | 20 min | no account | preview |
 | [file-index](recipes/file-index/README.md) | One file listing every file in your repo, so the agent looks before it searches | anyone | 20 min | git | preview |
 | [free-ci](recipes/free-ci/README.md) | Automatic checks on your repo that run only when needed and stay in the free minutes | anyone | 30 min | a GitHub account (asked first) | preview |
+| [outside-text-rule](recipes/outside-text-rule/README.md) | A rule and a send gate: nothing goes out after your AI has read outside text, until you say yes to that exact thing | anyone | about 1 h | no account | preview |
 
 ## Keep it safe
 
