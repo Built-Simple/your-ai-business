@@ -14,7 +14,7 @@ never hold your sign-in. Do not set up timers or overnight jobs with Codex on a 
 
 ## Safety rules: what was tested (Codex 0.180.0, Linux, 2026-12-30, with `codex sandbox` and `codex execpolicy check`; no sign-in)
 
-Codex has two separate tools. Neither is a wall against a person who tells it to break out; both stop the usual mistakes.
+Codex has two separate tools. Neither is a wall against a person who tells it to break out. The file profile was seen refusing in a sandbox test; the rules file was only checked with the policy evaluator.
 
 **1. Files it cannot read or change (the permission profile in `.codex/config.toml`).** Tested refused:
 
@@ -31,11 +31,12 @@ Codex has two separate tools. Neither is a wall against a person who tells it to
 The other denied folders (`~/.aws`, `~/.gnupg`, `~/.netrc`, `~/.git-credentials`, the GitHub and Bitwarden sign-in folders) are
 in the file; only `~/.ssh` and `.env` were tried. **Windows and Mac were NOT tested.** OpenAI says Windows enforces this only
 with its newer sandbox ("MXC") or "elevated" mode, and that "unelevated" may refuse the profile. The first Windows run checks it.
-A bad profile makes Codex refuse to run, not run unprotected; but a folder you have **not trusted** loads no profile at all.
+OpenAI says a profile the sandbox can't enforce is refused (ST-30; we saw one error, for a profile naming a missing `[permissions]` table, and nothing else). A folder you have **not trusted** loads no profile at all.
+Codex's own sign-in file (`~/.codex/auth.json`) and Claude's (`~/.claude/.credentials.json`): under the profile the home folder was not visible to the sandbox at all (fake files in a throwaway home were "No such file"), and both folders are denied by name in the file as well. `.git/` is read-only inside the sandbox, so Codex cannot commit or change git settings without asking you to let it out: that is not broken, it is the guard.
 
-**2. Commands it may not run (`.codex/rules/aios.rules`).** Tested with `codex execpolicy check`:
+**2. Commands it may not run (`.codex/rules/aios.rules`).** Checked with `codex execpolicy check` (the policy evaluator): **not yet seen refusing in a live Codex session**:
 
-- Refused: `git push --force`, `-f`, `--force-with-lease` (also with `origin`, or `origin main`, before the flag), `gh repo delete`,
+- Refused by the evaluator: `git push --force`, `-f`, `--force-with-lease` (also with `origin`, or `origin main`, before the flag), `gh repo delete`,
   `gh repo edit`, `gh auth token`, `bw get|list|export|unlock`, `sudo`.
 - **NOT caught, by design of the rule type (it matches only the start of a command):** `git -C folder push --force`,
   `git push origin otherbranch --force`, the same command inside `bash -lc "..."` or `powershell -Command "..."` (the check
@@ -55,11 +56,11 @@ Three OpenAI pages, read 2026-12-30 (a worker, no sign-in): the GitHub README re
 Edu, or Enterprise plan" (Free not named, not excluded); the help page 11369540 says "Codex is included across ChatGPT plans,
 including Free and Go" and lists the CLI as a client; the pricing page shows Free with "quick coding tasks" and names only the desktop app.
 They don't clearly conflict, and none confirms the CLI on Free. **Settled only by a person signing in on a blank free account**
-(human step 1 in the test script). Until then say "Plus or higher" and nothing about Free.
+(step 2 of the test script). Until then say "Plus or higher" and nothing about Free.
 
 ## Not done yet
 
-- `-Harness codex` in the Windows installer with undo: **not built** (the installer file is changing in #43/#44; this PR does not touch it).
-  Until then the person installs Codex themselves with OpenAI's own one-liner, shown in the test script.
+- `-Harness codex` in the Windows installer with undo: **not built**. It will go into the one installer after #44 lands (the line's ruling, 2026-12-30), not into a separate script.
+  Until then the person installs Codex with OpenAI's own one-liner, shown in the test script.
 - Data note: what OpenAI keeps or trains on for a ChatGPT sign-in was not read (the privacy page). Say nothing about it.
 - Guides and free-page text still say Claude. Nothing public changes in this PR.
